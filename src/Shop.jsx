@@ -1,4 +1,3 @@
-
 import React, { useEffect, useMemo, useState } from 'react';
 import { supabase } from './supabase';
 import {
@@ -229,14 +228,25 @@ export default function Shop() {
       'Thank you.'
     ].join('\n');
 
-    const whatsappUrl =
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    const encodedMessage = encodeURIComponent(message);
 
-    window.open(
-      whatsappUrl,
-      '_blank',
-      'noopener,noreferrer'
+    // Use WhatsApp Web on desktop and WhatsApp API on mobile.
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(
+      navigator.userAgent
     );
+
+    const whatsappUrl = isMobile
+      ? `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodedMessage}`
+      : `https://web.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodedMessage}`;
+
+    const whatsappWindow = window.open(
+      whatsappUrl,
+      '_blank'
+    );
+
+    if (!whatsappWindow) {
+      window.location.href = whatsappUrl;
+    }
   }
 
   return (
@@ -431,9 +441,6 @@ export default function Shop() {
           background: #cbd5e1;
           cursor: not-allowed;
         }
-
-        /* PRODUCT QUANTITY */
-
         .kt-product-quantity {
           display: flex;
           align-items: center;
@@ -463,7 +470,6 @@ export default function Shop() {
           text-align: center;
           font-size: 13px;
         }
-
         .kt-shop-message {
           background: white;
           border: 1px solid #e5eaf2;
