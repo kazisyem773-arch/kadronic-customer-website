@@ -20,63 +20,66 @@ import {
   ShoppingCart
 } from 'lucide-react';
 
+/* ---------------------------------------
+   SERVICE DATA
+--------------------------------------- */
+
 const services = [
   {
     icon: Cpu,
     number: '01',
     title: 'Electronics & Components',
     description: 'Microcontrollers, sensors, development boards and electronic components for your next project.',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000&q=90'
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85'
   },
   {
     icon: Printer,
     number: '02',
     title: '3D Printing',
     description: 'Custom 3D printed parts, functional components, models and engineering prototypes.',
-    image: 'https://images.unsplash.com/photo-1631556097152-c39479bbfffd?auto=format&fit=crop&w=1000&q=85',
-    fallback: 'https://images.unsplash.com/photo-1612698093158-e07ac200d4ba?auto=format&fit=crop&w=1000&q=85'
+    image: 'https://images.unsplash.com/photo-1758387933125-5ac945b4e2cd?auto=format&fit=crop&w=1000&q=85'
   },
   {
     icon: Box,
     number: '03',
     title: '3D Designing',
     description: 'Professional CAD modelling, mechanical design and product development for your ideas.',
-    image: 'https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?w=1000&q=90'
+    image: 'https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?auto=format&fit=crop&w=1000&q=85'
   },
   {
     icon: Code2,
     number: '04',
     title: 'Programming & IoT',
     description: 'Embedded systems, microcontroller programming, automation and connected solutions.',
-    image: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1000&q=90'
+    image: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1000&q=85'
   },
   {
     icon: Headset,
     number: '05',
     title: 'Technical Consultation',
     description: 'Technical guidance, digital collaboration and engineering support for your projects.',
-    image: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=1000&q=90'
+    image: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1000&q=85'
   },
   {
     icon: Globe,
     number: '06',
     title: 'Website Development',
     description: 'Modern, responsive websites and digital solutions for businesses and projects.',
-    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000&q=90'
+    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85'
   },
   {
     icon: ShoppingBag,
     number: '07',
     title: 'Online Store',
     description: 'Explore electronic components, development boards, sensors and maker essentials.',
-    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1000&q=90'
+    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85'
   },
   {
     icon: Lightbulb,
     number: '08',
     title: 'Prototyping',
     description: 'Transform concepts into practical prototypes through engineering and creative development.',
-    image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1000&q=90'
+    image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85'
   }
 ];
 
@@ -86,6 +89,67 @@ const highlights = [
   { icon: Code2, label: 'Programming' },
   { icon: Globe, label: 'Digital Solutions' }
 ];
+
+/* ---------------------------------------
+   IMAGE FALLBACK
+   Prevents broken-image icons.
+--------------------------------------- */
+
+function handleImageError(event, title) {
+  const img = event.currentTarget;
+
+  if (img.dataset.fallbackUsed === 'true') {
+    img.style.visibility = 'hidden';
+    return;
+  }
+
+  img.dataset.fallbackUsed = 'true';
+
+  if (title === '3D Printing') {
+    const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#102b49"/>
+            <stop offset="100%" stop-color="#315f85"/>
+          </linearGradient>
+          <linearGradient id="machine" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e7f3fb"/>
+            <stop offset="100%" stop-color="#8faec5"/>
+          </linearGradient>
+        </defs>
+        <rect width="1000" height="650" fill="url(#bg)"/>
+        <circle cx="800" cy="110" r="190" fill="#4dd5e7" opacity=".09"/>
+        <circle cx="180" cy="550" r="240" fill="#6485ff" opacity=".10"/>
+        <g transform="translate(275 65)">
+          <rect x="75" y="55" width="400" height="440" rx="18" fill="#0a1d31" stroke="#8fb5d2" stroke-width="12"/>
+          <rect x="115" y="95" width="320" height="345" rx="8" fill="#183c5b" stroke="#b6d3e8" stroke-width="8"/>
+          <path d="M145 130 V410 M405 130 V410 M145 410 H405" stroke="#b8d4e8" stroke-width="12" fill="none"/>
+          <path d="M160 160 H390" stroke="#b8d4e8" stroke-width="9"/>
+          <rect x="235" y="145" width="85" height="45" rx="8" fill="#00b7d2"/>
+          <rect x="270" y="185" width="18" height="60" rx="5" fill="#d9edf8"/>
+          <path d="M279 245 L250 300 L308 300 Z" fill="#f4a340"/>
+          <path d="M250 300 L250 350 L308 350 L308 300" fill="#35c7d6"/>
+          <path d="M250 350 L235 375 L323 375 L308 350" fill="#35c7d6"/>
+          <rect x="130" y="455" width="290" height="22" rx="8" fill="#d4e5f0"/>
+          <circle cx="475" cy="135" r="38" fill="none" stroke="#e6f4fb" stroke-width="13"/>
+          <path d="M475 97 V135 L501 150" stroke="#e6f4fb" stroke-width="9" fill="none"/>
+          <path d="M130 35 H420" stroke="#8fb5d2" stroke-width="10"/>
+          <path d="M95 510 H455" stroke="#8fb5d2" stroke-width="13"/>
+        </g>
+        <text x="500" y="600" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="30" font-weight="bold" letter-spacing="5">3D PRINTING</text>
+      </svg>
+    `;
+
+    img.src = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+  } else {
+    img.style.visibility = 'hidden';
+  }
+}
+
+/* ---------------------------------------
+   CONTACT DROPDOWN
+--------------------------------------- */
 
 function ContactOptions() {
   return (
@@ -115,6 +179,10 @@ function ContactOptions() {
   );
 }
 
+/* ---------------------------------------
+   HEADER
+--------------------------------------- */
+
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -139,6 +207,7 @@ function Header() {
       </a>
 
       <button
+        type="button"
         className="kt-mobile-menu"
         onClick={() => setMenuOpen(!menuOpen)}
         aria-label="Toggle navigation"
@@ -150,6 +219,10 @@ function Header() {
   );
 }
 
+/* ---------------------------------------
+   HERO
+--------------------------------------- */
+
 function Hero() {
   return (
     <section className="kt-hero" id="home">
@@ -160,10 +233,11 @@ function Hero() {
           loop
           playsInline
           preload="metadata"
-          poster="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1800&q=85"
+          poster="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85"
         >
           <source src="/kadronic-showreel.mp4" type="video/mp4" />
         </video>
+        <div className="kt-video-fallback" />
       </div>
 
       <div className="kt-hero-overlay" />
@@ -217,6 +291,10 @@ function Hero() {
   );
 }
 
+/* ---------------------------------------
+   SERVICES
+--------------------------------------- */
+
 function Services() {
   return (
     <section className="kt-section kt-services" id="services">
@@ -232,18 +310,14 @@ function Services() {
       </div>
 
       <div className="kt-service-grid">
-        {services.map(({ icon: Icon, number, title, description, image, fallback }) => (
+        {services.map(({ icon: Icon, number, title, description, image }) => (
           <article className="kt-service-card" key={number}>
             <div className="kt-service-image">
               <img
                 src={image}
                 alt={title}
                 loading="lazy"
-                onError={(event) => {
-                  if (fallback && event.currentTarget.src !== fallback) {
-                    event.currentTarget.src = fallback;
-                  }
-                }}
+                onError={(event) => handleImageError(event, title)}
               />
 
               <span className="kt-service-number">{number}</span>
@@ -267,6 +341,10 @@ function Services() {
     </section>
   );
 }
+
+/* ---------------------------------------
+   ONLINE STORE PROMOTION
+--------------------------------------- */
 
 function Products() {
   return (
@@ -298,9 +376,12 @@ function Products() {
 
         <div className="kt-product-visual">
           <img
-            src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=90"
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=85"
             alt="Electronic components and development boards"
             loading="lazy"
+            onError={(event) => {
+              event.currentTarget.style.visibility = 'hidden';
+            }}
           />
 
           <div className="kt-product-overlay" />
@@ -322,6 +403,10 @@ function Products() {
     </section>
   );
 }
+
+/* ---------------------------------------
+   CONTACT
+--------------------------------------- */
 
 function Contact() {
   return (
@@ -347,6 +432,10 @@ function Contact() {
     </section>
   );
 }
+
+/* ---------------------------------------
+   FOOTER
+--------------------------------------- */
 
 function Footer() {
   return (
@@ -402,6 +491,10 @@ function Footer() {
     </footer>
   );
 }
+
+/* ---------------------------------------
+   MAIN APP
+--------------------------------------- */
 
 export default function App() {
   return (
@@ -554,6 +647,7 @@ export default function App() {
 
         .kt-video-background {
           z-index: -3;
+          background: #07162a;
         }
 
         .kt-video-background video {
@@ -775,7 +869,7 @@ export default function App() {
           height: 180px;
           position: relative;
           overflow: hidden;
-          background: #eaf1fa;
+          background: linear-gradient(135deg,#102b49,#315f85);
         }
 
         .kt-service-image img {
@@ -1060,7 +1154,6 @@ export default function App() {
           align-items: center;
           gap: 12px;
           padding: 13px;
-          text-decoration: none;
           color: #243750;
           border-radius: 10px;
           transition: background .2s;
@@ -1149,7 +1242,6 @@ export default function App() {
         .kt-footer-links span {
           color: #aab8cc;
           font-size: 12px;
-          text-decoration: none;
           line-height: 1.6;
           overflow-wrap: anywhere;
           transition: color .2s;
@@ -1172,7 +1264,7 @@ export default function App() {
           font-size: 11px;
         }
 
-        /* RESPONSIVE */
+        /* TABLET */
 
         @media(max-width: 1150px) {
           .kt-service-grid {
@@ -1187,6 +1279,8 @@ export default function App() {
             gap: 35px;
           }
         }
+
+        /* MOBILE */
 
         @media(max-width: 760px) {
           .kt-header {
@@ -1302,6 +1396,8 @@ export default function App() {
           }
         }
 
+        /* SMALL PHONES */
+
         @media(max-width: 480px) {
           .kt-brand img {
             width: 135px;
@@ -1408,6 +1504,8 @@ export default function App() {
             display: none;
           }
         }
+
+        /* ACCESSIBILITY */
 
         @media(prefers-reduced-motion: reduce) {
           .kt-website *,
