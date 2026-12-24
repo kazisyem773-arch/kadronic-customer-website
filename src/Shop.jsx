@@ -1,3 +1,4 @@
+
 import React, { useEffect, useMemo, useState } from 'react';
 import { supabase } from './supabase';
 import {
@@ -14,6 +15,19 @@ const money = (value) =>
     maximumFractionDigits: 2
   }).format(Number(value) || 0);
 
+const EMPTY_CUSTOMER = {
+  name: '',
+  phone: '',
+  email: '',
+  address: '',
+  landmark: '',
+  pin: '',
+  city: '',
+  state: '',
+  country: 'India',
+  notes: ''
+};
+
 export default function Shop() {
   const [products, setProducts] = useState([]);
   const [cart, setCart] = useState([]);
@@ -23,11 +37,7 @@ export default function Shop() {
   const [error, setError] = useState('');
   const [showCart, setShowCart] = useState(false);
   const [showCheckout, setShowCheckout] = useState(false);
-  const [customer, setCustomer] = useState({
-    name: '',
-    phone: '',
-    address: ''
-  });
+  const [customer, setCustomer] = useState(EMPTY_CUSTOMER);
 
   async function loadProducts() {
     setLoading(true);
@@ -75,6 +85,7 @@ export default function Shop() {
       category === 'All' || product.category === category;
 
     const term = search.toLowerCase();
+
     const matchesSearch =
       (product.name || '').toLowerCase().includes(term) ||
       (product.sku || '').toLowerCase().includes(term) ||
@@ -83,14 +94,25 @@ export default function Shop() {
     return matchesCategory && matchesSearch;
   });
 
-  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const cartTotal = cart.reduce(
-    (sum, item) => sum + item.quantity * Number(item.selling_price || 0),
+  const cartCount = cart.reduce(
+    (sum, item) => sum + item.quantity,
     0
   );
 
+  const cartTotal = cart.reduce(
+    (sum, item) =>
+      sum + item.quantity * Number(item.selling_price || 0),
+    0
+  );
+
+  function getCartQuantity(productId) {
+    return cart.find(item => item.id === productId)?.quantity || 0;
+  }
+
   function addToCart(product) {
-    if (Number(product.quantity) <= 0) return;
+    const stock = Number(product.quantity || 0);
+
+    if (stock <= 0) return;
 
     setCart(current => {
       const existing = current.find(item => item.id === product.id);
@@ -100,7 +122,8 @@ export default function Shop() {
           item.id === product.id
             ? {
                 ...item,
-                quantity: Math.min(item.quantity + 1, Number(product.quantity))
+                ...product,
+                quantity: Math.min(item.quantity + 1, stock)
               }
             : item
         );
@@ -135,39 +158,82 @@ export default function Shop() {
     setCart(current => current.filter(item => item.id !== id));
   }
 
+  function updateCustomer(field, value) {
+    setCustomer(current => ({
+      ...current,
+      [field]: value
+    }));
+  }
+
   function sendOrder(event) {
     event.preventDefault();
 
     if (!cart.length) return;
 
+    const invalidStockItem = cart.find(item => {
+      const product = products.find(p => p.id === item.id);
+      return !product || item.quantity > Number(product.quantity || 0);
+    });
+
+    if (invalidStockItem) {
+      alert(
+        `The available stock for ${invalidStockItem.name} has changed. Please update your cart before sending the request.`
+      );
+      loadProducts();
+      return;
+    }
+
     const orderNumber = `KAD-${Date.now().toString().slice(-8)}`;
 
     const itemLines = cart.map((item, index) => {
-      const lineTotal = Number(item.selling_price || 0) * item.quantity;
+      const lineTotal =
+        Number(item.selling_price || 0) * item.quantity;
 
-      return `${index + 1}. ${item.name}\n   SKU: ${item.sku || 'N/A'}\n   Quantity: ${item.quantity}\n   Unit price: ${money(item.selling_price)}\n   Subtotal: ${money(lineTotal)}`;
+      return [
+        `${index + 1}. ${item.name}`,
+        `   SKU: ${item.sku || 'N/A'}`,
+        `   Quantity: ${item.quantity} ${item.unit || 'pcs'}`,
+        `   Unit price: ${money(item.selling_price)}`,
+        `   Subtotal: ${money(lineTotal)}`
+      ].join('\n');
     });
 
     const message = [
-      '*KADRONIC TECHNOLOGIES - ORDER REQUEST*',
+      '*KADRONIC TECHNOLOGIES*',
+      '*NEW ORDER REQUEST*',
       '',
-      `Order reference: ${orderNumber}`,
+      `Order Reference: ${orderNumber}`,
       '',
-      '*Customer details*',
-      `Name: ${customer.name}`,
+      '*CUSTOMER DETAILS*',
+      `Full Name: ${customer.name}`,
       `Phone: ${customer.phone}`,
-      `Delivery address: ${customer.address}`,
+      `Email: ${customer.email || 'Not provided'}`,
       '',
-      '*Items requested*',
+      '*DELIVERY ADDRESS*',
+      `Address: ${customer.address}`,
+      `Landmark: ${customer.landmark || 'Not provided'}`,
+      `PIN Code: ${customer.pin}`,
+      `City: ${customer.city}`,
+      `State: ${customer.state}`,
+      `Country: ${customer.country}`,
+      '',
+      '*ORDER ITEMS*',
       ...itemLines,
       '',
-      `*Total: ${money(cartTotal)}*`,
+      `*TOTAL: ${money(cartTotal)}*`,
       '',
-      'Please contact me to confirm availability and payment.'
+      `Additional Notes: ${customer.notes || 'None'}`,
+      '',
+      'Please confirm product availability, final delivery charges and payment details.',
+      '',
+      'Thank you.'
     ].join('\n');
 
+    const whatsappUrl =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
     window.open(
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+      whatsappUrl,
       '_blank',
       'noopener,noreferrer'
     );
@@ -365,6 +431,39 @@ export default function Shop() {
           background: #cbd5e1;
           cursor: not-allowed;
         }
+
+        /* PRODUCT QUANTITY */
+
+        .kt-product-quantity {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          border: 1px solid #dce4ef;
+          border-radius: 9px;
+          padding: 4px;
+          background: #f8fafc;
+        }
+        .kt-product-quantity button {
+          width: 29px;
+          height: 29px;
+          display: grid;
+          place-items: center;
+          border: 0;
+          border-radius: 6px;
+          background: #1769aa;
+          color: white;
+          cursor: pointer;
+        }
+        .kt-product-quantity button:disabled {
+          background: #cbd5e1;
+          cursor: not-allowed;
+        }
+        .kt-product-quantity strong {
+          min-width: 17px;
+          text-align: center;
+          font-size: 13px;
+        }
+
         .kt-shop-message {
           background: white;
           border: 1px solid #e5eaf2;
@@ -442,6 +541,14 @@ export default function Shop() {
           font: inherit;
           font-weight: 800;
           cursor: pointer;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 9px;
+        }
+        .kt-checkout-button:disabled {
+          opacity: .6;
+          cursor: not-allowed;
         }
         .kt-checkout-form label {
           display: block;
@@ -450,7 +557,8 @@ export default function Shop() {
           margin: 17px 0 7px;
         }
         .kt-checkout-form input,
-        .kt-checkout-form textarea {
+        .kt-checkout-form textarea,
+        .kt-checkout-form select {
           width: 100%;
           box-sizing: border-box;
           border: 1px solid #dce4ef;
@@ -458,10 +566,27 @@ export default function Shop() {
           padding: 12px;
           font: inherit;
           outline-color: #1769aa;
+          background: white;
         }
         .kt-checkout-form textarea {
-          min-height: 90px;
+          min-height: 85px;
           resize: vertical;
+        }
+        .kt-checkout-form input:focus,
+        .kt-checkout-form textarea:focus,
+        .kt-checkout-form select:focus {
+          border-color: #1769aa;
+          box-shadow: 0 0 0 3px #1769aa18;
+        }
+        .kt-form-row {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+        .kt-form-note {
+          font-size: 12px;
+          color: #64748b;
+          line-height: 1.6;
         }
         .kt-shop-back {
           color: white;
@@ -481,15 +606,24 @@ export default function Shop() {
           .kt-product-price { font-size: 14px; }
           .kt-add-button { padding: 8px; font-size: 11px; }
           .kt-shop-hero { padding: 35px 20px; }
+          .kt-product-bottom { align-items: flex-start; flex-direction: column; }
+          .kt-product-quantity { align-self: flex-start; }
+          .kt-form-row { grid-template-columns: 1fr; gap: 0; }
         }
       `}</style>
 
       <header className="kt-shop-top">
-        <div className="kt-shop-brand">KADRONIC <span>TECHNOLOGIES</span></div>
-        <button className="kt-shop-cart" onClick={() => {
-          setShowCart(true);
-          setShowCheckout(false);
-        }}>
+        <div className="kt-shop-brand">
+          KADRONIC <span>TECHNOLOGIES</span>
+        </div>
+
+        <button
+          className="kt-shop-cart"
+          onClick={() => {
+            setShowCart(true);
+            setShowCheckout(false);
+          }}
+        >
           <ShoppingCart size={19} />
           Cart ({cartCount})
         </button>
@@ -499,8 +633,11 @@ export default function Shop() {
         <a className="kt-shop-back" href="/">
           <ArrowLeft size={16} /> Back to Home
         </a>
+
         <h1>Explore Our Products</h1>
-        <p>Discover electronics components and technical products from KADRONIC Technologies.</p>
+        <p>
+          Discover electronics components and technical products from KADRONIC Technologies.
+        </p>
       </section>
 
       <main className="kt-shop-content">
@@ -513,6 +650,7 @@ export default function Shop() {
               placeholder="Search components, products or SKU..."
             />
           </div>
+
           <button className="kt-shop-category" onClick={loadProducts}>
             <RefreshCw size={15} /> Refresh
           </button>
@@ -532,12 +670,15 @@ export default function Shop() {
 
         {loading ? (
           <div className="kt-shop-message">
-            <LoaderCircle size={28} /> <p>Loading products...</p>
+            <LoaderCircle size={28} />
+            <p>Loading products...</p>
           </div>
         ) : error ? (
           <div className="kt-shop-message">
             <p>Unable to load products: {error}</p>
-            <button className="kt-add-button" onClick={loadProducts}>Try again</button>
+            <button className="kt-add-button" onClick={loadProducts}>
+              Try again
+            </button>
           </div>
         ) : filteredProducts.length === 0 ? (
           <div className="kt-shop-message">
@@ -549,6 +690,7 @@ export default function Shop() {
             {filteredProducts.map(product => {
               const stock = Number(product.quantity || 0);
               const price = Number(product.selling_price || 0);
+              const selectedQuantity = getCartQuantity(product.id);
 
               return (
                 <article className="kt-product-card" key={product.id}>
@@ -568,9 +710,12 @@ export default function Shop() {
                     <span className="kt-product-category">
                       {product.category || 'Component'}
                     </span>
+
                     <h3>{product.name}</h3>
+
                     <p className="kt-product-description">
-                      {product.description || 'Quality product from KADRONIC Technologies.'}
+                      {product.description ||
+                        'Quality product from KADRONIC Technologies.'}
                     </p>
 
                     <div className="kt-product-bottom">
@@ -578,18 +723,49 @@ export default function Shop() {
                         <div className="kt-product-price">
                           {price > 0 ? money(price) : 'Price on request'}
                         </div>
+
                         <div className="kt-product-stock">
-                          {stock > 0 ? `${stock} ${product.unit || 'pcs'} available` : 'Out of Stock'}
+                          {stock > 0
+                            ? `${stock} ${product.unit || 'pcs'} available`
+                            : 'Out of Stock'}
                         </div>
                       </div>
 
-                      <button
-                        className="kt-add-button"
-                        disabled={stock <= 0 || price <= 0}
-                        onClick={() => addToCart(product)}
-                      >
-                        {stock <= 0 ? 'Unavailable' : price <= 0 ? 'Ask Price' : 'Add to Cart'}
-                      </button>
+                      {stock <= 0 ? (
+                        <button className="kt-add-button" disabled>
+                          Unavailable
+                        </button>
+                      ) : price <= 0 ? (
+                        <button className="kt-add-button" disabled>
+                          Ask Price
+                        </button>
+                      ) : selectedQuantity === 0 ? (
+                        <button
+                          className="kt-add-button"
+                          onClick={() => addToCart(product)}
+                        >
+                          Add to Cart
+                        </button>
+                      ) : (
+                        <div className="kt-product-quantity">
+                          <button
+                            aria-label={`Decrease ${product.name} quantity`}
+                            onClick={() => updateCartQuantity(product.id, -1)}
+                          >
+                            <Minus size={15} />
+                          </button>
+
+                          <strong>{selectedQuantity}</strong>
+
+                          <button
+                            aria-label={`Increase ${product.name} quantity`}
+                            disabled={selectedQuantity >= stock}
+                            onClick={() => addToCart(product)}
+                          >
+                            <Plus size={15} />
+                          </button>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </article>
@@ -600,11 +776,22 @@ export default function Shop() {
       </main>
 
       {showCart && (
-        <div className="kt-shop-overlay" onClick={() => setShowCart(false)}>
-          <section className="kt-shop-panel" onClick={e => e.stopPropagation()}>
+        <div
+          className="kt-shop-overlay"
+          onClick={() => setShowCart(false)}
+        >
+          <section
+            className="kt-shop-panel"
+            onClick={e => e.stopPropagation()}
+          >
             <div className="kt-shop-panel-head">
               <h2>{showCheckout ? 'Checkout' : 'Your Cart'}</h2>
-              <button className="kt-shop-close" onClick={() => setShowCart(false)}>
+
+              <button
+                className="kt-shop-close"
+                onClick={() => setShowCart(false)}
+                aria-label="Close cart"
+              >
                 <X size={20} />
               </button>
             </div>
@@ -612,27 +799,54 @@ export default function Shop() {
             {!showCheckout ? (
               <>
                 {cart.length === 0 ? (
-                  <div className="kt-shop-message">Your cart is empty.</div>
+                  <div className="kt-shop-message">
+                    Your cart is empty.
+                  </div>
                 ) : (
                   cart.map(item => (
                     <div className="kt-cart-item" key={item.id}>
                       <div>
                         <h4>{item.name}</h4>
                         <small>{money(item.selling_price)} each</small>
+
                         <div className="kt-quantity">
-                          <button onClick={() => updateCartQuantity(item.id, -1)}>
+                          <button
+                            aria-label={`Decrease ${item.name}`}
+                            onClick={() => updateCartQuantity(item.id, -1)}
+                          >
                             <Minus size={14} />
                           </button>
+
                           {item.quantity}
-                          <button onClick={() => updateCartQuantity(item.id, 1)}>
+
+                          <button
+                            aria-label={`Increase ${item.name}`}
+                            disabled={
+                              item.quantity >=
+                              Number(
+                                products.find(p => p.id === item.id)?.quantity ??
+                                item.quantity
+                              )
+                            }
+                            onClick={() => updateCartQuantity(item.id, 1)}
+                          >
                             <Plus size={14} />
                           </button>
-                          <button onClick={() => removeFromCart(item.id)}>
+
+                          <button
+                            aria-label={`Remove ${item.name}`}
+                            onClick={() => removeFromCart(item.id)}
+                          >
                             <X size={14} />
                           </button>
                         </div>
                       </div>
-                      <strong>{money(Number(item.selling_price) * item.quantity)}</strong>
+
+                      <strong>
+                        {money(
+                          Number(item.selling_price) * item.quantity
+                        )}
+                      </strong>
                     </div>
                   ))
                 )}
@@ -643,39 +857,123 @@ export default function Shop() {
                       <span>Total</span>
                       <span>{money(cartTotal)}</span>
                     </div>
-                    <button className="kt-checkout-button" onClick={() => setShowCheckout(true)}>
+
+                    <button
+                      className="kt-checkout-button"
+                      onClick={() => setShowCheckout(true)}
+                    >
                       Proceed to Checkout
                     </button>
                   </>
                 )}
               </>
             ) : (
-              <form className="kt-checkout-form" onSubmit={sendOrder}>
-                <p>Enter your details to send your order request through WhatsApp.</p>
+              <form
+                className="kt-checkout-form"
+                onSubmit={sendOrder}
+              >
+                <p>
+                  Please provide your contact and delivery details.
+                  Our team will contact you to confirm your order.
+                </p>
 
-                <label>Full Name</label>
+                <label>Full Name *</label>
                 <input
                   required
+                  autoComplete="name"
                   value={customer.name}
-                  onChange={e => setCustomer({ ...customer, name: e.target.value })}
-                  placeholder="Your name"
+                  onChange={e => updateCustomer('name', e.target.value)}
+                  placeholder="Enter your full name"
                 />
 
-                <label>Phone Number</label>
-                <input
-                  required
-                  type="tel"
-                  value={customer.phone}
-                  onChange={e => setCustomer({ ...customer, phone: e.target.value })}
-                  placeholder="Your contact number"
-                />
+                <div className="kt-form-row">
+                  <div>
+                    <label>Phone Number *</label>
+                    <input
+                      required
+                      type="tel"
+                      autoComplete="tel"
+                      value={customer.phone}
+                      onChange={e => updateCustomer('phone', e.target.value)}
+                      placeholder="Contact number"
+                    />
+                  </div>
 
-                <label>Delivery Address</label>
+                  <div>
+                    <label>Email Address</label>
+                    <input
+                      type="email"
+                      autoComplete="email"
+                      value={customer.email}
+                      onChange={e => updateCustomer('email', e.target.value)}
+                      placeholder="Email (optional)"
+                    />
+                  </div>
+                </div>
+
+                <label>House / Building / Street Address *</label>
                 <textarea
                   required
+                  autoComplete="street-address"
                   value={customer.address}
-                  onChange={e => setCustomer({ ...customer, address: e.target.value })}
-                  placeholder="Full delivery address"
+                  onChange={e => updateCustomer('address', e.target.value)}
+                  placeholder="House number, building name, street and area"
+                />
+
+                <label>Landmark</label>
+                <input
+                  value={customer.landmark}
+                  onChange={e => updateCustomer('landmark', e.target.value)}
+                  placeholder="Nearby landmark (optional)"
+                />
+
+                <div className="kt-form-row">
+                  <div>
+                    <label>PIN / ZIP Code *</label>
+                    <input
+                      required
+                      autoComplete="postal-code"
+                      value={customer.pin}
+                      onChange={e => updateCustomer('pin', e.target.value)}
+                      placeholder="PIN code"
+                    />
+                  </div>
+
+                  <div>
+                    <label>City *</label>
+                    <input
+                      required
+                      autoComplete="address-level2"
+                      value={customer.city}
+                      onChange={e => updateCustomer('city', e.target.value)}
+                      placeholder="City"
+                    />
+                  </div>
+                </div>
+
+                <label>State *</label>
+                <input
+                  required
+                  autoComplete="address-level1"
+                  value={customer.state}
+                  onChange={e => updateCustomer('state', e.target.value)}
+                  placeholder="State"
+                />
+
+                <label>Country *</label>
+                <input
+                  required
+                  autoComplete="country-name"
+                  value={customer.country}
+                  onChange={e => updateCustomer('country', e.target.value)}
+                  placeholder="Country"
+                />
+
+                <label>Order Notes</label>
+                <textarea
+                  value={customer.notes}
+                  onChange={e => updateCustomer('notes', e.target.value)}
+                  placeholder="Any additional delivery instructions or requests (optional)"
                 />
 
                 <div className="kt-cart-total">
@@ -683,12 +981,18 @@ export default function Shop() {
                   <span>{money(cartTotal)}</span>
                 </div>
 
-                <button className="kt-checkout-button" type="submit">
-                  <MessageCircle size={17} /> Send Order Request on WhatsApp
+                <button
+                  className="kt-checkout-button"
+                  type="submit"
+                >
+                  <MessageCircle size={17} />
+                  Send Order Request on WhatsApp
                 </button>
 
-                <p style={{ fontSize: 12, color: '#64748b', lineHeight: 1.5 }}>
-                  Your order is a request, not a confirmed purchase. Our team will contact you to confirm availability and payment.
+                <p className="kt-form-note">
+                  Your order is a request, not a confirmed purchase.
+                  Our team will contact you to confirm stock availability,
+                  delivery charges and payment details.
                 </p>
 
                 <button
