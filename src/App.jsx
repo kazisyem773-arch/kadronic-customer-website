@@ -2,7 +2,8 @@
 import React from 'react';
 import {
   Cpu, Printer, Box, Lightbulb, Headset,
-  ShoppingBag, Search, Menu, ArrowRight, Zap
+  ShoppingBag, Search, Menu, ArrowRight, Zap,
+  Globe
 } from 'lucide-react';
 
 const services = [
@@ -30,6 +31,11 @@ const services = [
     icon: Headset,
     title: 'Technical Consultation',
     description: 'Technical guidance and support for your electronics projects.'
+  },
+  {
+    icon: Globe,
+    title: 'Website Development',
+    description: 'Professional websites and digital solutions for your business.'
   }
 ];
 
@@ -37,12 +43,12 @@ export default function App() {
   return (
     <div className="website">
       <header className="navbar">
-        <a href="#" className="brand">
-          <span className="brand-icon">K</span>
-          <span>
-            <strong>KADRONIC</strong>
-            <small>TECHNOLOGIES</small>
-          </span>
+        <a href="#home" className="brand">
+          <img
+            src="/kadronic-logo.webp"
+            alt="KADRONIC Technologies"
+            className="brand-logo"
+          />
         </a>
 
         <nav>
@@ -89,7 +95,11 @@ export default function App() {
             <div className="orbit orbit-one"></div>
             <div className="orbit orbit-two"></div>
             <div className="hero-symbol">
-              <span>K</span>
+              <img
+                src="/kadronic-k.webp"
+                alt="KADRONIC"
+                className="hero-logo"
+              />
               <small>ENGINEER YOUR IDEAS</small>
             </div>
             <div className="floating-chip chip-one">PCB</div>
@@ -113,7 +123,9 @@ export default function App() {
                   <div className="service-icon">
                     <Icon size={26} />
                   </div>
-                  <span className="service-number">0{index + 1}</span>
+                  <span className="service-number">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
                 </article>
@@ -150,16 +162,34 @@ export default function App() {
             <h2>Let's Build Something Great.</h2>
             <p>Get in touch with KADRONIC Technologies.</p>
           </div>
-          <a href="mailto:contact@kadronictechnologies.com">
+          <a href="https://wa.me/918050111705" target="_blank" rel="noreferrer">
             Contact Us <ArrowRight size={18} />
           </a>
         </section>
       </main>
 
       <footer>
-        <div className="footer-brand">KADRONIC TECHNOLOGIES</div>
+        <img
+          src="/kadronic-logo.webp"
+          alt="KADRONIC Technologies"
+          className="footer-logo"
+        />
         <p>Turning Ideas Into Innovation.</p>
-        <small>© {new Date().getFullYear()} KADRONIC Technologies. All rights reserved.</small>
+
+        <div className="footer-contact">
+          <a href="https://wa.me/918050111705" target="_blank" rel="noreferrer">
+            WhatsApp: +91 8050111705
+          </a>
+          <a href="mailto:customerservice.kadronictech@gmail.com">
+            customerservice.kadronictech@gmail.com
+          </a>
+          <span>Instagram: Kadronic Technologies</span>
+        </div>
+
+        <small>
+          © {new Date().getFullYear()} KADRONIC Technologies.
+          All rights reserved.
+        </small>
       </footer>
     </div>
   );
