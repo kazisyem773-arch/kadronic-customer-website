@@ -502,3 +502,92 @@ footer small {
     width: 100%;
   }
 }
+
+/* PROFESSIONAL CONTACT DROPDOWN */
+
+.contact-options {
+  position: relative;
+  display: inline-block;
+  z-index: 20;
+}
+
+.contact-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 25px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #168bff, #0870dc);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 25px rgba(0, 130, 255, 0.22);
+}
+
+.contact-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.contact-trigger:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 130, 255, 0.35);
+}
+
+.contact-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 220px;
+  padding: 8px;
+  background: #111e32;
+  border: 1px solid rgba(80, 170, 255, 0.25);
+  border-radius: 14px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  animation: contactMenuShow 0.2s ease;
+}
+
+.contact-menu a {
+  display: flex;
+  align-items: center;
+  padding: 13px 15px;
+  border-radius: 9px;
+  color: #eaf4ff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.contact-menu a:hover {
+  background: rgba(35, 145, 255, 0.15);
+  color: #48baff;
+}
+
+@keyframes contactMenuShow {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-trigger {
+    padding: 13px 18px;
+    font-size: 14px;
+  }
+
+  .contact-menu {
+    width: 200px;
+  }
+}
