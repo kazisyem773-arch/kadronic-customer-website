@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Cpu,
   Printer,
@@ -15,11 +15,8 @@ import {
   ChevronRight,
   MessageCircle,
   Mail,
-  Layers,
-  Wrench,
   CircuitBoard,
   CheckCircle2,
-  Monitor,
   ShoppingCart
 } from 'lucide-react';
 
@@ -28,73 +25,58 @@ const services = [
     icon: Cpu,
     number: '01',
     title: 'Electronics & Components',
-    description:
-      'Microcontrollers, sensors, development boards and electronic components for your next project.',
-    image:
-      'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000&q=90'
+    description: 'Microcontrollers, sensors, development boards and electronic components for your next project.',
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000&q=90'
   },
   {
     icon: Printer,
     number: '02',
     title: '3D Printing',
-    description:
-      'Custom 3D printed parts, functional components, models and engineering prototypes.',
-    image:
-      'https://images.unsplash.com/photo-1631556097152-c39479bbff2c?w=1000&q=90'
+    description: 'Custom 3D printed parts, functional components, models and engineering prototypes.',
+    image: 'https://images.unsplash.com/photo-1631556097152-c39479bbfffd?auto=format&fit=crop&w=1000&q=85',
+    fallback: 'https://images.unsplash.com/photo-1612698093158-e07ac200d4ba?auto=format&fit=crop&w=1000&q=85'
   },
   {
     icon: Box,
     number: '03',
     title: '3D Designing',
-    description:
-      'Professional CAD modelling, mechanical design and product development for your ideas.',
-    image:
-      'https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?w=1000&q=90'
+    description: 'Professional CAD modelling, mechanical design and product development for your ideas.',
+    image: 'https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?w=1000&q=90'
   },
   {
     icon: Code2,
     number: '04',
     title: 'Programming & IoT',
-    description:
-      'Embedded systems, microcontroller programming, automation and connected solutions.',
-    image:
-      'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1000&q=90'
+    description: 'Embedded systems, microcontroller programming, automation and connected solutions.',
+    image: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1000&q=90'
   },
   {
     icon: Headset,
     number: '05',
     title: 'Technical Consultation',
-    description:
-      'Technical guidance, digital collaboration and engineering support for your projects.',
-    image:
-      'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=1000&q=90'
+    description: 'Technical guidance, digital collaboration and engineering support for your projects.',
+    image: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=1000&q=90'
   },
   {
     icon: Globe,
     number: '06',
     title: 'Website Development',
-    description:
-      'Modern, responsive websites and digital solutions for businesses and projects.',
-    image:
-      'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000&q=90'
+    description: 'Modern, responsive websites and digital solutions for businesses and projects.',
+    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000&q=90'
   },
   {
     icon: ShoppingBag,
     number: '07',
     title: 'Online Store',
-    description:
-      'Explore electronic components, development boards, sensors and maker essentials.',
-    image:
-      'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1000&q=90'
+    description: 'Explore electronic components, development boards, sensors and maker essentials.',
+    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1000&q=90'
   },
   {
     icon: Lightbulb,
     number: '08',
     title: 'Prototyping',
-    description:
-      'Transform concepts into practical prototypes through engineering and creative development.',
-    image:
-      'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1000&q=90'
+    description: 'Transform concepts into practical prototypes through engineering and creative development.',
+    image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1000&q=90'
   }
 ];
 
@@ -113,11 +95,7 @@ function ContactOptions() {
       </summary>
 
       <div className="kt-dropdown-content">
-        <a
-          href="https://wa.me/918050111705"
-          target="_blank"
-          rel="noreferrer"
-        >
+        <a href="https://wa.me/918050111705" target="_blank" rel="noreferrer">
           <MessageCircle size={20} />
           <span>
             <strong>WhatsApp</strong>
@@ -254,10 +232,19 @@ function Services() {
       </div>
 
       <div className="kt-service-grid">
-        {services.map(({ icon: Icon, number, title, description, image }) => (
+        {services.map(({ icon: Icon, number, title, description, image, fallback }) => (
           <article className="kt-service-card" key={number}>
             <div className="kt-service-image">
-              <img src={image} alt={title} loading="lazy" />
+              <img
+                src={image}
+                alt={title}
+                loading="lazy"
+                onError={(event) => {
+                  if (fallback && event.currentTarget.src !== fallback) {
+                    event.currentTarget.src = fallback;
+                  }
+                }}
+              />
 
               <span className="kt-service-number">{number}</span>
 
@@ -299,18 +286,9 @@ function Products() {
           </p>
 
           <div className="kt-product-features">
-            <div>
-              <CheckCircle2 size={17} />
-              Electronic Components
-            </div>
-            <div>
-              <CheckCircle2 size={17} />
-              Sensors & Modules
-            </div>
-            <div>
-              <CheckCircle2 size={17} />
-              Development Boards
-            </div>
+            <div><CheckCircle2 size={17} /> Electronic Components</div>
+            <div><CheckCircle2 size={17} /> Sensors & Modules</div>
+            <div><CheckCircle2 size={17} /> Development Boards</div>
           </div>
 
           <a href="#contact" className="kt-button kt-button-primary">
@@ -402,11 +380,7 @@ function Footer() {
         <div className="kt-footer-links">
           <strong>Get in Touch</strong>
 
-          <a
-            href="https://wa.me/918050111705"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a href="https://wa.me/918050111705" target="_blank" rel="noreferrer">
             WhatsApp: +91 8050111705
           </a>
 
@@ -542,6 +516,12 @@ export default function App() {
           box-shadow: 0 12px 30px rgba(35,100,190,.2);
         }
 
+        .kt-button-primary {
+          background: linear-gradient(105deg,#00a9c7,#416de9 65%,#8562dc);
+          color: white;
+          box-shadow: 0 10px 28px rgba(0,150,210,.23);
+        }
+
         .kt-mobile-menu {
           display: none;
           border: 0;
@@ -609,14 +589,8 @@ export default function App() {
         }
 
         @keyframes ktAppear {
-          from {
-            opacity: 0;
-            transform: translateY(24px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
+          from { opacity: 0; transform: translateY(24px); }
+          to { opacity: 1; transform: translateY(0); }
         }
 
         .kt-hero-label,
@@ -649,10 +623,7 @@ export default function App() {
         }
 
         @keyframes ktPulse {
-          50% {
-            opacity: .35;
-            box-shadow: 0 0 3px #39e3cb;
-          }
+          50% { opacity: .35; box-shadow: 0 0 3px #39e3cb; }
         }
 
         .kt-hero h1 {
@@ -687,12 +658,6 @@ export default function App() {
           gap: 15px;
           flex-wrap: wrap;
           margin-top: 34px;
-        }
-
-        .kt-button-primary {
-          background: linear-gradient(105deg,#00a9c7,#416de9 65%,#8562dc);
-          color: white;
-          box-shadow: 0 10px 28px rgba(0,150,210,.23);
         }
 
         .kt-button-glass {
@@ -1086,14 +1051,8 @@ export default function App() {
         }
 
         @keyframes ktMenuIn {
-          from {
-            opacity: 0;
-            transform: translateY(-6px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
+          from { opacity: 0; transform: translateY(-6px); }
+          to { opacity: 1; transform: translateY(0); }
         }
 
         .kt-dropdown-content a {
