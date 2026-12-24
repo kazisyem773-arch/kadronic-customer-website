@@ -695,3 +695,178 @@ html {
     transition: none;
   }
 }
+
+/* ==========================================
+   KADRONIC — FUTURE AI TECHNOLOGY IDENTITY
+   ========================================== */
+
+:root {
+  --ai-cyan: #35e8ff;
+  --ai-violet: #9872ff;
+  --ai-pink: #ed65d9;
+  --ai-text: #edf5ff;
+  --ai-muted: #a5b5cc;
+}
+
+body {
+  background: #070910;
+  color: var(--ai-text);
+}
+
+.website {
+  background:
+    radial-gradient(ellipse at 12% 15%, rgba(95, 64, 210, 0.19), transparent 34%),
+    radial-gradient(ellipse at 85% 20%, rgba(0, 220, 255, 0.13), transparent 32%),
+    radial-gradient(ellipse at 52% 70%, rgba(181, 55, 210, 0.09), transparent 38%),
+    linear-gradient(135deg, #080a13, #10101e 50%, #080b13);
+}
+
+/* AI-inspired ambient lighting */
+.website::before {
+  background-image:
+    radial-gradient(circle, rgba(53, 232, 255, 0.55) 1px, transparent 1.5px),
+    linear-gradient(rgba(152, 114, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(152, 114, 255, 0.07) 1px, transparent 1px);
+  background-size: 90px 90px, 45px 45px, 45px 45px;
+  opacity: 0.23;
+}
+
+/* Navigation */
+.navbar {
+  background: rgba(8, 11, 23, 0.76);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(152, 114, 255, 0.16);
+}
+
+/* Hero — AI laboratory atmosphere */
+.hero {
+  background:
+    radial-gradient(ellipse at 75% 45%, rgba(53, 232, 255, 0.16), transparent 30%),
+    radial-gradient(ellipse at 82% 55%, rgba(152, 114, 255, 0.2), transparent 42%),
+    linear-gradient(115deg, rgba(12, 13, 27, 0.75), rgba(15, 13, 29, 0.4));
+  border-bottom: 1px solid rgba(152, 114, 255, 0.15);
+}
+
+.hero h1 span {
+  background: linear-gradient(
+    100deg,
+    #35e8ff 0%,
+    #9872ff 50%,
+    #ed65d9 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.eyebrow {
+  color: var(--ai-cyan);
+  letter-spacing: 2px;
+}
+
+/* Futuristic hero symbol */
+.hero-symbol {
+  background:
+    radial-gradient(circle at 50% 40%, rgba(53, 232, 255, 0.17), transparent 65%),
+    linear-gradient(145deg, rgba(35, 29, 65, 0.8), rgba(10, 16, 31, 0.92));
+  border: 1px solid rgba(53, 232, 255, 0.4);
+  box-shadow:
+    0 0 35px rgba(53, 232, 255, 0.13),
+    0 0 85px rgba(152, 114, 255, 0.18),
+    inset 0 0 35px rgba(152, 114, 255, 0.12);
+}
+
+.orbit {
+  border-color: rgba(53, 232, 255, 0.4);
+  box-shadow: 0 0 18px rgba(53, 232, 255, 0.12);
+}
+
+.floating-chip {
+  background: rgba(21, 24, 45, 0.88);
+  border: 1px solid rgba(152, 114, 255, 0.55);
+  color: #c9baff;
+  box-shadow: 0 0 22px rgba(152, 114, 255, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+/* Service cards */
+.service-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(152, 114, 255, 0.12), transparent 45%),
+    linear-gradient(145deg, rgba(27, 27, 48, 0.88), rgba(12, 15, 29, 0.95));
+  border: 1px solid rgba(152, 114, 255, 0.22);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.service-card:hover {
+  border-color: rgba(53, 232, 255, 0.65);
+  box-shadow:
+    0 15px 45px rgba(53, 232, 255, 0.09),
+    0 0 30px rgba(152, 114, 255, 0.13);
+}
+
+.service-icon {
+  color: var(--ai-cyan);
+  background: linear-gradient(
+    135deg,
+    rgba(53, 232, 255, 0.14),
+    rgba(152, 114, 255, 0.17)
+  );
+  border: 1px solid rgba(53, 232, 255, 0.2);
+}
+
+/* Buttons */
+.primary-button,
+.contact-trigger {
+  background: linear-gradient(105deg, #16bcd6, #7655e9 65%, #a94dd0);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 28px rgba(112, 83, 225, 0.25);
+}
+
+.primary-button:hover,
+.contact-trigger:hover {
+  box-shadow: 0 10px 35px rgba(53, 232, 255, 0.25);
+}
+
+/* Products */
+.products {
+  background:
+    radial-gradient(ellipse at 90% 10%, rgba(53, 232, 255, 0.1), transparent 45%),
+    linear-gradient(140deg, rgba(25, 22, 44, 0.8), rgba(10, 14, 27, 0.85));
+  border: 1px solid rgba(152, 114, 255, 0.2);
+}
+
+/* Contact banner */
+.contact-banner {
+  background:
+    radial-gradient(ellipse at 85% 50%, rgba(53, 232, 255, 0.16), transparent 40%),
+    radial-gradient(ellipse at 15% 50%, rgba(152, 114, 255, 0.17), transparent 45%),
+    linear-gradient(120deg, #171329, #101525);
+  border: 1px solid rgba(152, 114, 255, 0.3);
+}
+
+/* Contact dropdown */
+.contact-menu {
+  background: #17172a;
+  border-color: rgba(53, 232, 255, 0.3);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+}
+
+.contact-menu a:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(53, 232, 255, 0.12),
+    rgba(152, 114, 255, 0.15)
+  );
+  color: var(--ai-cyan);
+}
+
+/* Footer */
+footer {
+  background: linear-gradient(180deg, #111020, #070910);
+  border-top: 1px solid rgba(152, 114, 255, 0.22);
+}
+
+.footer-contact a:hover {
+  color: var(--ai-cyan);
+}
