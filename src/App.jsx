@@ -45,7 +45,7 @@ export default function App() {
       <header className="navbar">
         <a href="#home" className="brand">
           <img
-            src="/kadronic-logo.webp"
+            src="/kad%20logo.png"
             alt="KADRONIC Technologies"
             className="brand-logo"
           />
@@ -96,7 +96,7 @@ export default function App() {
             <div className="orbit orbit-two"></div>
             <div className="hero-symbol">
               <img
-                src="/kadronic-k.webp"
+                src="/kadronic-k.png"
                 alt="KADRONIC"
                 className="hero-logo"
               />
@@ -170,7 +170,7 @@ export default function App() {
 
       <footer>
         <img
-          src="/kadronic-logo.webp"
+          src="/kad%20logo.png"
           alt="KADRONIC Technologies"
           className="footer-logo"
         />
