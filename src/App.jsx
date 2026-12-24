@@ -6,9 +6,7 @@ import {
   Box,
   Headset,
   ShoppingBag,
-  Search,
   ArrowRight,
-  Zap,
   Globe,
   Code2,
   Menu,
@@ -21,6 +19,7 @@ import {
   Lightbulb
 } from 'lucide-react';
 
+// HERO SLIDESHOW IMAGES
 const slides = [
   {
     title: '3D Printing',
@@ -39,26 +38,27 @@ const slides = [
   {
     title: 'Technical Consultation',
     subtitle: 'Technical guidance, digital collaboration and engineering support.',
-    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1800&q=90',
+    image: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=1800&q=90',
     tag: 'TECHNICAL SUPPORT',
     icon: Headset
   },
   {
     title: 'Online Store',
     subtitle: 'Explore electronic components, sensors and development boards.',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1800&q=90',
+    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1800&q=90',
     tag: 'ELECTRONICS SHOPPING',
     icon: ShoppingBag
   },
   {
     title: 'Website Development',
     subtitle: 'Modern websites and digital experiences for your business.',
-    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1800&q=90',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1800&q=90',
     tag: 'DIGITAL SOLUTIONS',
     icon: Globe
   }
 ];
 
+// SERVICES SECTION IMAGES
 const services = [
   {
     icon: Cpu,
@@ -88,19 +88,19 @@ const services = [
     icon: Headset,
     title: 'Technical Consultation',
     description: 'Practical technical guidance for electronics and engineering projects.',
-    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&q=90'
+    image: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=900&q=90'
   },
   {
     icon: Globe,
     title: 'Website Development',
     description: 'Professional websites and digital solutions for businesses.',
-    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=90'
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=90'
   },
   {
     icon: ShoppingBag,
     title: 'Online Store',
     description: 'Shop electronic components, sensors, modules and maker essentials.',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=90'
+    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=90'
   },
   {
     icon: Lightbulb,
@@ -305,9 +305,11 @@ function Services() {
           <article className="kt-service-card" key={title}>
             <div className="kt-service-image">
               <img src={image} alt={title} loading="lazy" />
+
               <span className="kt-service-number">
                 {String(index + 1).padStart(2, '0')}
               </span>
+
               <div className="kt-service-image-icon">
                 <Icon size={22} />
               </div>
@@ -316,6 +318,7 @@ function Services() {
             <div className="kt-service-body">
               <h3>{title}</h3>
               <p>{description}</p>
+
               <a href="#contact" className="kt-service-link">
                 Enquire Now <ArrowRight size={16} />
               </a>
@@ -333,6 +336,7 @@ function Products() {
       <div className="kt-products-inner">
         <div className="kt-products-copy">
           <span className="kt-eyebrow">KADRONIC ONLINE STORE</span>
+
           <h2>Everything You Need to <span>Build.</span></h2>
 
           <p>
@@ -348,8 +352,8 @@ function Products() {
 
         <div className="kt-store-visual">
           <img
-            src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=90"
-            alt="Electronic components and circuit board"
+            src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1400&q=90"
+            alt="Online shopping and checkout"
             loading="lazy"
           />
 
@@ -379,7 +383,9 @@ function Contact() {
 
       <div className="kt-contact-copy">
         <span className="kt-eyebrow">HAVE A PROJECT IN MIND?</span>
+
         <h2>Your Next Idea Starts <span>Here.</span></h2>
+
         <p>
           Have a project, a product requirement or an idea?
           Connect with KADRONIC Technologies.
@@ -421,7 +427,9 @@ function Footer() {
       </div>
 
       <div className="kt-footer-bottom">
-        <span>© {new Date().getFullYear()} KADRONIC Technologies. All rights reserved.</span>
+        <span>
+          © {new Date().getFullYear()} KADRONIC Technologies. All rights reserved.
+        </span>
         <span>TURNING IDEAS INTO INNOVATION.</span>
       </div>
     </footer>
@@ -432,12 +440,14 @@ export default function App() {
   return (
     <div className="kt-website">
       <Header />
+
       <main>
         <Hero />
         <Services />
         <Products />
         <Contact />
       </main>
+
       <Footer />
     </div>
   );
