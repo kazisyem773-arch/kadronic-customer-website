@@ -1,9 +1,9 @@
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Cpu, Printer, Box, Lightbulb, Headset,
   ShoppingBag, Search, ArrowRight, Zap,
-  Globe, Code2, CircuitBoard, Radio
+  Globe, Code2, ChevronLeft, ChevronRight
 } from 'lucide-react';
 
 const services = [
@@ -39,266 +39,341 @@ const services = [
   }
 ];
 
-const technologies = [
+const slides = [
   {
-    title: 'Electronics',
-    subtitle: 'Microcontrollers & Boards',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000&q=85',
-    className: 'tech-main'
+    category: 'ELECTRONICS & PCB',
+    title: 'From Circuit to Creation.',
+    description: 'PCB assembly, soldering, microcontrollers and electronic development.',
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600&q=90',
+    icon: Cpu
   },
   {
-    title: 'PCB & Sensors',
-    subtitle: 'Circuit Design',
-    image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=700&q=85',
-    className: 'tech-pcb'
+    category: '3D PRINTING & PROTOTYPING',
+    title: 'Ideas Take Shape.',
+    description: 'Transform digital designs into real-world parts and prototypes.',
+    image: 'https://images.unsplash.com/photo-1612698093158-b4a8e9e9f8e9?w=1600&q=90',
+    icon: Printer
   },
   {
-    title: '3D Engineering',
-    subtitle: 'Design & Printing',
-    image: 'https://images.unsplash.com/photo-1631556097152-c39479bbff2c?w=700&q=85',
-    className: 'tech-print'
+    category: 'TECHNICAL CONSULTATION',
+    title: 'Engineering Your Next Step.',
+    description: 'Get technical guidance for electronics, product development and engineering projects.',
+    image: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=1600&q=90',
+    icon: Headset
   },
   {
-    title: 'Programming',
-    subtitle: 'Embedded Systems & IoT',
-    image: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=700&q=85',
-    className: 'tech-code'
+    category: 'PROGRAMMING & EMBEDDED SYSTEMS',
+    title: 'Bringing Technology to Life.',
+    description: 'Embedded programming, IoT, automation and intelligent electronic solutions.',
+    image: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1600&q=90',
+    icon: Code2
+  },
+  {
+    category: 'ONLINE STORE',
+    title: 'Technology at Your Fingertips.',
+    description: 'Explore electronic components, development boards, sensors and maker essentials.',
+    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1600&q=90',
+    icon: ShoppingBag
   }
 ];
+
+function HeroSlideshow() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+
+    const timer = setInterval(() => {
+      setActive(current => (current + 1) % slides.length);
+    }, 5000);
+
+    return () => clearInterval(timer);
+  }, [paused]);
+
+  const next = () => setActive(current => (current + 1) % slides.length);
+  const previous = () => setActive(current => (current - 1 + slides.length) % slides.length);
+
+  const slide = slides[active];
+  const SlideIcon = slide.icon;
+
+  return (
+    <div
+      className="kad-slideshow"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {slides.map((item, index) => (
+        <div
+          key={item.title}
+          className={`kad-slide-image ${index === active ? 'active' : ''}`}
+          style={{ backgroundImage: `url("${item.image}")` }}
+          aria-hidden={index !== active}
+        />
+      ))}
+
+      <div className="kad-slide-shade" />
+
+      <div className="kad-slide-content" key={active}>
+        <span className="kad-slide-category">
+          <SlideIcon size={17} />
+          {slide.category}
+        </span>
+
+        <h2>{slide.title}</h2>
+        <p>{slide.description}</p>
+
+        <a href="#services" className="kad-slide-button">
+          Discover What We Do <ArrowRight size={18} />
+        </a>
+      </div>
+
+      <div className="kad-slide-controls">
+        <button onClick={previous} aria-label="Previous slide">
+          <ChevronLeft size={21} />
+        </button>
+
+        <div className="kad-slide-dots">
+          {slides.map((item, index) => (
+            <button
+              key={item.title}
+              className={index === active ? 'selected' : ''}
+              onClick={() => setActive(index)}
+              aria-label={`Show slide ${index + 1}`}
+            />
+          ))}
+        </div>
+
+        <button onClick={next} aria-label="Next slide">
+          <ChevronRight size={21} />
+        </button>
+      </div>
+
+      <div className="kad-slide-counter">
+        0{active + 1} <span>/ 0{slides.length}</span>
+      </div>
+    </div>
+  );
+}
 
 export default function App() {
   return (
     <div className="website">
 
       <style>{`
-        .innovation-showcase {
+        .hero {
+          display: grid !important;
+          grid-template-columns: 0.9fr 1.1fr;
+          align-items: center;
+          gap: 45px;
+          min-height: 650px;
+          padding: 65px 7%;
+        }
+
+        .hero-content {
+          position: relative;
+          z-index: 2;
+        }
+
+        .kad-slideshow {
           position: relative;
           width: 100%;
-          max-width: 600px;
-          height: 490px;
-          margin: auto;
-          perspective: 1000px;
-        }
-
-        .tech-visual {
-          position: absolute;
+          height: 460px;
           overflow: hidden;
-          border-radius: 20px;
-          background: #eaf1fa;
-          border: 1px solid rgba(75, 125, 190, .22);
-          box-shadow: 0 20px 55px rgba(36, 65, 115, .14);
-          animation: techFloat 6s ease-in-out infinite;
+          border-radius: 25px;
+          background: #14243a;
+          box-shadow: 0 25px 65px rgba(25, 50, 90, .18);
+          isolation: isolate;
         }
 
-        .tech-visual img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
-          transition: transform .6s ease;
+        .kad-slide-image {
+          position: absolute;
+          inset: 0;
+          background-size: cover;
+          background-position: center;
+          opacity: 0;
+          transform: scale(1.06);
+          transition: opacity 1s ease, transform 6s ease;
         }
 
-        .tech-visual:hover img {
-          transform: scale(1.08);
+        .kad-slide-image.active {
+          opacity: 1;
+          transform: scale(1);
         }
 
-        .tech-main {
-          width: 65%;
-          height: 275px;
-          top: 75px;
-          left: 17%;
-          z-index: 2;
-          animation-delay: 0s;
-        }
-
-        .tech-pcb {
-          width: 38%;
-          height: 155px;
-          top: 0;
-          left: 0;
-          z-index: 3;
-          animation-delay: -2s;
-        }
-
-        .tech-print {
-          width: 40%;
-          height: 160px;
-          right: 0;
-          top: 245px;
-          z-index: 3;
-          animation-delay: -3s;
-        }
-
-        .tech-code {
-          width: 42%;
-          height: 150px;
-          left: 0;
-          bottom: 0;
-          z-index: 3;
-          animation-delay: -1s;
-        }
-
-        .tech-overlay {
+        .kad-slide-shade {
           position: absolute;
           inset: 0;
           background: linear-gradient(
-            0deg,
-            rgba(8, 20, 43, .86),
-            transparent 75%
+            90deg,
+            rgba(8, 19, 38, .88) 0%,
+            rgba(8, 19, 38, .56) 52%,
+            rgba(8, 19, 38, .08) 100%
           );
-          display: flex;
-          flex-direction: column;
-          justify-content: flex-end;
-          padding: 17px;
+          z-index: 1;
+        }
+
+        .kad-slide-content {
+          position: absolute;
+          z-index: 2;
+          left: 8%;
+          bottom: 20%;
+          max-width: 440px;
           color: white;
+          animation: kadSlideText .7s ease both;
         }
 
-        .tech-overlay strong {
-          font-size: 15px;
-          font-weight: 800;
+        @keyframes kadSlideText {
+          from { opacity: 0; transform: translateY(18px); }
+          to { opacity: 1; transform: translateY(0); }
         }
 
-        .tech-overlay span {
-          font-size: 11px;
-          margin-top: 4px;
-          color: #d5e9ff;
-        }
-
-        .tech-orbit {
-          position: absolute;
-          width: 440px;
-          height: 440px;
-          left: 50%;
-          top: 50%;
-          transform: translate(-50%, -50%);
-          border: 1px solid rgba(0, 160, 210, .18);
-          border-radius: 50%;
-          pointer-events: none;
-        }
-
-        .tech-orbit::before,
-        .tech-orbit::after {
-          content: "";
-          position: absolute;
-          inset: 25px;
-          border: 1px dashed rgba(100, 110, 225, .18);
-          border-radius: 50%;
-        }
-
-        .tech-orbit::after {
-          inset: 55px;
-          border-style: solid;
-          border-color: rgba(0, 185, 205, .13);
-        }
-
-        .tech-label {
-          position: absolute;
-          z-index: 5;
-          display: flex;
+        .kad-slide-category {
+          display: inline-flex;
           align-items: center;
-          gap: 8px;
-          padding: 12px 16px;
-          border-radius: 13px;
-          background: rgba(255, 255, 255, .94);
-          border: 1px solid rgba(75, 130, 200, .18);
-          box-shadow: 0 10px 30px rgba(40, 70, 120, .12);
-          color: #263d66;
+          gap: 9px;
+          color: #8cecff;
           font-size: 12px;
           font-weight: 800;
-          animation: techFloat 5s ease-in-out infinite;
+          letter-spacing: 2px;
         }
 
-        .tech-label svg {
-          color: #0799bd;
+        .kad-slide-content h2 {
+          color: white !important;
+          font-size: clamp(29px, 3.2vw, 43px);
+          line-height: 1.12;
+          margin: 22px 0 15px;
+          font-weight: 800;
         }
 
-        .label-one {
-          top: 25px;
-          right: 4%;
+        .kad-slide-content p {
+          color: rgba(255,255,255,.84) !important;
+          font-size: 15px;
+          line-height: 1.8;
+          max-width: 390px;
         }
 
-        .label-two {
-          bottom: 45px;
+        .kad-slide-button {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          margin-top: 22px;
+          padding: 13px 19px;
+          border-radius: 10px;
+          color: white !important;
+          text-decoration: none;
+          font-weight: 700;
+          background: linear-gradient(100deg, #00a9c7, #526de5);
+          transition: transform .25s ease;
+        }
+
+        .kad-slide-button:hover {
+          transform: translateY(-3px);
+        }
+
+        .kad-slide-controls {
+          position: absolute;
+          z-index: 3;
+          bottom: 25px;
+          left: 8%;
+          display: flex;
+          align-items: center;
+          gap: 16px;
+        }
+
+        .kad-slide-controls > button {
+          width: 38px;
+          height: 38px;
+          border-radius: 50%;
+          display: grid;
+          place-items: center;
+          color: white;
+          background: rgba(255,255,255,.16);
+          border: 1px solid rgba(255,255,255,.35);
+          cursor: pointer;
+        }
+
+        .kad-slide-dots {
+          display: flex;
+          align-items: center;
+          gap: 7px;
+        }
+
+        .kad-slide-dots button {
+          width: 8px;
+          height: 8px;
+          padding: 0;
+          border: 0;
+          border-radius: 20px;
+          background: rgba(255,255,255,.55);
+          cursor: pointer;
+          transition: width .3s ease, background .3s ease;
+        }
+
+        .kad-slide-dots button.selected {
+          width: 25px;
+          background: #75e4f5;
+        }
+
+        .kad-slide-counter {
+          position: absolute;
+          z-index: 3;
+          bottom: 32px;
           right: 8%;
-          animation-delay: -2s;
+          color: white;
+          font-size: 13px;
+          font-weight: 800;
         }
 
-        .label-three {
-          bottom: 70px;
-          left: 4%;
-          animation-delay: -1s;
-        }
-
-        @keyframes techFloat {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-12px); }
+        .kad-slide-counter span {
+          color: rgba(255,255,255,.55);
         }
 
         @media (max-width: 900px) {
-          .innovation-showcase {
-            height: 420px;
-            max-width: 500px;
+          .hero {
+            grid-template-columns: 1fr;
+            gap: 35px;
+            padding: 55px 6%;
           }
 
-          .tech-orbit {
-            width: 360px;
-            height: 360px;
+          .kad-slideshow {
+            height: 420px;
           }
         }
 
         @media (max-width: 600px) {
-          .innovation-showcase {
-            height: 350px;
-            margin-top: 35px;
+          .hero {
+            padding: 45px 5%;
           }
 
-          .tech-main {
-            height: 205px;
-            top: 65px;
+          .kad-slideshow {
+            height: 370px;
+            border-radius: 18px;
           }
 
-          .tech-pcb {
-            height: 115px;
+          .kad-slide-content {
+            left: 7%;
+            right: 7%;
+            bottom: 22%;
           }
 
-          .tech-print {
-            height: 115px;
-            top: 195px;
+          .kad-slide-content h2 {
+            font-size: 29px;
           }
 
-          .tech-code {
-            height: 110px;
+          .kad-slide-content p {
+            font-size: 13px;
           }
 
-          .tech-orbit {
-            width: 290px;
-            height: 290px;
+          .kad-slide-controls {
+            left: 7%;
+            bottom: 20px;
           }
 
-          .tech-label {
-            padding: 9px 11px;
-            font-size: 10px;
+          .kad-slide-counter {
+            bottom: 31px;
+            right: 7%;
           }
-
-          .tech-overlay {
-            padding: 10px;
-          }
-
-          .tech-overlay strong {
-            font-size: 12px;
-          }
-
-          .tech-overlay span {
-            font-size: 9px;
-          }
-
-          .label-one {
-            right: 0;
-          }
-        }
-
-        .services .service-card {
-          height: 100%;
         }
       `}</style>
 
@@ -325,9 +400,7 @@ export default function App() {
       </header>
 
       <main>
-
         <section className="hero" id="home">
-
           <div className="hero-content">
             <span className="eyebrow">
               <Zap size={15} /> ELECTRONICS & INNOVATION
@@ -355,46 +428,14 @@ export default function App() {
             </div>
           </div>
 
-          <div className="innovation-showcase">
-
-            <div className="tech-orbit"></div>
-
-            {technologies.map((tech) => (
-              <div className={`tech-visual ${tech.className}`} key={tech.title}>
-                <img src={tech.image} alt={tech.title} />
-                <div className="tech-overlay">
-                  <strong>{tech.title}</strong>
-                  <span>{tech.subtitle}</span>
-                </div>
-              </div>
-            ))}
-
-            <div className="tech-label label-one">
-              <Cpu size={17} />
-              MICROCONTROLLERS
-            </div>
-
-            <div className="tech-label label-two">
-              <CircuitBoard size={17} />
-              PCB DESIGN
-            </div>
-
-            <div className="tech-label label-three">
-              <Radio size={17} />
-              IoT & SENSORS
-            </div>
-
-          </div>
-
+          <HeroSlideshow />
         </section>
 
         <section className="services section" id="services">
           <div className="section-heading">
             <span className="eyebrow">WHAT WE DO</span>
             <h2>Our Services</h2>
-            <p>
-              Complete solutions for makers, students and innovators.
-            </p>
+            <p>Complete solutions for makers, students and innovators.</p>
           </div>
 
           <div className="service-grid">
@@ -406,11 +447,9 @@ export default function App() {
                   <div className="service-icon">
                     <Icon size={26} />
                   </div>
-
                   <span className="service-number">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
                 </article>
@@ -424,9 +463,7 @@ export default function App() {
             <div>
               <span className="eyebrow">OUR STORE</span>
               <h2>Explore Our Products</h2>
-              <p>
-                Find the components and materials for your next project.
-              </p>
+              <p>Find the components and materials for your next project.</p>
             </div>
 
             <div className="search-placeholder">
@@ -439,7 +476,6 @@ export default function App() {
             <div className="empty-icon">
               <ShoppingBag size={32} />
             </div>
-
             <h3>Our product catalogue is coming soon</h3>
             <p>Our latest products will appear here.</p>
           </div>
@@ -465,14 +501,12 @@ export default function App() {
               >
                 WhatsApp
               </a>
-
               <a href="mailto:customerservice.kadronictech@gmail.com">
                 Email Us
               </a>
             </div>
           </details>
         </section>
-
       </main>
 
       <footer>
@@ -481,22 +515,15 @@ export default function App() {
           alt="KADRONIC Technologies"
           className="footer-logo"
         />
-
         <p>Turning Ideas Into Innovation.</p>
 
         <div className="footer-contact">
-          <a
-            href="https://wa.me/918050111705"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a href="https://wa.me/918050111705" target="_blank" rel="noreferrer">
             WhatsApp: +91 8050111705
           </a>
-
           <a href="mailto:customerservice.kadronictech@gmail.com">
             customerservice.kadronictech@gmail.com
           </a>
-
           <span>Instagram: Kadronic Technologies</span>
         </div>
 
@@ -505,7 +532,6 @@ export default function App() {
           All rights reserved.
         </small>
       </footer>
-
     </div>
   );
 }
