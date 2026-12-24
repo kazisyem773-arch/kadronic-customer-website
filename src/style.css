@@ -870,3 +870,215 @@ footer {
 .footer-contact a:hover {
   color: var(--ai-cyan);
 }
+
+/* =====================================
+   KADRONIC — PREMIUM LIGHT AI THEME
+   ===================================== */
+
+:root {
+  --ai-cyan: #00a9c7;
+  --ai-blue: #4267e8;
+  --ai-violet: #8660db;
+  --light-text: #17243b;
+  --light-muted: #68758b;
+}
+
+body {
+  background: #f5f7fc;
+  color: var(--light-text);
+}
+
+.website {
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(104, 143, 255, 0.13), transparent 35%),
+    radial-gradient(ellipse at 90% 20%, rgba(0, 199, 213, 0.12), transparent 32%),
+    radial-gradient(ellipse at 50% 75%, rgba(166, 126, 255, 0.09), transparent 40%),
+    linear-gradient(135deg, #ffffff, #f3f6fc 55%, #f8faff);
+  color: var(--light-text);
+}
+
+/* Subtle futuristic background grid */
+.website::before {
+  background-image:
+    linear-gradient(rgba(69, 105, 190, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(69, 105, 190, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.55;
+}
+
+/* Navigation */
+.navbar {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(90, 115, 160, 0.13);
+  box-shadow: 0 5px 25px rgba(35, 55, 90, 0.045);
+}
+
+.navbar nav a {
+  color: #34425b;
+}
+
+.navbar nav a:hover {
+  color: var(--ai-blue);
+}
+
+/* Hero */
+.hero {
+  background:
+    radial-gradient(ellipse at 78% 48%, rgba(0, 190, 210, 0.12), transparent 34%),
+    radial-gradient(ellipse at 85% 55%, rgba(134, 96, 219, 0.12), transparent 43%),
+    linear-gradient(120deg, rgba(255,255,255,0.75), rgba(241,246,255,0.65));
+  border-bottom: 1px solid rgba(100, 130, 180, 0.12);
+}
+
+.hero h1 {
+  color: #17243b;
+}
+
+.hero h1 span {
+  background: linear-gradient(100deg, #009fbd, #4267e8 55%, #9160d9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-content p,
+.section-heading p,
+.products-heading p,
+.contact-banner p {
+  color: var(--light-muted);
+}
+
+.eyebrow {
+  color: #4267cf;
+}
+
+/* Hero artwork */
+.hero-symbol {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(0, 190, 220, 0.12), transparent 65%),
+    linear-gradient(145deg, #ffffff, #e9efff);
+  border: 1px solid rgba(75, 120, 220, 0.28);
+  box-shadow:
+    0 15px 55px rgba(72, 105, 180, 0.13),
+    0 0 45px rgba(0, 190, 220, 0.09);
+}
+
+.orbit {
+  border-color: rgba(70, 120, 210, 0.35);
+}
+
+.floating-chip {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(95, 125, 205, 0.28);
+  color: #4267b9;
+  box-shadow: 0 8px 25px rgba(45, 75, 140, 0.1);
+}
+
+/* Service cards */
+.service-card {
+  background: linear-gradient(145deg, #ffffff, #f2f6ff);
+  border: 1px solid rgba(105, 130, 185, 0.18);
+  box-shadow: 0 12px 35px rgba(38, 58, 100, 0.065);
+  backdrop-filter: blur(12px);
+}
+
+.service-card h3 {
+  color: #1c2a42;
+}
+
+.service-card p {
+  color: #68758b;
+}
+
+.service-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(0, 169, 199, 0.5);
+  box-shadow: 0 18px 40px rgba(45, 105, 170, 0.12);
+}
+
+.service-icon {
+  color: #087fba;
+  background: linear-gradient(135deg, #e0f8fc, #eaeaff);
+  border: 1px solid rgba(0, 169, 199, 0.15);
+}
+
+/* Products */
+.products {
+  background: linear-gradient(135deg, #ffffff, #f0f5ff);
+  border: 1px solid rgba(100, 130, 185, 0.16);
+  box-shadow: 0 12px 35px rgba(35, 60, 110, 0.045);
+}
+
+.search-placeholder {
+  background: #ffffff;
+  color: #64728a;
+  border: 1px solid #dfe6f2;
+}
+
+.empty-products {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px dashed #c8d5e9;
+  border-radius: 18px;
+}
+
+/* Contact banner */
+.contact-banner {
+  background:
+    radial-gradient(ellipse at 85% 50%, rgba(0, 190, 220, 0.14), transparent 42%),
+    radial-gradient(ellipse at 15% 50%, rgba(134, 96, 219, 0.12), transparent 45%),
+    linear-gradient(120deg, #edf3ff, #f4faff);
+  border: 1px solid rgba(90, 125, 200, 0.2);
+  box-shadow: 0 15px 40px rgba(45, 75, 130, 0.08);
+}
+
+.contact-banner h2 {
+  color: #17243b;
+}
+
+/* Buttons */
+.primary-button,
+.contact-trigger {
+  background: linear-gradient(105deg, #00a9c7, #4267e8 65%, #8660db);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(66, 103, 232, 0.2);
+}
+
+.secondary-button {
+  color: #344d80;
+  border-color: #cbd7ea;
+}
+
+/* Contact dropdown */
+.contact-menu {
+  background: #ffffff;
+  border: 1px solid #dce5f3;
+  box-shadow: 0 15px 40px rgba(35, 55, 100, 0.15);
+}
+
+.contact-menu a {
+  color: #263751;
+}
+
+.contact-menu a:hover {
+  background: #edf6ff;
+  color: #087fba;
+}
+
+/* Footer */
+footer {
+  background: linear-gradient(135deg, #eaf0fa, #f7f9fd);
+  border-top: 1px solid #dce5f2;
+  color: #263751;
+}
+
+footer p,
+footer small,
+.footer-contact a,
+.footer-contact span {
+  color: #65738b;
+}
+
+.footer-contact a:hover {
+  color: #087fba;
+}
