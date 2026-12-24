@@ -20,10 +20,6 @@ import {
   ShoppingCart
 } from 'lucide-react';
 
-/* ---------------------------------------
-   SERVICE DATA
---------------------------------------- */
-
 const services = [
   {
     icon: Cpu,
@@ -83,17 +79,7 @@ const services = [
   }
 ];
 
-const highlights = [
-  { icon: Cpu, label: 'Electronics' },
-  { icon: Printer, label: '3D Printing' },
-  { icon: Code2, label: 'Programming' },
-  { icon: Globe, label: 'Digital Solutions' }
-];
-
-/* ---------------------------------------
-   IMAGE FALLBACK
-   Prevents broken-image icons.
---------------------------------------- */
+/* IMAGE FALLBACK */
 
 function handleImageError(event, title) {
   const img = event.currentTarget;
@@ -112,10 +98,6 @@ function handleImageError(event, title) {
           <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#102b49"/>
             <stop offset="100%" stop-color="#315f85"/>
-          </linearGradient>
-          <linearGradient id="machine" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#e7f3fb"/>
-            <stop offset="100%" stop-color="#8faec5"/>
           </linearGradient>
         </defs>
         <rect width="1000" height="650" fill="url(#bg)"/>
@@ -147,9 +129,7 @@ function handleImageError(event, title) {
   }
 }
 
-/* ---------------------------------------
-   CONTACT DROPDOWN
---------------------------------------- */
+/* CONTACT DROPDOWN */
 
 function ContactOptions() {
   return (
@@ -179,9 +159,7 @@ function ContactOptions() {
   );
 }
 
-/* ---------------------------------------
-   HEADER
---------------------------------------- */
+/* HEADER */
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -219,9 +197,7 @@ function Header() {
   );
 }
 
-/* ---------------------------------------
-   HERO
---------------------------------------- */
+/* HERO */
 
 function Hero() {
   return (
@@ -237,18 +213,12 @@ function Hero() {
         >
           <source src="/kadronic-showreel.mp4" type="video/mp4" />
         </video>
-        <div className="kt-video-fallback" />
       </div>
 
       <div className="kt-hero-overlay" />
       <div className="kt-hero-grid" />
 
       <div className="kt-hero-content">
-        <div className="kt-hero-label">
-          <span className="kt-live-dot" />
-          ENGINEERING • ELECTRONICS • INNOVATION
-        </div>
-
         <h1>
           Turning Ideas
           <br />
@@ -270,15 +240,6 @@ function Hero() {
             Explore Store <ShoppingBag size={18} />
           </a>
         </div>
-
-        <div className="kt-hero-highlights">
-          {highlights.map(({ icon: Icon, label }) => (
-            <div className="kt-highlight" key={label}>
-              <Icon size={17} />
-              <span>{label}</span>
-            </div>
-          ))}
-        </div>
       </div>
 
       <div className="kt-hero-bottom">
@@ -291,9 +252,7 @@ function Hero() {
   );
 }
 
-/* ---------------------------------------
-   SERVICES
---------------------------------------- */
+/* SERVICES */
 
 function Services() {
   return (
@@ -342,9 +301,7 @@ function Services() {
   );
 }
 
-/* ---------------------------------------
-   ONLINE STORE PROMOTION
---------------------------------------- */
+/* ONLINE STORE PROMOTION */
 
 function Products() {
   return (
@@ -404,9 +361,7 @@ function Products() {
   );
 }
 
-/* ---------------------------------------
-   CONTACT
---------------------------------------- */
+/* CONTACT */
 
 function Contact() {
   return (
@@ -433,9 +388,7 @@ function Contact() {
   );
 }
 
-/* ---------------------------------------
-   FOOTER
---------------------------------------- */
+/* FOOTER */
 
 function Footer() {
   return (
@@ -492,9 +445,7 @@ function Footer() {
   );
 }
 
-/* ---------------------------------------
-   MAIN APP
---------------------------------------- */
+/* MAIN APP */
 
 export default function App() {
   return (
@@ -687,46 +638,13 @@ export default function App() {
           to { opacity: 1; transform: translateY(0); }
         }
 
-        .kt-hero-label,
-        .kt-eyebrow {
-          display: inline-flex;
-          align-items: center;
-          gap: 10px;
-          font-size: 11px;
-          font-weight: 850;
-          letter-spacing: 2.5px;
-          color: #078fae;
-        }
-
-        .kt-hero-label {
-          color: #91e8f5;
-          padding: 10px 14px;
-          border: 1px solid rgba(120,220,245,.3);
-          border-radius: 30px;
-          background: rgba(20,80,110,.24);
-        }
-
-        .kt-live-dot {
-          width: 8px;
-          height: 8px;
-          flex-shrink: 0;
-          background: #39e3cb;
-          border-radius: 50%;
-          box-shadow: 0 0 14px #39e3cb;
-          animation: ktPulse 1.8s infinite;
-        }
-
-        @keyframes ktPulse {
-          50% { opacity: .35; box-shadow: 0 0 3px #39e3cb; }
-        }
-
         .kt-hero h1 {
           color: white;
           font-family: 'Space Grotesk',sans-serif;
           font-size: clamp(48px,6.2vw,82px);
           letter-spacing: -3.8px;
           line-height: 1.04;
-          margin: 28px 0 22px;
+          margin: 0 0 22px;
           font-weight: 700;
         }
 
@@ -759,28 +677,6 @@ export default function App() {
           border: 1px solid rgba(255,255,255,.36);
           background: rgba(255,255,255,.09);
           backdrop-filter: blur(10px);
-        }
-
-        .kt-hero-highlights {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 25px;
-          margin-top: 55px;
-          padding-top: 24px;
-          border-top: 1px solid rgba(255,255,255,.17);
-        }
-
-        .kt-highlight {
-          display: flex;
-          align-items: center;
-          gap: 9px;
-          color: rgba(255,255,255,.8);
-          font-size: 12px;
-          font-weight: 700;
-        }
-
-        .kt-highlight svg {
-          color: #71d9ed;
         }
 
         .kt-hero-bottom {
@@ -820,6 +716,16 @@ export default function App() {
           text-align: center;
           max-width: 720px;
           margin: 0 auto 55px;
+        }
+
+        .kt-eyebrow {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 11px;
+          font-weight: 850;
+          letter-spacing: 2.5px;
+          color: #078fae;
         }
 
         .kt-section-heading h2,
@@ -1337,10 +1243,6 @@ export default function App() {
             font-size: 15px;
           }
 
-          .kt-hero-highlights {
-            gap: 15px 20px;
-          }
-
           .kt-hero-bottom {
             left: 7%;
             right: 7%;
@@ -1420,11 +1322,6 @@ export default function App() {
             padding: 60px 6% 100px;
           }
 
-          .kt-hero-label {
-            font-size: 9px;
-            letter-spacing: 1.4px;
-          }
-
           .kt-hero h1 {
             font-size: 43px;
           }
@@ -1440,14 +1337,6 @@ export default function App() {
           .kt-button {
             padding: 13px 15px;
             font-size: 12px;
-          }
-
-          .kt-hero-highlights {
-            gap: 14px;
-          }
-
-          .kt-highlight {
-            font-size: 11px;
           }
 
           .kt-service-grid {
