@@ -162,9 +162,26 @@ export default function App() {
             <h2>Let's Build Something Great.</h2>
             <p>Get in touch with KADRONIC Technologies.</p>
           </div>
-          <a href="https://wa.me/918050111705" target="_blank" rel="noreferrer">
-            Contact Us <ArrowRight size={18} />
-          </a>
+
+          <details className="contact-options">
+            <summary className="contact-trigger">
+              Contact Us <ArrowRight size={18} />
+            </summary>
+
+            <div className="contact-menu">
+              <a
+                href="https://wa.me/918050111705"
+                target="_blank"
+                rel="noreferrer"
+              >
+                WhatsApp
+              </a>
+
+              <a href="mailto:customerservice.kadronictech@gmail.com">
+                Email Us
+              </a>
+            </div>
+          </details>
         </section>
       </main>
 
