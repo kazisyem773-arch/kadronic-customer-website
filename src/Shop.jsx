@@ -2,12 +2,31 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { supabase } from './supabase';
 import {
-  Search, ShoppingCart, Plus, Minus, X, ArrowLeft,
-  Package, LoaderCircle, MessageCircle, RefreshCw,
-  Trash2, ShieldCheck, ArrowRight, ShoppingBag
+  Search,
+  ShoppingCart,
+  Plus,
+  Minus,
+  X,
+  ArrowLeft,
+  ArrowRight,
+  Package,
+  LoaderCircle,
+  MessageCircle,
+  RefreshCw,
+  Trash2,
+  ShieldCheck,
+  ShoppingBag,
+  Cpu,
+  CheckCircle2,
+  Truck,
+  Headphones,
+  AlertCircle
 } from 'lucide-react';
 
 const WHATSAPP_NUMBER = '918050111705';
+
+const PRODUCT_COLUMNS =
+  'id, name, sku, category, description, quantity, unit, selling_price, image_url';
 
 const money = (value) =>
   new Intl.NumberFormat('en-IN', {
@@ -40,23 +59,43 @@ export default function Shop() {
   const [showCheckout, setShowCheckout] = useState(false);
   const [customer, setCustomer] = useState(EMPTY_CUSTOMER);
 
-  async function loadProducts() {
-    setLoading(true);
+  async function loadProducts(showLoader = true) {
+    if (showLoader) setLoading(true);
     setError('');
 
-    const { data, error } = await supabase
+    const { data, error: fetchError } = await supabase
       .from('customer_components')
-      .select('*')
+      .select(PRODUCT_COLUMNS)
       .order('name', { ascending: true });
 
-    if (error) {
-      setError(error.message);
-      setProducts([]);
+    if (fetchError) {
+      setError(fetchError.message);
+      if (!products.length) setProducts([]);
     } else {
-      setProducts(data || []);
+      const updatedProducts = data || [];
+      setProducts(updatedProducts);
+
+      setCart(current =>
+        current
+          .map(item => {
+            const latest = updatedProducts.find(p => p.id === item.id);
+            if (!latest) return null;
+
+            const stock = Math.max(0, Number(latest.quantity) || 0);
+            const price = Number(latest.selling_price) || 0;
+
+            if (stock <= 0 || price <= 0) return null;
+
+            return {
+              ...latest,
+              quantity: Math.min(item.quantity, stock)
+            };
+          })
+          .filter(Boolean)
+      );
     }
 
-    setLoading(false);
+    if (showLoader) setLoading(false);
   }
 
   useEffect(() => {
@@ -66,8 +105,12 @@ export default function Shop() {
       .channel('customer-shop-inventory')
       .on(
         'postgres_changes',
-        { event: '*', schema: 'public', table: 'components' },
-        loadProducts
+        {
+          event: '*',
+          schema: 'public',
+          table: 'components'
+        },
+        () => loadProducts(false)
       )
       .subscribe();
 
@@ -78,22 +121,28 @@ export default function Shop() {
 
   const categories = useMemo(() => [
     'All',
-    ...new Set(products.map(p => p.category).filter(Boolean))
+    ...new Set(
+      products
+        .map(product => product.category)
+        .filter(Boolean)
+    )
   ], [products]);
 
-  const filteredProducts = products.filter(product => {
-    const matchesCategory =
-      category === 'All' || product.category === category;
+  const filteredProducts = useMemo(() => {
+    const term = search.trim().toLowerCase();
 
-    const term = search.toLowerCase();
+    return products.filter(product => {
+      const matchesCategory =
+        category === 'All' || product.category === category;
 
-    const matchesSearch =
-      (product.name || '').toLowerCase().includes(term) ||
-      (product.sku || '').toLowerCase().includes(term) ||
-      (product.description || '').toLowerCase().includes(term);
+      const matchesSearch =
+        (product.name || '').toLowerCase().includes(term) ||
+        (product.sku || '').toLowerCase().includes(term) ||
+        (product.description || '').toLowerCase().includes(term);
 
-    return matchesCategory && matchesSearch;
-  });
+      return matchesCategory && matchesSearch;
+    });
+  }, [products, search, category]);
 
   const cartCount = cart.reduce(
     (sum, item) => sum + item.quantity,
@@ -116,9 +165,10 @@ export default function Shop() {
   }
 
   function addToCart(product) {
-    const stock = Number(product.quantity || 0);
+    const stock = Math.max(0, Number(product.quantity) || 0);
+    const price = Number(product.selling_price) || 0;
 
-    if (stock <= 0) return;
+    if (stock <= 0 || price <= 0) return;
 
     setCart(current => {
       const existing = current.find(item => item.id === product.id);
@@ -146,7 +196,10 @@ export default function Shop() {
           if (item.id !== id) return item;
 
           const product = products.find(p => p.id === id);
-          const stock = Number(product?.quantity ?? item.quantity);
+          const stock = Math.max(
+            0,
+            Number(product?.quantity ?? item.quantity) || 0
+          );
 
           return {
             ...item,
@@ -171,6 +224,25 @@ export default function Shop() {
     }));
   }
 
+  function askProductPrice(product) {
+    const message = [
+      '*KADRONIC TECHNOLOGIES*',
+      '*PRODUCT PRICE ENQUIRY*',
+      '',
+      `Product: ${product.name}`,
+      `SKU: ${product.sku || 'N/A'}`,
+      `Available stock: ${Number(product.quantity) || 0} ${product.unit || 'pcs'}`,
+      '',
+      'Hello, I would like to know the price and availability of this product.'
+    ].join('\n');
+
+    window.open(
+      `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
+  }
+
   function sendOrder(event) {
     event.preventDefault();
 
@@ -178,14 +250,21 @@ export default function Shop() {
 
     const invalidStockItem = cart.find(item => {
       const product = products.find(p => p.id === item.id);
-      return !product || item.quantity > Number(product.quantity || 0);
+
+      return (
+        !product ||
+        item.quantity > Math.max(0, Number(product.quantity) || 0) ||
+        Number(product.selling_price) <= 0 ||
+        Number(product.selling_price) !== Number(item.selling_price)
+      );
     });
 
     if (invalidStockItem) {
       alert(
-        `The available stock for ${invalidStockItem.name} has changed. Please update your cart before sending the request.`
+        `The availability or price of ${invalidStockItem.name} has changed. Please review your cart.`
       );
       loadProducts();
+      setShowCheckout(false);
       return;
     }
 
@@ -235,17 +314,14 @@ export default function Shop() {
       'Thank you.'
     ].join('\n');
 
-    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl =
+      `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`;
 
-    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(
-      navigator.userAgent
+    const whatsappWindow = window.open(
+      whatsappUrl,
+      '_blank',
+      'noopener,noreferrer'
     );
-
-    const whatsappUrl = isMobile
-      ? `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodedMessage}`
-      : `https://web.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodedMessage}`;
-
-    const whatsappWindow = window.open(whatsappUrl, '_blank');
 
     if (!whatsappWindow) {
       window.location.href = whatsappUrl;
@@ -256,31 +332,52 @@ export default function Shop() {
     <div className="kt-shop-page">
       <style>{`
         .kt-shop-page {
+          --kt-navy: #10213c;
+          --kt-blue: #1769aa;
+          --kt-purple: #625fc0;
+          --kt-muted: #718096;
+          --kt-border: #e5eaf2;
           min-height: 100vh;
-          background: #f5f8fc;
-          color: #17243b;
+          background: #f6f8fc;
+          color: var(--kt-navy);
           font-family: 'DM Sans', sans-serif;
-          padding-bottom: 70px;
+          padding-bottom: 65px;
         }
 
-        .kt-shop-page * {
+        .kt-shop-page *,
+        .kt-shop-page *::before,
+        .kt-shop-page *::after {
           box-sizing: border-box;
         }
 
-        /* OFFICIAL KADRONIC HEADER */
+        .kt-shop-page button,
+        .kt-shop-page input,
+        .kt-shop-page textarea {
+          font-family: inherit;
+        }
+
+        .kt-shop-page button:focus-visible,
+        .kt-shop-page a:focus-visible,
+        .kt-shop-page input:focus-visible,
+        .kt-shop-page textarea:focus-visible {
+          outline: 3px solid #1769aa55;
+          outline-offset: 3px;
+        }
 
         .kt-shop-top {
-          position: relative;
-          z-index: 10;
-          min-height: 91px;
-          background: #ffffff;
+          position: sticky;
+          top: 0;
+          z-index: 100;
+          min-height: 85px;
+          background: rgba(255,255,255,.96);
+          backdrop-filter: blur(15px);
           padding: 8px 6%;
           display: flex;
           justify-content: space-between;
           align-items: center;
           gap: 20px;
           border-bottom: 1px solid #e8edf4;
-          box-shadow: 0 4px 18px rgba(16, 33, 60, .035);
+          box-shadow: 0 4px 20px rgba(16,33,60,.035);
         }
 
         .kt-shop-brand {
@@ -288,14 +385,13 @@ export default function Shop() {
           align-items: center;
           text-decoration: none;
           min-width: 0;
-          flex-shrink: 1;
         }
 
         .kt-shop-logo {
           display: block;
-          width: 390px;
+          width: 350px;
           max-width: 100%;
-          height: 76px;
+          height: 68px;
           object-fit: contain;
           object-position: left center;
         }
@@ -303,16 +399,16 @@ export default function Shop() {
         .kt-shop-cart {
           flex-shrink: 0;
           border: 1px solid #dce6f1;
-          border-radius: 12px;
+          border-radius: 11px;
           background: #f5f9fd;
-          color: #10213c;
+          color: var(--kt-navy);
           padding: 12px 18px;
           display: flex;
           align-items: center;
           gap: 9px;
           font-weight: 800;
           cursor: pointer;
-          transition: all .2s ease;
+          transition: .2s;
         }
 
         .kt-shop-cart:hover {
@@ -321,43 +417,31 @@ export default function Shop() {
           transform: translateY(-2px);
         }
 
-        /* HERO SECTION */
-
         .kt-shop-hero {
           position: relative;
           overflow: hidden;
           background:
-            radial-gradient(
-              circle at 85% 20%,
-              rgba(87, 169, 225, .19),
-              transparent 31%
-            ),
-            linear-gradient(115deg, #ffffff 0%, #f1f7fd 55%, #e8f3fc 100%);
-          color: #10213c;
-          padding: 53px 6% 58px;
-          border-bottom: 1px solid #e4edf6;
-        }
-
-        .kt-shop-hero::after {
-          content: '';
-          position: absolute;
-          width: 270px;
-          height: 270px;
-          right: 8%;
-          top: -155px;
-          border: 1px solid rgba(38, 113, 174, .12);
-          border-radius: 50%;
-          box-shadow:
-            0 0 0 28px rgba(38, 113, 174, .035),
-            0 0 0 58px rgba(38, 113, 174, .025);
-          pointer-events: none;
+            radial-gradient(circle at 80% 15%, rgba(104,128,220,.15), transparent 30%),
+            linear-gradient(115deg,#fff 0%,#f3f7ff 57%,#edf2ff 100%);
+          border-bottom: 1px solid #e4eaf5;
+          padding: 45px 6%;
         }
 
         .kt-shop-hero-inner {
-          position: relative;
-          z-index: 1;
           max-width: 1250px;
           margin: auto;
+        }
+
+        .kt-shop-hero-grid {
+          display: grid;
+          grid-template-columns: 1.05fr .95fr;
+          align-items: center;
+          gap: 48px;
+          min-height: 355px;
+        }
+
+        .kt-shop-hero-content {
+          min-width: 0;
         }
 
         .kt-shop-back {
@@ -368,56 +452,215 @@ export default function Shop() {
           display: inline-flex;
           gap: 8px;
           align-items: center;
-          margin-bottom: 25px;
+          margin-bottom: 24px;
           padding: 9px 14px;
           border: 1px solid #d8e6f3;
-          background: rgba(255,255,255,.8);
+          background: rgba(255,255,255,.85);
           border-radius: 30px;
-          transition: all .2s ease;
+          transition: .2s;
         }
 
         .kt-shop-back:hover {
-          color: #10213c;
+          color: var(--kt-navy);
           background: white;
-          border-color: #a9c9e5;
           transform: translateX(-3px);
         }
 
-        .kt-shop-hero h1 {
-          max-width: 700px;
-          font-family: 'Space Grotesk', sans-serif;
-          font-size: clamp(34px, 5vw, 52px);
+        .kt-shop-eyebrow {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          color: #526fc5;
+          font-size: 11px;
           font-weight: 800;
-          line-height: 1.12;
-          margin: 0 0 15px;
-          letter-spacing: -1.8px;
-          color: #10213c;
+          letter-spacing: 2px;
+          margin-bottom: 15px;
+        }
+
+        .kt-shop-eyebrow::before {
+          content: '';
+          width: 24px;
+          height: 2px;
+          background: #647fe0;
+        }
+
+        .kt-shop-hero h1 {
+          max-width: 650px;
+          font-family: 'Space Grotesk', sans-serif;
+          font-size: clamp(36px,4.5vw,56px);
+          font-weight: 800;
+          line-height: 1.1;
+          margin: 0 0 18px;
+          letter-spacing: -2px;
+          color: var(--kt-navy);
+        }
+
+        .kt-shop-hero h1 span {
+          display: block;
+          background: linear-gradient(100deg,#1769aa,#7165c9);
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
         }
 
         .kt-shop-hero p {
-          max-width: 650px;
+          max-width: 520px;
           color: #647b95;
           margin: 0;
-          font-size: 16px;
+          font-size: 15px;
           line-height: 1.8;
+        }
+
+        .kt-shop-hero-features {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 9px;
+          margin-top: 21px;
+        }
+
+        .kt-shop-hero-feature {
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          padding: 9px 11px;
+          background: rgba(255,255,255,.85);
+          border: 1px solid #e0e8f4;
+          border-radius: 9px;
+          color: #435875;
+          font-size: 11px;
+          font-weight: 700;
+        }
+
+        .kt-shop-hero-feature svg {
+          color: #5279ca;
+        }
+
+        .kt-shop-explore {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          margin-top: 24px;
+          padding: 14px 21px;
+          border-radius: 10px;
+          background: linear-gradient(110deg,#1769aa,#625fc0);
+          color: white;
+          text-decoration: none;
+          font-size: 13px;
+          font-weight: 800;
+          box-shadow: 0 8px 20px rgba(55,91,174,.2);
+          transition: .2s;
+        }
+
+        .kt-shop-explore:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 12px 25px rgba(55,91,174,.28);
+        }
+
+        .kt-shop-hero-visual {
+          position: relative;
+          height: 350px;
+          overflow: hidden;
+          border-radius: 22px;
+          background: #e7effb;
+          box-shadow: 0 18px 45px rgba(31,65,112,.13);
+        }
+
+        .kt-shop-hero-visual img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .kt-shop-hero-visual::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(90deg,rgba(20,44,79,.08),transparent 65%);
+          pointer-events: none;
+        }
+
+        .kt-shop-trust {
+          max-width: 1250px;
+          margin: 0 auto;
+          padding: 23px 22px;
+          display: grid;
+          grid-template-columns: repeat(3,1fr);
+          gap: 15px;
+        }
+
+        .kt-shop-trust-item {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 15px;
+          background: white;
+          border: 1px solid #e9edf4;
+          border-radius: 13px;
+        }
+
+        .kt-shop-trust-icon {
+          width: 40px;
+          height: 40px;
+          flex-shrink: 0;
+          display: grid;
+          place-items: center;
+          border-radius: 11px;
+          background: #edf4fc;
+          color: #1769aa;
+        }
+
+        .kt-shop-trust-item strong {
+          display: block;
+          font-size: 12px;
+          color: #26364e;
+        }
+
+        .kt-shop-trust-item small {
+          display: block;
+          margin-top: 4px;
+          font-size: 10px;
+          color: #8491a4;
         }
 
         .kt-shop-content {
           max-width: 1250px;
           margin: auto;
-          padding: 34px 22px;
+          padding: 35px 22px;
+          scroll-margin-top: 95px;
+        }
+
+        .kt-shop-section-heading {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          gap: 15px;
+          margin-bottom: 20px;
+        }
+
+        .kt-shop-section-heading h2 {
+          font-family: 'Space Grotesk',sans-serif;
+          font-size: 27px;
+          margin: 0;
+          letter-spacing: -.8px;
+        }
+
+        .kt-shop-section-heading p {
+          margin: 6px 0 0;
+          color: #8491a4;
+          font-size: 12px;
         }
 
         .kt-shop-tools {
           display: flex;
-          gap: 13px;
-          flex-wrap: wrap;
-          margin-bottom: 22px;
+          gap: 12px;
+          margin-bottom: 20px;
         }
 
         .kt-shop-search {
           flex: 1;
-          min-width: 220px;
+          min-width: 0;
           display: flex;
           align-items: center;
           gap: 10px;
@@ -425,40 +668,74 @@ export default function Shop() {
           border: 1px solid #e0e6ef;
           border-radius: 12px;
           padding: 0 15px;
+          transition: .2s;
+        }
+
+        .kt-shop-search:focus-within {
+          border-color: #8cb6dd;
+          box-shadow: 0 0 0 3px #1769aa12;
         }
 
         .kt-shop-search input {
           width: 100%;
+          min-width: 0;
           border: 0;
           outline: 0;
           padding: 14px 0;
-          font: inherit;
+          font-size: 13px;
           background: transparent;
+          color: var(--kt-navy);
+        }
+
+        .kt-shop-refresh {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          background: white;
+          border: 1px solid #dce4ef;
+          border-radius: 11px;
+          padding: 0 15px;
+          color: #435875;
+          font-size: 12px;
+          font-weight: 700;
+          cursor: pointer;
+        }
+
+        .kt-shop-refresh:hover {
+          background: #edf4fc;
+        }
+
+        .kt-shop-refresh:disabled {
+          opacity: .6;
+          cursor: wait;
         }
 
         .kt-shop-categories {
           display: flex;
           gap: 9px;
           overflow-x: auto;
-          padding-bottom: 15px;
-          margin-bottom: 18px;
+          padding: 2px 1px 14px;
+          margin-bottom: 12px;
+          scrollbar-width: thin;
         }
 
         .kt-shop-category {
           white-space: nowrap;
+          flex-shrink: 0;
           border: 1px solid #dce4ef;
           background: white;
           color: #35445c;
           padding: 9px 16px;
           border-radius: 30px;
           cursor: pointer;
-          font: inherit;
-          font-size: 13px;
-          font-weight: 600;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 7px;
+          font-size: 12px;
+          font-weight: 700;
+          transition: .2s;
+        }
+
+        .kt-shop-category:hover {
+          border-color: #8cb6dd;
+          color: #1769aa;
         }
 
         .kt-shop-category.active {
@@ -467,30 +744,42 @@ export default function Shop() {
           border-color: #1769aa;
         }
 
+        .kt-shop-results {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin: 8px 0 16px;
+          color: #8491a4;
+          font-size: 11px;
+        }
+
         .kt-shop-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-          gap: 20px;
+          grid-template-columns: repeat(auto-fill,minmax(225px,1fr));
+          gap: 19px;
         }
 
         .kt-product-card {
+          min-width: 0;
           background: white;
           border: 1px solid #e7ebf2;
-          border-radius: 16px;
+          border-radius: 15px;
           overflow: hidden;
           display: flex;
           flex-direction: column;
-          transition: transform .2s, box-shadow .2s;
+          transition: transform .2s,box-shadow .2s,border-color .2s;
         }
 
         .kt-product-card:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 12px 30px #142d4b12;
+          transform: translateY(-4px);
+          border-color: #d7e5f4;
+          box-shadow: 0 13px 30px #142d4b12;
         }
 
         .kt-product-image {
+          position: relative;
           height: 190px;
-          background: #edf2f8;
+          background: #f1f5fa;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -501,14 +790,37 @@ export default function Shop() {
           width: 100%;
           height: 100%;
           object-fit: contain;
+          padding: 10px;
+          transition: transform .35s;
+        }
+
+        .kt-product-card:hover .kt-product-image img {
+          transform: scale(1.045);
         }
 
         .kt-product-placeholder {
-          color: #94a3b8;
+          color: #a5b3c4;
+        }
+
+        .kt-product-stock-tag {
+          position: absolute;
+          top: 11px;
+          left: 11px;
+          padding: 6px 9px;
+          background: rgba(255,255,255,.94);
+          border: 1px solid #e5eaf2;
+          border-radius: 20px;
+          font-size: 9px;
+          font-weight: 800;
+          color: #25815d;
+        }
+
+        .kt-product-stock-tag.out {
+          color: #c24c4c;
         }
 
         .kt-product-info {
-          padding: 17px;
+          padding: 16px;
           display: flex;
           flex-direction: column;
           flex: 1;
@@ -516,24 +828,30 @@ export default function Shop() {
 
         .kt-product-category {
           color: #1769aa;
-          font-size: 11px;
+          font-size: 10px;
           font-weight: 800;
           text-transform: uppercase;
-          letter-spacing: .7px;
+          letter-spacing: .8px;
         }
 
         .kt-product-info h3 {
           margin: 8px 0;
-          font-size: 16px;
+          font-size: 15px;
           line-height: 1.4;
+          overflow-wrap: anywhere;
+          color: #17243b;
         }
 
         .kt-product-description {
-          color: #718096;
-          font-size: 12px;
-          line-height: 1.5;
-          min-height: 36px;
-          margin: 0 0 12px;
+          color: #8290a2;
+          font-size: 11px;
+          line-height: 1.6;
+          min-height: 35px;
+          margin: 0 0 15px;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
         }
 
         .kt-product-bottom {
@@ -545,13 +863,14 @@ export default function Shop() {
         }
 
         .kt-product-price {
-          font-weight: 800;
-          font-size: 17px;
+          font-weight: 900;
+          font-size: 16px;
+          color: #10213c;
         }
 
         .kt-product-stock {
-          color: #64748b;
-          font-size: 11px;
+          color: #8491a4;
+          font-size: 10px;
           margin-top: 5px;
         }
 
@@ -561,8 +880,15 @@ export default function Shop() {
           border: 0;
           border-radius: 9px;
           padding: 10px 12px;
-          font-weight: 700;
+          font-size: 11px;
+          font-weight: 800;
           cursor: pointer;
+          transition: .2s;
+        }
+
+        .kt-add-button:hover:not(:disabled) {
+          background: #105589;
+          transform: translateY(-1px);
         }
 
         .kt-add-button:disabled {
@@ -581,8 +907,8 @@ export default function Shop() {
         }
 
         .kt-product-quantity button {
-          width: 29px;
-          height: 29px;
+          width: 28px;
+          height: 28px;
           display: grid;
           place-items: center;
           border: 0;
@@ -600,41 +926,48 @@ export default function Shop() {
         .kt-product-quantity strong {
           min-width: 17px;
           text-align: center;
-          font-size: 13px;
+          font-size: 12px;
         }
 
         .kt-shop-message {
           background: white;
           border: 1px solid #e5eaf2;
           border-radius: 14px;
-          padding: 35px 20px;
+          padding: 40px 20px;
           text-align: center;
           color: #64748b;
         }
 
-        /* FLOATING CART */
+        .kt-shop-message svg {
+          color: #1769aa;
+        }
+
+        .kt-shop-message p {
+          font-size: 13px;
+          line-height: 1.7;
+        }
 
         .kt-floating-cart {
           position: fixed;
           right: 28px;
-          bottom: 28px;
+          bottom: 25px;
           z-index: 900;
           display: flex;
           align-items: center;
           justify-content: center;
           gap: 12px;
-          min-height: 60px;
-          padding: 0 23px;
+          min-height: 59px;
+          padding: 0 22px;
           border: 0;
           border-radius: 50px;
           color: white;
-          background: linear-gradient(135deg, #1769aa, #104b80);
+          background: linear-gradient(135deg,#1769aa,#104b80);
           box-shadow: 0 9px 28px #123c6650;
           cursor: pointer;
           font: inherit;
           font-weight: 800;
-          font-size: 14px;
-          transition: transform .2s, box-shadow .2s;
+          font-size: 13px;
+          transition: transform .2s,box-shadow .2s;
           animation: kt-cart-appear .35s ease-out;
         }
 
@@ -651,11 +984,11 @@ export default function Shop() {
 
         .kt-floating-cart-count {
           position: absolute;
-          top: -11px;
+          top: -10px;
           right: -12px;
-          min-width: 21px;
-          height: 21px;
-          padding: 0 5px;
+          min-width: 20px;
+          height: 20px;
+          padding: 0 4px;
           border-radius: 20px;
           display: grid;
           place-items: center;
@@ -669,7 +1002,7 @@ export default function Shop() {
         .kt-floating-cart-total {
           border-left: 1px solid #ffffff55;
           padding-left: 12px;
-          font-size: 13px;
+          font-size: 12px;
         }
 
         @keyframes kt-cart-appear {
@@ -677,12 +1010,10 @@ export default function Shop() {
           to { opacity: 1; transform: translateY(0); }
         }
 
-        /* CART OVERLAY AND DRAWER */
-
         .kt-shop-overlay {
           position: fixed;
           inset: 0;
-          background: rgba(8, 20, 39, .62);
+          background: rgba(8,20,39,.62);
           backdrop-filter: blur(4px);
           z-index: 1000;
           display: flex;
@@ -697,7 +1028,7 @@ export default function Shop() {
 
         .kt-shop-panel {
           background: #f7f9fc;
-          width: min(510px, 100%);
+          width: min(510px,100%);
           height: 100%;
           overflow-y: auto;
           padding: 0;
@@ -718,7 +1049,7 @@ export default function Shop() {
           justify-content: space-between;
           align-items: center;
           gap: 12px;
-          padding: 23px 25px;
+          padding: 22px 24px;
           background: white;
           border-bottom: 1px solid #e8edf4;
         }
@@ -741,9 +1072,8 @@ export default function Shop() {
 
         .kt-shop-panel-head h2 {
           margin: 0;
-          font-size: 21px;
+          font-size: 20px;
           color: #10213c;
-          letter-spacing: -.5px;
         }
 
         .kt-panel-subtitle {
@@ -763,7 +1093,7 @@ export default function Shop() {
           color: #34445b;
           border-radius: 11px;
           cursor: pointer;
-          transition: background .2s, transform .2s;
+          transition: .2s;
         }
 
         .kt-shop-close:hover {
@@ -772,7 +1102,7 @@ export default function Shop() {
         }
 
         .kt-cart-body {
-          padding: 23px 25px 35px;
+          padding: 22px 24px 35px;
         }
 
         .kt-cart-section-label {
@@ -781,7 +1111,7 @@ export default function Shop() {
           align-items: center;
           margin-bottom: 14px;
           color: #64748b;
-          font-size: 12px;
+          font-size: 11px;
           font-weight: 800;
           text-transform: uppercase;
           letter-spacing: .8px;
@@ -794,28 +1124,22 @@ export default function Shop() {
         .kt-cart-item {
           display: flex;
           align-items: center;
-          gap: 14px;
-          padding: 15px;
-          margin-bottom: 12px;
+          gap: 13px;
+          padding: 14px;
+          margin-bottom: 11px;
           background: white;
           border: 1px solid #e8edf4;
-          border-radius: 15px;
-          transition: box-shadow .2s, border-color .2s;
-        }
-
-        .kt-cart-item:hover {
-          border-color: #d3e4f4;
-          box-shadow: 0 5px 18px #10213c08;
+          border-radius: 14px;
         }
 
         .kt-cart-image {
-          width: 76px;
-          height: 76px;
+          width: 72px;
+          height: 72px;
           flex-shrink: 0;
           display: grid;
           place-items: center;
           overflow: hidden;
-          border-radius: 11px;
+          border-radius: 10px;
           background: #f0f4f9;
           color: #9aa8ba;
         }
@@ -834,7 +1158,7 @@ export default function Shop() {
         .kt-cart-item h4 {
           margin: 0 0 5px;
           color: #17243b;
-          font-size: 14px;
+          font-size: 13px;
           line-height: 1.4;
           overflow-wrap: anywhere;
         }
@@ -842,28 +1166,25 @@ export default function Shop() {
         .kt-cart-item small {
           display: block;
           color: #8190a3;
-          font-size: 11px;
+          font-size: 10px;
         }
 
         .kt-cart-item-price {
           color: #10213c;
-          font-size: 14px;
-          font-weight: 800;
+          font-size: 12px;
           white-space: nowrap;
-          margin-left: 5px;
         }
 
         .kt-cart-item-controls {
           display: flex;
           align-items: center;
           gap: 8px;
-          margin-top: 11px;
+          margin-top: 10px;
         }
 
         .kt-quantity {
           display: inline-flex;
           align-items: center;
-          gap: 0;
           padding: 3px;
           background: #f1f5f9;
           border: 1px solid #e5ebf3;
@@ -904,7 +1225,6 @@ export default function Shop() {
           background: #fff0f0;
           color: #d34c4c;
           cursor: pointer;
-          transition: background .2s;
         }
 
         .kt-remove-item:hover {
@@ -914,16 +1234,16 @@ export default function Shop() {
         .kt-empty-cart {
           background: white;
           border: 1px dashed #cbd7e5;
-          border-radius: 18px;
+          border-radius: 17px;
           text-align: center;
-          padding: 45px 20px;
+          padding: 43px 20px;
           margin-top: 10px;
         }
 
         .kt-empty-cart-icon {
-          width: 68px;
-          height: 68px;
-          margin: 0 auto 16px;
+          width: 66px;
+          height: 66px;
+          margin: 0 auto 15px;
           display: grid;
           place-items: center;
           border-radius: 50%;
@@ -939,8 +1259,8 @@ export default function Shop() {
 
         .kt-empty-cart p {
           color: #8290a2;
-          font-size: 13px;
-          margin: 0 0 20px;
+          font-size: 12px;
+          margin: 0 0 19px;
         }
 
         .kt-continue-shopping {
@@ -949,24 +1269,22 @@ export default function Shop() {
           padding: 11px 18px;
           background: #1769aa;
           color: white;
-          font: inherit;
           font-weight: 700;
           cursor: pointer;
         }
 
         .kt-cart-summary {
-          margin-top: 22px;
-          padding: 20px;
+          margin-top: 21px;
+          padding: 19px;
           border: 1px solid #e5ebf3;
-          border-radius: 16px;
+          border-radius: 15px;
           background: white;
         }
 
         .kt-summary-heading {
           color: #17243b;
-          font-size: 15px;
-          font-weight: 800;
-          margin: 0 0 17px;
+          font-size: 14px;
+          margin: 0 0 16px;
         }
 
         .kt-summary-row {
@@ -975,18 +1293,17 @@ export default function Shop() {
           gap: 12px;
           margin: 12px 0;
           color: #718096;
-          font-size: 13px;
+          font-size: 12px;
         }
 
         .kt-summary-row strong {
           color: #34445b;
-          font-weight: 700;
         }
 
         .kt-summary-divider {
           height: 1px;
           background: #e8edf4;
-          margin: 16px 0;
+          margin: 15px 0;
         }
 
         .kt-cart-total {
@@ -995,13 +1312,13 @@ export default function Shop() {
           align-items: center;
           gap: 12px;
           color: #10213c;
-          font-size: 16px;
+          font-size: 15px;
           font-weight: 900;
         }
 
         .kt-cart-total strong {
           color: #1769aa;
-          font-size: 21px;
+          font-size: 20px;
         }
 
         .kt-delivery-note {
@@ -1013,26 +1330,25 @@ export default function Shop() {
           border-radius: 10px;
           background: #f0f6fc;
           color: #647b95;
-          font-size: 11px;
+          font-size: 10px;
           line-height: 1.6;
         }
 
         .kt-delivery-note svg {
           flex-shrink: 0;
           color: #1769aa;
-          margin-top: 1px;
         }
 
         .kt-checkout-button {
           width: 100%;
-          min-height: 52px;
-          margin-top: 18px;
+          min-height: 51px;
+          margin-top: 17px;
           border: 0;
-          background: linear-gradient(135deg, #1769aa, #104b80);
+          background: linear-gradient(135deg,#1769aa,#104b80);
           color: white;
-          padding: 14px 18px;
-          border-radius: 12px;
-          font: inherit;
+          padding: 13px 17px;
+          border-radius: 11px;
+          font-size: 13px;
           font-weight: 800;
           cursor: pointer;
           display: flex;
@@ -1040,10 +1356,10 @@ export default function Shop() {
           align-items: center;
           gap: 10px;
           box-shadow: 0 6px 17px #1769aa28;
-          transition: transform .2s, box-shadow .2s;
+          transition: .2s;
         }
 
-        .kt-checkout-button:hover {
+        .kt-checkout-button:hover:not(:disabled) {
           transform: translateY(-2px);
           box-shadow: 0 10px 22px #1769aa40;
         }
@@ -1054,50 +1370,47 @@ export default function Shop() {
         }
 
         .kt-checkout-form {
-          padding: 23px 25px 35px;
+          padding: 22px 24px 32px;
         }
 
         .kt-checkout-intro {
-          margin: 0 0 20px;
-          padding: 14px;
-          border-radius: 12px;
+          margin: 0 0 19px;
+          padding: 13px;
+          border-radius: 11px;
           background: #edf5fc;
           color: #55708c;
-          font-size: 12px;
+          font-size: 11px;
           line-height: 1.7;
         }
 
         .kt-checkout-form label {
           display: block;
           color: #34445b;
-          font-size: 12px;
+          font-size: 11px;
           font-weight: 800;
-          margin: 17px 0 7px;
+          margin: 16px 0 7px;
         }
 
         .kt-checkout-form input,
-        .kt-checkout-form textarea,
-        .kt-checkout-form select {
+        .kt-checkout-form textarea {
           width: 100%;
           border: 1px solid #dce4ef;
-          border-radius: 10px;
-          padding: 12px 13px;
-          font: inherit;
-          font-size: 13px;
+          border-radius: 9px;
+          padding: 12px;
+          font-size: 12px;
           outline: none;
           background: white;
           color: #17243b;
-          transition: border .2s, box-shadow .2s;
+          transition: .2s;
         }
 
         .kt-checkout-form textarea {
-          min-height: 85px;
+          min-height: 78px;
           resize: vertical;
         }
 
         .kt-checkout-form input:focus,
-        .kt-checkout-form textarea:focus,
-        .kt-checkout-form select:focus {
+        .kt-checkout-form textarea:focus {
           border-color: #1769aa;
           box-shadow: 0 0 0 3px #1769aa18;
         }
@@ -1109,11 +1422,11 @@ export default function Shop() {
         }
 
         .kt-form-note {
-          font-size: 11px;
+          font-size: 10px;
           color: #8190a3;
           line-height: 1.7;
           text-align: center;
-          margin-top: 14px;
+          margin-top: 13px;
         }
 
         .kt-back-cart {
@@ -1124,17 +1437,34 @@ export default function Shop() {
           border: 1px solid #dce4ef;
           border-radius: 10px;
           color: #34445b;
-          font: inherit;
+          font-size: 12px;
           font-weight: 700;
           cursor: pointer;
         }
 
-        /* MOBILE RESPONSIVE */
+        @media (max-width: 850px) {
+          .kt-shop-hero-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+          }
+
+          .kt-shop-hero-visual {
+            height: 300px;
+          }
+
+          .kt-shop-hero h1 {
+            font-size: clamp(32px,5vw,45px);
+          }
+
+          .kt-shop-trust {
+            gap: 9px;
+          }
+        }
 
         @media (max-width: 600px) {
           .kt-shop-top {
-            min-height: 76px;
-            padding: 9px 15px;
+            min-height: 72px;
+            padding: 8px 14px;
             gap: 8px;
           }
 
@@ -1144,61 +1474,105 @@ export default function Shop() {
           }
 
           .kt-shop-logo {
-            width: 245px;
+            width: 230px;
             max-width: calc(100vw - 125px);
-            height: 58px;
-            object-fit: contain;
-            object-position: left center;
+            height: 54px;
           }
 
           .kt-shop-cart {
-            padding: 10px 12px;
-            font-size: 12px;
+            padding: 10px 11px;
+            font-size: 11px;
             gap: 6px;
           }
 
-          .kt-shop-content {
-            padding: 22px 14px;
+          .kt-shop-hero {
+            padding: 25px 17px 29px;
           }
 
-          .kt-shop-hero {
-            padding: 34px 20px 39px;
+          .kt-shop-hero-grid {
+            grid-template-columns: 1fr;
+            gap: 23px;
+            min-height: auto;
           }
 
           .kt-shop-hero h1 {
-            font-size: clamp(31px, 8vw, 39px);
-            letter-spacing: -1px;
+            font-size: clamp(34px,9vw,43px);
+            letter-spacing: -1.4px;
           }
 
           .kt-shop-hero p {
-            font-size: 14px;
+            font-size: 13px;
             line-height: 1.7;
           }
 
-          .kt-shop-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 11px;
+          .kt-shop-hero-visual {
+            height: 215px;
+            border-radius: 15px;
           }
 
-          .kt-product-image {
-            height: 135px;
+          .kt-shop-hero-feature {
+            font-size: 9px;
+            padding: 8px;
           }
 
-          .kt-product-info {
+          .kt-shop-explore {
+            margin-top: 19px;
+          }
+
+          .kt-shop-trust {
+            grid-template-columns: 1fr;
+            padding: 17px 14px;
+            gap: 9px;
+          }
+
+          .kt-shop-trust-item {
             padding: 12px;
           }
 
+          .kt-shop-content {
+            padding: 24px 14px;
+          }
+
+          .kt-shop-section-heading h2 {
+            font-size: 23px;
+          }
+
+          .kt-shop-tools {
+            gap: 8px;
+          }
+
+          .kt-shop-search {
+            padding: 0 10px;
+          }
+
+          .kt-shop-search input {
+            font-size: 11px;
+          }
+
+          .kt-shop-refresh {
+            padding: 0 10px;
+            font-size: 10px;
+          }
+
+          .kt-shop-grid {
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 10px;
+          }
+
+          .kt-product-image {
+            height: 130px;
+          }
+
+          .kt-product-info {
+            padding: 11px;
+          }
+
           .kt-product-info h3 {
-            font-size: 14px;
+            font-size: 12px;
           }
 
           .kt-product-price {
-            font-size: 14px;
-          }
-
-          .kt-add-button {
-            padding: 8px;
-            font-size: 11px;
+            font-size: 13px;
           }
 
           .kt-product-bottom {
@@ -1206,51 +1580,56 @@ export default function Shop() {
             flex-direction: column;
           }
 
+          .kt-add-button {
+            padding: 8px 9px;
+            font-size: 10px;
+          }
+
           .kt-product-quantity {
             align-self: flex-start;
+          }
+
+          .kt-floating-cart {
+            right: 15px;
+            bottom: 17px;
+            min-height: 54px;
+            padding: 0 17px;
+            gap: 9px;
+          }
+
+          .kt-shop-panel-head {
+            padding: 17px 16px;
+          }
+
+          .kt-cart-body {
+            padding: 17px 14px 28px;
+          }
+
+          .kt-checkout-form {
+            padding: 17px 16px 28px;
+          }
+
+          .kt-cart-item {
+            gap: 9px;
+            padding: 10px;
+          }
+
+          .kt-cart-image {
+            width: 57px;
+            height: 57px;
+          }
+
+          .kt-cart-item h4 {
+            font-size: 11px;
+          }
+
+          .kt-cart-item-price {
+            font-size: 10px;
           }
 
           .kt-form-row {
             grid-template-columns: 1fr;
             gap: 0;
-          }
-
-          .kt-floating-cart {
-            right: 16px;
-            bottom: 18px;
-            min-height: 56px;
-            padding: 0 18px;
-            gap: 10px;
-          }
-
-          .kt-shop-panel-head {
-            padding: 18px 17px;
-          }
-
-          .kt-cart-body {
-            padding: 18px 15px 28px;
-          }
-
-          .kt-checkout-form {
-            padding: 18px 17px 30px;
-          }
-
-          .kt-cart-item {
-            gap: 10px;
-            padding: 11px;
-          }
-
-          .kt-cart-image {
-            width: 62px;
-            height: 62px;
-          }
-
-          .kt-cart-item h4 {
-            font-size: 12px;
-          }
-
-          .kt-cart-item-price {
-            font-size: 12px;
           }
         }
 
@@ -1264,8 +1643,7 @@ export default function Shop() {
         }
       `}</style>
 
-      {/* OFFICIAL KADRONIC TECHNOLOGIES HEADER */}
-
+      {/* HEADER */}
       <header className="kt-shop-top">
         <a
           className="kt-shop-brand"
@@ -1274,35 +1652,121 @@ export default function Shop() {
         >
           <img
             src="/kad%20logo.png"
-            alt="KADRONIC Technologies Official Logo"
+            alt="KADRONIC Technologies"
             className="kt-shop-logo"
           />
         </a>
 
-        <button className="kt-shop-cart" onClick={openCart}>
+        <button
+          className="kt-shop-cart"
+          onClick={openCart}
+          aria-label={`Open cart with ${cartCount} items`}
+        >
           <ShoppingCart size={19} />
           Cart ({cartCount})
         </button>
       </header>
 
-      {/* SHOP HERO */}
-
+      {/* HERO */}
       <section className="kt-shop-hero">
         <div className="kt-shop-hero-inner">
-          <a className="kt-shop-back" href="/">
-            <ArrowLeft size={16} />
-            Back to Home
-          </a>
+          <div className="kt-shop-hero-grid">
+            <div className="kt-shop-hero-content">
+              <a className="kt-shop-back" href="/">
+                <ArrowLeft size={16} />
+                Back to Home
+              </a>
 
-          <h1>Explore Our Products</h1>
+              <div className="kt-shop-eyebrow">
+                KADRONIC TECHNOLOGIES STORE
+              </div>
 
-          <p>
-            Discover electronics components and technical products from KADRONIC Technologies.
-          </p>
+              <h1>
+                Discover the Right
+                <span>Components for Your Ideas.</span>
+              </h1>
+
+              <p>
+                Explore electronics components, sensors, development
+                boards and technical products to bring your projects
+                to life.
+              </p>
+
+              <div className="kt-shop-hero-features">
+                <div className="kt-shop-hero-feature">
+                  <Cpu size={14} />
+                  Electronics
+                </div>
+
+                <div className="kt-shop-hero-feature">
+                  <CheckCircle2 size={14} />
+                  Sensors & Modules
+                </div>
+
+                <div className="kt-shop-hero-feature">
+                  <Package size={14} />
+                  Development Boards
+                </div>
+              </div>
+
+              <a className="kt-shop-explore" href="#kt-shop-products">
+                Explore Products
+                <ArrowRight size={17} />
+              </a>
+            </div>
+
+            <div className="kt-shop-hero-visual">
+              <img
+                src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85"
+                alt="Electronics circuit board and components"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
-      <main className="kt-shop-content">
+      {/* TRUST FEATURES */}
+      <section className="kt-shop-trust">
+        <div className="kt-shop-trust-item">
+          <div className="kt-shop-trust-icon">
+            <ShieldCheck size={20} />
+          </div>
+          <div>
+            <strong>Reliable Products</strong>
+            <small>Technical components for your projects</small>
+          </div>
+        </div>
+
+        <div className="kt-shop-trust-item">
+          <div className="kt-shop-trust-icon">
+            <Truck size={20} />
+          </div>
+          <div>
+            <strong>Delivery Coordination</strong>
+            <small>Delivery details confirmed with our team</small>
+          </div>
+        </div>
+
+        <div className="kt-shop-trust-item">
+          <div className="kt-shop-trust-icon">
+            <Headphones size={20} />
+          </div>
+          <div>
+            <strong>Customer Support</strong>
+            <small>Contact us for product assistance</small>
+          </div>
+        </div>
+      </section>
+
+      {/* PRODUCT SECTION */}
+      <main className="kt-shop-content" id="kt-shop-products">
+        <div className="kt-shop-section-heading">
+          <div>
+            <h2>Explore Our Products</h2>
+            <p>Find the components you need for your next project.</p>
+          </div>
+        </div>
+
         <div className="kt-shop-tools">
           <div className="kt-shop-search">
             <Search size={19} color="#718096" />
@@ -1310,12 +1774,20 @@ export default function Shop() {
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Search components, products or SKU..."
+              aria-label="Search products"
             />
           </div>
 
-          <button className="kt-shop-category" onClick={loadProducts}>
-            <RefreshCw size={15} />
-            Refresh
+          <button
+            className="kt-shop-refresh"
+            onClick={() => loadProducts()}
+            disabled={loading}
+          >
+            <RefreshCw
+              size={15}
+              className={loading ? 'kt-spin' : ''}
+            />
+            {loading ? 'Loading' : 'Refresh'}
           </button>
         </div>
 
@@ -1331,28 +1803,40 @@ export default function Shop() {
           ))}
         </div>
 
+        {!loading && !error && (
+          <div className="kt-shop-results">
+            <span>
+              Showing {filteredProducts.length} product
+              {filteredProducts.length === 1 ? '' : 's'}
+            </span>
+
+            {search && <span>Search: "{search}"</span>}
+          </div>
+        )}
+
         {loading ? (
           <div className="kt-shop-message">
-            <LoaderCircle size={28} />
-            <p>Loading products...</p>
+            <LoaderCircle size={30} />
+            <p>Loading products from KADRONIC inventory...</p>
           </div>
         ) : error ? (
           <div className="kt-shop-message">
+            <AlertCircle size={30} />
             <p>Unable to load products: {error}</p>
-            <button className="kt-add-button" onClick={loadProducts}>
-              Try again
+            <button className="kt-add-button" onClick={() => loadProducts()}>
+              Try Again
             </button>
           </div>
         ) : filteredProducts.length === 0 ? (
           <div className="kt-shop-message">
-            <Package size={30} />
-            <p>No products found.</p>
+            <Package size={34} />
+            <p>No products found. Try another search or category.</p>
           </div>
         ) : (
           <div className="kt-shop-grid">
             {filteredProducts.map(product => {
-              const stock = Number(product.quantity || 0);
-              const price = Number(product.selling_price || 0);
+              const stock = Math.max(0, Number(product.quantity) || 0);
+              const price = Number(product.selling_price) || 0;
               const selectedQuantity = getCartQuantity(product.id);
 
               return (
@@ -1363,10 +1847,20 @@ export default function Shop() {
                         src={product.image_url}
                         alt={product.name}
                         loading="lazy"
+                        onError={e => {
+                          e.currentTarget.style.display = 'none';
+                        }}
                       />
                     ) : (
-                      <Package size={45} className="kt-product-placeholder" />
+                      <Package
+                        size={45}
+                        className="kt-product-placeholder"
+                      />
                     )}
+
+                    <span className={`kt-product-stock-tag ${stock <= 0 ? 'out' : ''}`}>
+                      {stock > 0 ? 'In Stock' : 'Out of Stock'}
+                    </span>
                   </div>
 
                   <div className="kt-product-info">
@@ -1390,7 +1884,7 @@ export default function Shop() {
                         <div className="kt-product-stock">
                           {stock > 0
                             ? `${stock} ${product.unit || 'pcs'} available`
-                            : 'Out of Stock'}
+                            : 'Currently unavailable'}
                         </div>
                       </div>
 
@@ -1399,7 +1893,14 @@ export default function Shop() {
                           Unavailable
                         </button>
                       ) : price <= 0 ? (
-                        <button className="kt-add-button" disabled>
+                        <button
+                          className="kt-add-button"
+                          onClick={() => askProductPrice(product)}
+                        >
+                          <MessageCircle
+                            size={13}
+                            style={{ verticalAlign: 'middle', marginRight: 5 }}
+                          />
                           Ask Price
                         </button>
                       ) : selectedQuantity === 0 ? (
@@ -1407,7 +1908,11 @@ export default function Shop() {
                           className="kt-add-button"
                           onClick={() => addToCart(product)}
                         >
-                          Add to Cart
+                          <ShoppingBag
+                            size={13}
+                            style={{ verticalAlign: 'middle', marginRight: 5 }}
+                          />
+                          Add
                         </button>
                       ) : (
                         <div className="kt-product-quantity">
@@ -1415,7 +1920,7 @@ export default function Shop() {
                             aria-label={`Decrease ${product.name} quantity`}
                             onClick={() => updateCartQuantity(product.id, -1)}
                           >
-                            <Minus size={15} />
+                            <Minus size={14} />
                           </button>
 
                           <strong>{selectedQuantity}</strong>
@@ -1425,7 +1930,7 @@ export default function Shop() {
                             disabled={selectedQuantity >= stock}
                             onClick={() => addToCart(product)}
                           >
-                            <Plus size={15} />
+                            <Plus size={14} />
                           </button>
                         </div>
                       )}
@@ -1439,7 +1944,6 @@ export default function Shop() {
       </main>
 
       {/* FLOATING CART */}
-
       {!showCart && (
         <button
           className="kt-floating-cart"
@@ -1447,7 +1951,7 @@ export default function Shop() {
           aria-label={`Open cart with ${cartCount} items`}
         >
           <span className="kt-floating-cart-icon">
-            <ShoppingCart size={23} />
+            <ShoppingCart size={22} />
             <span className="kt-floating-cart-count">
               {cartCount}
             </span>
@@ -1464,7 +1968,6 @@ export default function Shop() {
       )}
 
       {/* CART DRAWER */}
-
       {showCart && (
         <div
           className="kt-shop-overlay"
@@ -1473,6 +1976,9 @@ export default function Shop() {
           <section
             className="kt-shop-panel"
             onClick={e => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label={showCheckout ? 'Checkout' : 'Shopping cart'}
           >
             <div className="kt-shop-panel-head">
               <div className="kt-panel-title">
@@ -1484,6 +1990,7 @@ export default function Shop() {
 
                 <div>
                   <h2>{showCheckout ? 'Checkout' : 'Your Cart'}</h2>
+
                   <span className="kt-panel-subtitle">
                     {showCheckout
                       ? 'Complete your delivery details'
@@ -1530,9 +2037,12 @@ export default function Shop() {
                     </div>
 
                     {cart.map(item => {
-                      const currentStock = Number(
-                        products.find(p => p.id === item.id)?.quantity ??
-                        item.quantity
+                      const currentStock = Math.max(
+                        0,
+                        Number(
+                          products.find(p => p.id === item.id)?.quantity ??
+                          item.quantity
+                        ) || 0
                       );
 
                       return (
@@ -1542,6 +2052,9 @@ export default function Shop() {
                               <img
                                 src={item.image_url}
                                 alt={item.name}
+                                onError={e => {
+                                  e.currentTarget.style.display = 'none';
+                                }}
                               />
                             ) : (
                               <Package size={28} />
@@ -1651,8 +2164,9 @@ export default function Shop() {
                   Our team will contact you to confirm your order.
                 </p>
 
-                <label>Full Name *</label>
+                <label htmlFor="kt-customer-name">Full Name *</label>
                 <input
+                  id="kt-customer-name"
                   required
                   autoComplete="name"
                   value={customer.name}
@@ -1662,8 +2176,9 @@ export default function Shop() {
 
                 <div className="kt-form-row">
                   <div>
-                    <label>Phone Number *</label>
+                    <label htmlFor="kt-customer-phone">Phone Number *</label>
                     <input
+                      id="kt-customer-phone"
                       required
                       type="tel"
                       autoComplete="tel"
@@ -1674,8 +2189,9 @@ export default function Shop() {
                   </div>
 
                   <div>
-                    <label>Email Address</label>
+                    <label htmlFor="kt-customer-email">Email Address</label>
                     <input
+                      id="kt-customer-email"
                       type="email"
                       autoComplete="email"
                       value={customer.email}
@@ -1685,8 +2201,11 @@ export default function Shop() {
                   </div>
                 </div>
 
-                <label>House / Building / Street Address *</label>
+                <label htmlFor="kt-customer-address">
+                  House / Building / Street Address *
+                </label>
                 <textarea
+                  id="kt-customer-address"
                   required
                   autoComplete="street-address"
                   value={customer.address}
@@ -1694,8 +2213,9 @@ export default function Shop() {
                   placeholder="House number, building name, street and area"
                 />
 
-                <label>Landmark</label>
+                <label htmlFor="kt-customer-landmark">Landmark</label>
                 <input
+                  id="kt-customer-landmark"
                   value={customer.landmark}
                   onChange={e => updateCustomer('landmark', e.target.value)}
                   placeholder="Nearby landmark (optional)"
@@ -1703,8 +2223,9 @@ export default function Shop() {
 
                 <div className="kt-form-row">
                   <div>
-                    <label>PIN / ZIP Code *</label>
+                    <label htmlFor="kt-customer-pin">PIN / ZIP Code *</label>
                     <input
+                      id="kt-customer-pin"
                       required
                       autoComplete="postal-code"
                       value={customer.pin}
@@ -1714,8 +2235,9 @@ export default function Shop() {
                   </div>
 
                   <div>
-                    <label>City *</label>
+                    <label htmlFor="kt-customer-city">City *</label>
                     <input
+                      id="kt-customer-city"
                       required
                       autoComplete="address-level2"
                       value={customer.city}
@@ -1725,8 +2247,9 @@ export default function Shop() {
                   </div>
                 </div>
 
-                <label>State *</label>
+                <label htmlFor="kt-customer-state">State *</label>
                 <input
+                  id="kt-customer-state"
                   required
                   autoComplete="address-level1"
                   value={customer.state}
@@ -1734,8 +2257,9 @@ export default function Shop() {
                   placeholder="State"
                 />
 
-                <label>Country *</label>
+                <label htmlFor="kt-customer-country">Country *</label>
                 <input
+                  id="kt-customer-country"
                   required
                   autoComplete="country-name"
                   value={customer.country}
@@ -1743,11 +2267,12 @@ export default function Shop() {
                   placeholder="Country"
                 />
 
-                <label>Order Notes</label>
+                <label htmlFor="kt-customer-notes">Order Notes</label>
                 <textarea
+                  id="kt-customer-notes"
                   value={customer.notes}
                   onChange={e => updateCustomer('notes', e.target.value)}
-                  placeholder="Any additional delivery instructions or requests (optional)"
+                  placeholder="Additional delivery instructions or requests (optional)"
                 />
 
                 <div className="kt-cart-summary">
@@ -1784,7 +2309,10 @@ export default function Shop() {
                 >
                   <ArrowLeft
                     size={15}
-                    style={{ verticalAlign: 'middle', marginRight: 7 }}
+                    style={{
+                      verticalAlign: 'middle',
+                      marginRight: 7
+                    }}
                   />
                   Back to Cart
                 </button>
