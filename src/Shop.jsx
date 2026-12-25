@@ -1,8 +1,10 @@
+
 import React, { useEffect, useMemo, useState } from 'react';
 import { supabase } from './supabase';
 import {
   Search, ShoppingCart, Plus, Minus, X, ArrowLeft,
-  Package, LoaderCircle, MessageCircle, RefreshCw
+  Package, LoaderCircle, MessageCircle, RefreshCw,
+  Trash2, ShieldCheck, ArrowRight, ShoppingBag
 } from 'lucide-react';
 
 const WHATSAPP_NUMBER = '918050111705';
@@ -106,6 +108,11 @@ export default function Shop() {
 
   function getCartQuantity(productId) {
     return cart.find(item => item.id === productId)?.quantity || 0;
+  }
+
+  function openCart() {
+    setShowCart(true);
+    setShowCheckout(false);
   }
 
   function addToCart(product) {
@@ -230,7 +237,6 @@ export default function Shop() {
 
     const encodedMessage = encodeURIComponent(message);
 
-    // Use WhatsApp Web on desktop and WhatsApp API on mobile.
     const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(
       navigator.userAgent
     );
@@ -239,10 +245,7 @@ export default function Shop() {
       ? `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodedMessage}`
       : `https://web.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodedMessage}`;
 
-    const whatsappWindow = window.open(
-      whatsappUrl,
-      '_blank'
-    );
+    const whatsappWindow = window.open(whatsappUrl, '_blank');
 
     if (!whatsappWindow) {
       window.location.href = whatsappUrl;
@@ -257,8 +260,13 @@ export default function Shop() {
           background: #f6f8fc;
           color: #17243b;
           font-family: 'DM Sans', sans-serif;
-          padding-bottom: 50px;
+          padding-bottom: 70px;
         }
+
+        .kt-shop-page * {
+          box-sizing: border-box;
+        }
+
         .kt-shop-top {
           background: #10213c;
           color: white;
@@ -268,12 +276,15 @@ export default function Shop() {
           align-items: center;
           gap: 15px;
         }
+
         .kt-shop-brand {
           font-size: 21px;
           font-weight: 800;
           letter-spacing: -.5px;
         }
+
         .kt-shop-brand span { color: #55b6ff; }
+
         .kt-shop-cart {
           border: 0;
           border-radius: 12px;
@@ -286,32 +297,38 @@ export default function Shop() {
           font-weight: 700;
           cursor: pointer;
         }
+
         .kt-shop-hero {
           background: linear-gradient(120deg, #10213c, #174b79);
           color: white;
           padding: 55px 6% 45px;
         }
+
         .kt-shop-hero h1 {
           font-size: clamp(30px, 5vw, 48px);
           margin: 0 0 12px;
           letter-spacing: -1.5px;
         }
+
         .kt-shop-hero p {
           color: #d5e5f7;
           margin: 0;
           font-size: 16px;
         }
+
         .kt-shop-content {
           max-width: 1250px;
           margin: auto;
           padding: 30px 22px;
         }
+
         .kt-shop-tools {
           display: flex;
           gap: 13px;
           flex-wrap: wrap;
           margin-bottom: 22px;
         }
+
         .kt-shop-search {
           flex: 1;
           min-width: 220px;
@@ -323,6 +340,7 @@ export default function Shop() {
           border-radius: 12px;
           padding: 0 15px;
         }
+
         .kt-shop-search input {
           width: 100%;
           border: 0;
@@ -331,6 +349,7 @@ export default function Shop() {
           font: inherit;
           background: transparent;
         }
+
         .kt-shop-categories {
           display: flex;
           gap: 9px;
@@ -338,6 +357,7 @@ export default function Shop() {
           padding-bottom: 15px;
           margin-bottom: 18px;
         }
+
         .kt-shop-category {
           white-space: nowrap;
           border: 1px solid #dce4ef;
@@ -349,17 +369,24 @@ export default function Shop() {
           font: inherit;
           font-size: 13px;
           font-weight: 600;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 7px;
         }
+
         .kt-shop-category.active {
           background: #1769aa;
           color: white;
           border-color: #1769aa;
         }
+
         .kt-shop-grid {
           display: grid;
           grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
           gap: 20px;
         }
+
         .kt-product-card {
           background: white;
           border: 1px solid #e7ebf2;
@@ -369,10 +396,12 @@ export default function Shop() {
           flex-direction: column;
           transition: transform .2s, box-shadow .2s;
         }
+
         .kt-product-card:hover {
           transform: translateY(-3px);
           box-shadow: 0 12px 30px #142d4b12;
         }
+
         .kt-product-image {
           height: 190px;
           background: #edf2f8;
@@ -381,18 +410,22 @@ export default function Shop() {
           justify-content: center;
           overflow: hidden;
         }
+
         .kt-product-image img {
           width: 100%;
           height: 100%;
           object-fit: contain;
         }
+
         .kt-product-placeholder { color: #94a3b8; }
+
         .kt-product-info {
           padding: 17px;
           display: flex;
           flex-direction: column;
           flex: 1;
         }
+
         .kt-product-category {
           color: #1769aa;
           font-size: 11px;
@@ -400,11 +433,13 @@ export default function Shop() {
           text-transform: uppercase;
           letter-spacing: .7px;
         }
+
         .kt-product-info h3 {
           margin: 8px 0;
           font-size: 16px;
           line-height: 1.4;
         }
+
         .kt-product-description {
           color: #718096;
           font-size: 12px;
@@ -412,6 +447,7 @@ export default function Shop() {
           min-height: 36px;
           margin: 0 0 12px;
         }
+
         .kt-product-bottom {
           margin-top: auto;
           display: flex;
@@ -419,15 +455,18 @@ export default function Shop() {
           align-items: center;
           gap: 8px;
         }
+
         .kt-product-price {
           font-weight: 800;
           font-size: 17px;
         }
+
         .kt-product-stock {
           color: #64748b;
           font-size: 11px;
           margin-top: 5px;
         }
+
         .kt-add-button {
           background: #1769aa;
           color: white;
@@ -437,10 +476,12 @@ export default function Shop() {
           font-weight: 700;
           cursor: pointer;
         }
+
         .kt-add-button:disabled {
           background: #cbd5e1;
           cursor: not-allowed;
         }
+
         .kt-product-quantity {
           display: flex;
           align-items: center;
@@ -450,6 +491,7 @@ export default function Shop() {
           padding: 4px;
           background: #f8fafc;
         }
+
         .kt-product-quantity button {
           width: 29px;
           height: 29px;
@@ -461,15 +503,18 @@ export default function Shop() {
           color: white;
           cursor: pointer;
         }
+
         .kt-product-quantity button:disabled {
           background: #cbd5e1;
           cursor: not-allowed;
         }
+
         .kt-product-quantity strong {
           min-width: 17px;
           text-align: center;
           font-size: 13px;
         }
+
         .kt-shop-message {
           background: white;
           border: 1px solid #e5eaf2;
@@ -478,122 +523,524 @@ export default function Shop() {
           text-align: center;
           color: #64748b;
         }
+
+        /* Floating cart button */
+
+        .kt-floating-cart {
+          position: fixed;
+          right: 28px;
+          bottom: 28px;
+          z-index: 900;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 12px;
+          min-height: 60px;
+          padding: 0 23px;
+          border: 0;
+          border-radius: 50px;
+          color: white;
+          background: linear-gradient(135deg, #1769aa, #104b80);
+          box-shadow: 0 9px 28px #123c6650;
+          cursor: pointer;
+          font: inherit;
+          font-weight: 800;
+          font-size: 14px;
+          transition: transform .2s, box-shadow .2s;
+          animation: kt-cart-appear .35s ease-out;
+        }
+
+        .kt-floating-cart:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 14px 32px #123c6660;
+        }
+
+        .kt-floating-cart-icon {
+          position: relative;
+          display: flex;
+          align-items: center;
+        }
+
+        .kt-floating-cart-count {
+          position: absolute;
+          top: -11px;
+          right: -12px;
+          min-width: 21px;
+          height: 21px;
+          padding: 0 5px;
+          border-radius: 20px;
+          display: grid;
+          place-items: center;
+          background: #ffb547;
+          color: #10213c;
+          border: 2px solid #1769aa;
+          font-size: 10px;
+          font-weight: 900;
+        }
+
+        .kt-floating-cart-total {
+          border-left: 1px solid #ffffff55;
+          padding-left: 12px;
+          font-size: 13px;
+        }
+
+        @keyframes kt-cart-appear {
+          from { opacity: 0; transform: translateY(15px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cart overlay and drawer */
+
         .kt-shop-overlay {
           position: fixed;
           inset: 0;
-          background: #0b172b88;
+          background: rgba(8, 20, 39, .62);
+          backdrop-filter: blur(4px);
           z-index: 1000;
           display: flex;
           justify-content: flex-end;
+          animation: kt-overlay-in .2s ease-out;
         }
+
+        @keyframes kt-overlay-in {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+
         .kt-shop-panel {
-          background: white;
-          width: min(460px, 100%);
+          background: #f7f9fc;
+          width: min(510px, 100%);
           height: 100%;
           overflow-y: auto;
-          padding: 25px;
-          box-sizing: border-box;
+          padding: 0;
+          box-shadow: -15px 0 55px #06152b25;
+          animation: kt-panel-in .28s ease-out;
         }
+
+        @keyframes kt-panel-in {
+          from { transform: translateX(35px); opacity: .7; }
+          to { transform: translateX(0); opacity: 1; }
+        }
+
         .kt-shop-panel-head {
+          position: sticky;
+          top: 0;
+          z-index: 5;
           display: flex;
           justify-content: space-between;
           align-items: center;
-          margin-bottom: 24px;
+          gap: 12px;
+          padding: 23px 25px;
+          background: white;
+          border-bottom: 1px solid #e8edf4;
         }
-        .kt-shop-panel-head h2 { margin: 0; }
+
+        .kt-panel-title {
+          display: flex;
+          align-items: center;
+          gap: 13px;
+        }
+
+        .kt-panel-title-icon {
+          width: 43px;
+          height: 43px;
+          border-radius: 13px;
+          display: grid;
+          place-items: center;
+          background: #e9f3fc;
+          color: #1769aa;
+        }
+
+        .kt-shop-panel-head h2 {
+          margin: 0;
+          font-size: 21px;
+          color: #10213c;
+          letter-spacing: -.5px;
+        }
+
+        .kt-panel-subtitle {
+          display: block;
+          color: #8491a4;
+          font-size: 11px;
+          margin-top: 4px;
+        }
+
         .kt-shop-close {
+          width: 39px;
+          height: 39px;
+          display: grid;
+          place-items: center;
           border: 0;
-          background: #eef2f7;
+          background: #f0f3f8;
+          color: #34445b;
+          border-radius: 11px;
+          cursor: pointer;
+          transition: background .2s, transform .2s;
+        }
+
+        .kt-shop-close:hover {
+          background: #e1e8f1;
+          transform: rotate(90deg);
+        }
+
+        .kt-cart-body {
+          padding: 23px 25px 35px;
+        }
+
+        .kt-cart-section-label {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 14px;
+          color: #64748b;
+          font-size: 12px;
+          font-weight: 800;
+          text-transform: uppercase;
+          letter-spacing: .8px;
+        }
+
+        .kt-cart-section-label span:last-child {
+          color: #1769aa;
+        }
+
+        .kt-cart-item {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          padding: 15px;
+          margin-bottom: 12px;
+          background: white;
+          border: 1px solid #e8edf4;
+          border-radius: 15px;
+          transition: box-shadow .2s, border-color .2s;
+        }
+
+        .kt-cart-item:hover {
+          border-color: #d3e4f4;
+          box-shadow: 0 5px 18px #10213c08;
+        }
+
+        .kt-cart-image {
+          width: 76px;
+          height: 76px;
+          flex-shrink: 0;
+          display: grid;
+          place-items: center;
+          overflow: hidden;
+          border-radius: 11px;
+          background: #f0f4f9;
+          color: #9aa8ba;
+        }
+
+        .kt-cart-image img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+
+        .kt-cart-item-info {
+          min-width: 0;
+          flex: 1;
+        }
+
+        .kt-cart-item h4 {
+          margin: 0 0 5px;
+          color: #17243b;
+          font-size: 14px;
+          line-height: 1.4;
+          overflow-wrap: anywhere;
+        }
+
+        .kt-cart-item small {
+          display: block;
+          color: #8190a3;
+          font-size: 11px;
+        }
+
+        .kt-cart-item-price {
+          color: #10213c;
+          font-size: 14px;
+          font-weight: 800;
+          white-space: nowrap;
+          margin-left: 5px;
+        }
+
+        .kt-cart-item-controls {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          margin-top: 11px;
+        }
+
+        .kt-quantity {
+          display: inline-flex;
+          align-items: center;
+          gap: 0;
+          padding: 3px;
+          background: #f1f5f9;
+          border: 1px solid #e5ebf3;
           border-radius: 9px;
-          padding: 9px;
+        }
+
+        .kt-quantity button {
+          width: 27px;
+          height: 27px;
+          display: grid;
+          place-items: center;
+          border: 0;
+          background: white;
+          color: #1769aa;
+          border-radius: 7px;
           cursor: pointer;
         }
-        .kt-cart-item {
+
+        .kt-quantity button:disabled {
+          opacity: .4;
+          cursor: not-allowed;
+        }
+
+        .kt-quantity strong {
+          min-width: 30px;
+          text-align: center;
+          font-size: 12px;
+          color: #26364e;
+        }
+
+        .kt-remove-item {
+          width: 31px;
+          height: 31px;
+          display: grid;
+          place-items: center;
+          border: 0;
+          border-radius: 8px;
+          background: #fff0f0;
+          color: #d34c4c;
+          cursor: pointer;
+          transition: background .2s;
+        }
+
+        .kt-remove-item:hover {
+          background: #ffe0e0;
+        }
+
+        .kt-empty-cart {
+          background: white;
+          border: 1px dashed #cbd7e5;
+          border-radius: 18px;
+          text-align: center;
+          padding: 45px 20px;
+          margin-top: 10px;
+        }
+
+        .kt-empty-cart-icon {
+          width: 68px;
+          height: 68px;
+          margin: 0 auto 16px;
+          display: grid;
+          place-items: center;
+          border-radius: 50%;
+          background: #edf4fb;
+          color: #1769aa;
+        }
+
+        .kt-empty-cart h3 {
+          margin: 0 0 8px;
+          color: #17243b;
+          font-size: 18px;
+        }
+
+        .kt-empty-cart p {
+          color: #8290a2;
+          font-size: 13px;
+          margin: 0 0 20px;
+        }
+
+        .kt-continue-shopping {
+          border: 0;
+          border-radius: 10px;
+          padding: 11px 18px;
+          background: #1769aa;
+          color: white;
+          font: inherit;
+          font-weight: 700;
+          cursor: pointer;
+        }
+
+        .kt-cart-summary {
+          margin-top: 22px;
+          padding: 20px;
+          border: 1px solid #e5ebf3;
+          border-radius: 16px;
+          background: white;
+        }
+
+        .kt-summary-heading {
+          color: #17243b;
+          font-size: 15px;
+          font-weight: 800;
+          margin: 0 0 17px;
+        }
+
+        .kt-summary-row {
           display: flex;
           justify-content: space-between;
           gap: 12px;
-          border-bottom: 1px solid #e8edf4;
-          padding: 15px 0;
+          margin: 12px 0;
+          color: #718096;
+          font-size: 13px;
         }
-        .kt-cart-item h4 { margin: 0 0 6px; }
-        .kt-cart-item small { color: #64748b; }
-        .kt-quantity {
-          display: flex;
-          align-items: center;
-          gap: 9px;
-          margin-top: 10px;
+
+        .kt-summary-row strong {
+          color: #34445b;
+          font-weight: 700;
         }
-        .kt-quantity button {
-          border: 1px solid #dce4ef;
-          background: white;
-          border-radius: 7px;
-          padding: 5px 7px;
-          cursor: pointer;
+
+        .kt-summary-divider {
+          height: 1px;
+          background: #e8edf4;
+          margin: 16px 0;
         }
+
         .kt-cart-total {
           display: flex;
           justify-content: space-between;
-          font-size: 19px;
-          font-weight: 800;
-          margin: 25px 0;
+          align-items: center;
+          gap: 12px;
+          color: #10213c;
+          font-size: 16px;
+          font-weight: 900;
         }
+
+        .kt-cart-total strong {
+          color: #1769aa;
+          font-size: 21px;
+        }
+
+        .kt-delivery-note {
+          display: flex;
+          align-items: flex-start;
+          gap: 9px;
+          margin-top: 15px;
+          padding: 12px;
+          border-radius: 10px;
+          background: #f0f6fc;
+          color: #647b95;
+          font-size: 11px;
+          line-height: 1.6;
+        }
+
+        .kt-delivery-note svg {
+          flex-shrink: 0;
+          color: #1769aa;
+          margin-top: 1px;
+        }
+
         .kt-checkout-button {
           width: 100%;
+          min-height: 52px;
+          margin-top: 18px;
           border: 0;
-          background: #1769aa;
+          background: linear-gradient(135deg, #1769aa, #104b80);
           color: white;
-          padding: 14px;
-          border-radius: 10px;
+          padding: 14px 18px;
+          border-radius: 12px;
           font: inherit;
           font-weight: 800;
           cursor: pointer;
           display: flex;
           justify-content: center;
           align-items: center;
-          gap: 9px;
+          gap: 10px;
+          box-shadow: 0 6px 17px #1769aa28;
+          transition: transform .2s, box-shadow .2s;
         }
+
+        .kt-checkout-button:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 10px 22px #1769aa40;
+        }
+
         .kt-checkout-button:disabled {
           opacity: .6;
           cursor: not-allowed;
         }
+
+        .kt-checkout-form {
+          padding: 23px 25px 35px;
+        }
+
+        .kt-checkout-intro {
+          margin: 0 0 20px;
+          padding: 14px;
+          border-radius: 12px;
+          background: #edf5fc;
+          color: #55708c;
+          font-size: 12px;
+          line-height: 1.7;
+        }
+
         .kt-checkout-form label {
           display: block;
-          font-size: 13px;
-          font-weight: 700;
+          color: #34445b;
+          font-size: 12px;
+          font-weight: 800;
           margin: 17px 0 7px;
         }
+
         .kt-checkout-form input,
         .kt-checkout-form textarea,
         .kt-checkout-form select {
           width: 100%;
-          box-sizing: border-box;
           border: 1px solid #dce4ef;
-          border-radius: 9px;
-          padding: 12px;
+          border-radius: 10px;
+          padding: 12px 13px;
           font: inherit;
-          outline-color: #1769aa;
+          font-size: 13px;
+          outline: none;
           background: white;
+          color: #17243b;
+          transition: border .2s, box-shadow .2s;
         }
+
         .kt-checkout-form textarea {
           min-height: 85px;
           resize: vertical;
         }
+
         .kt-checkout-form input:focus,
         .kt-checkout-form textarea:focus,
         .kt-checkout-form select:focus {
           border-color: #1769aa;
           box-shadow: 0 0 0 3px #1769aa18;
         }
+
         .kt-form-row {
           display: grid;
           grid-template-columns: 1fr 1fr;
           gap: 12px;
         }
+
         .kt-form-note {
-          font-size: 12px;
-          color: #64748b;
-          line-height: 1.6;
+          font-size: 11px;
+          color: #8190a3;
+          line-height: 1.7;
+          text-align: center;
+          margin-top: 14px;
         }
+
+        .kt-back-cart {
+          width: 100%;
+          margin-top: 12px;
+          padding: 12px;
+          background: white;
+          border: 1px solid #dce4ef;
+          border-radius: 10px;
+          color: #34445b;
+          font: inherit;
+          font-weight: 700;
+          cursor: pointer;
+        }
+
         .kt-shop-back {
           color: white;
           text-decoration: none;
@@ -603,18 +1050,80 @@ export default function Shop() {
           align-items: center;
           margin-bottom: 22px;
         }
+
         @media (max-width: 600px) {
           .kt-shop-content { padding: 22px 14px; }
-          .kt-shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+
+          .kt-shop-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px;
+          }
+
           .kt-product-image { height: 135px; }
           .kt-product-info { padding: 12px; }
           .kt-product-info h3 { font-size: 14px; }
           .kt-product-price { font-size: 14px; }
           .kt-add-button { padding: 8px; font-size: 11px; }
           .kt-shop-hero { padding: 35px 20px; }
-          .kt-product-bottom { align-items: flex-start; flex-direction: column; }
+
+          .kt-product-bottom {
+            align-items: flex-start;
+            flex-direction: column;
+          }
+
           .kt-product-quantity { align-self: flex-start; }
-          .kt-form-row { grid-template-columns: 1fr; gap: 0; }
+
+          .kt-form-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+          }
+
+          .kt-floating-cart {
+            right: 16px;
+            bottom: 18px;
+            min-height: 56px;
+            padding: 0 18px;
+            gap: 10px;
+          }
+
+          .kt-shop-panel-head {
+            padding: 18px 17px;
+          }
+
+          .kt-cart-body {
+            padding: 18px 15px 28px;
+          }
+
+          .kt-checkout-form {
+            padding: 18px 17px 30px;
+          }
+
+          .kt-cart-item {
+            gap: 10px;
+            padding: 11px;
+          }
+
+          .kt-cart-image {
+            width: 62px;
+            height: 62px;
+          }
+
+          .kt-cart-item h4 {
+            font-size: 12px;
+          }
+
+          .kt-cart-item-price {
+            font-size: 12px;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .kt-shop-page *,
+          .kt-shop-page *::before,
+          .kt-shop-page *::after {
+            animation-duration: .01ms !important;
+            transition-duration: .01ms !important;
+          }
         }
       `}</style>
 
@@ -623,13 +1132,7 @@ export default function Shop() {
           KADRONIC <span>TECHNOLOGIES</span>
         </div>
 
-        <button
-          className="kt-shop-cart"
-          onClick={() => {
-            setShowCart(true);
-            setShowCheckout(false);
-          }}
-        >
+        <button className="kt-shop-cart" onClick={openCart}>
           <ShoppingCart size={19} />
           Cart ({cartCount})
         </button>
@@ -781,6 +1284,30 @@ export default function Shop() {
         )}
       </main>
 
+      {/* Floating cart stays visible while scrolling */}
+      {!showCart && (
+        <button
+          className="kt-floating-cart"
+          onClick={openCart}
+          aria-label={`Open cart with ${cartCount} items`}
+        >
+          <span className="kt-floating-cart-icon">
+            <ShoppingCart size={23} />
+            <span className="kt-floating-cart-count">
+              {cartCount}
+            </span>
+          </span>
+
+          <span>View Cart</span>
+
+          {cartCount > 0 && (
+            <span className="kt-floating-cart-total">
+              {money(cartTotal)}
+            </span>
+          )}
+        </button>
+      )}
+
       {showCart && (
         <div
           className="kt-shop-overlay"
@@ -791,7 +1318,22 @@ export default function Shop() {
             onClick={e => e.stopPropagation()}
           >
             <div className="kt-shop-panel-head">
-              <h2>{showCheckout ? 'Checkout' : 'Your Cart'}</h2>
+              <div className="kt-panel-title">
+                <div className="kt-panel-title-icon">
+                  {showCheckout
+                    ? <ShoppingBag size={21} />
+                    : <ShoppingCart size={21} />}
+                </div>
+
+                <div>
+                  <h2>{showCheckout ? 'Checkout' : 'Your Cart'}</h2>
+                  <span className="kt-panel-subtitle">
+                    {showCheckout
+                      ? 'Complete your delivery details'
+                      : `${cartCount} item${cartCount === 1 ? '' : 's'} in your shopping cart`}
+                  </span>
+                </div>
+              </div>
 
               <button
                 className="kt-shop-close"
@@ -803,65 +1345,133 @@ export default function Shop() {
             </div>
 
             {!showCheckout ? (
-              <>
+              <div className="kt-cart-body">
                 {cart.length === 0 ? (
-                  <div className="kt-shop-message">
-                    Your cart is empty.
+                  <div className="kt-empty-cart">
+                    <div className="kt-empty-cart-icon">
+                      <ShoppingCart size={31} />
+                    </div>
+
+                    <h3>Your cart is empty</h3>
+
+                    <p>
+                      Explore our products and add something to your cart.
+                    </p>
+
+                    <button
+                      className="kt-continue-shopping"
+                      onClick={() => setShowCart(false)}
+                    >
+                      Continue Shopping
+                    </button>
                   </div>
                 ) : (
-                  cart.map(item => (
-                    <div className="kt-cart-item" key={item.id}>
-                      <div>
-                        <h4>{item.name}</h4>
-                        <small>{money(item.selling_price)} each</small>
+                  <>
+                    <div className="kt-cart-section-label">
+                      <span>Selected Products</span>
+                      <span>{cartCount} items</span>
+                    </div>
 
-                        <div className="kt-quantity">
-                          <button
-                            aria-label={`Decrease ${item.name}`}
-                            onClick={() => updateCartQuantity(item.id, -1)}
-                          >
-                            <Minus size={14} />
-                          </button>
+                    {cart.map(item => {
+                      const currentStock = Number(
+                        products.find(p => p.id === item.id)?.quantity ??
+                        item.quantity
+                      );
 
-                          {item.quantity}
+                      return (
+                        <div className="kt-cart-item" key={item.id}>
+                          <div className="kt-cart-image">
+                            {item.image_url ? (
+                              <img
+                                src={item.image_url}
+                                alt={item.name}
+                              />
+                            ) : (
+                              <Package size={28} />
+                            )}
+                          </div>
 
-                          <button
-                            aria-label={`Increase ${item.name}`}
-                            disabled={
-                              item.quantity >=
-                              Number(
-                                products.find(p => p.id === item.id)?.quantity ??
-                                item.quantity
-                              )
-                            }
-                            onClick={() => updateCartQuantity(item.id, 1)}
-                          >
-                            <Plus size={14} />
-                          </button>
+                          <div className="kt-cart-item-info">
+                            <h4>{item.name}</h4>
 
-                          <button
-                            aria-label={`Remove ${item.name}`}
-                            onClick={() => removeFromCart(item.id)}
-                          >
-                            <X size={14} />
-                          </button>
+                            <small>
+                              {item.sku ? `SKU: ${item.sku} · ` : ''}
+                              {money(item.selling_price)} each
+                            </small>
+
+                            <div className="kt-cart-item-controls">
+                              <div className="kt-quantity">
+                                <button
+                                  aria-label={`Decrease ${item.name}`}
+                                  onClick={() =>
+                                    updateCartQuantity(item.id, -1)
+                                  }
+                                >
+                                  <Minus size={13} />
+                                </button>
+
+                                <strong>{item.quantity}</strong>
+
+                                <button
+                                  aria-label={`Increase ${item.name}`}
+                                  disabled={item.quantity >= currentStock}
+                                  onClick={() =>
+                                    updateCartQuantity(item.id, 1)
+                                  }
+                                >
+                                  <Plus size={13} />
+                                </button>
+                              </div>
+
+                              <button
+                                className="kt-remove-item"
+                                aria-label={`Remove ${item.name}`}
+                                onClick={() => removeFromCart(item.id)}
+                              >
+                                <Trash2 size={15} />
+                              </button>
+                            </div>
+                          </div>
+
+                          <strong className="kt-cart-item-price">
+                            {money(
+                              Number(item.selling_price) * item.quantity
+                            )}
+                          </strong>
                         </div>
+                      );
+                    })}
+
+                    <div className="kt-cart-summary">
+                      <h3 className="kt-summary-heading">
+                        Order Summary
+                      </h3>
+
+                      <div className="kt-summary-row">
+                        <span>Products ({cartCount} items)</span>
+                        <strong>{money(cartTotal)}</strong>
                       </div>
 
-                      <strong>
-                        {money(
-                          Number(item.selling_price) * item.quantity
-                        )}
-                      </strong>
-                    </div>
-                  ))
-                )}
+                      <div className="kt-summary-row">
+                        <span>Delivery charges</span>
+                        <strong>Confirmed later</strong>
+                      </div>
 
-                {cart.length > 0 && (
-                  <>
-                    <div className="kt-cart-total">
-                      <span>Total</span>
-                      <span>{money(cartTotal)}</span>
+                      <div className="kt-summary-divider" />
+
+                      <div className="kt-cart-total">
+                        <span>Subtotal</span>
+                        <strong>{money(cartTotal)}</strong>
+                      </div>
+
+                      <div className="kt-delivery-note">
+                        <ShieldCheck size={17} />
+                        <span>
+                          Final delivery charges and payment details will
+                          be confirmed by our team before your order is
+                          finalized.
+                        </span>
+                      </div>
                     </div>
 
                     <button
@@ -869,16 +1479,17 @@ export default function Shop() {
                       onClick={() => setShowCheckout(true)}
                     >
                       Proceed to Checkout
+                      <ArrowRight size={18} />
                     </button>
                   </>
                 )}
-              </>
+              </div>
             ) : (
               <form
                 className="kt-checkout-form"
                 onSubmit={sendOrder}
               >
-                <p>
+                <p className="kt-checkout-intro">
                   Please provide your contact and delivery details.
                   Our team will contact you to confirm your order.
                 </p>
@@ -982,16 +1593,24 @@ export default function Shop() {
                   placeholder="Any additional delivery instructions or requests (optional)"
                 />
 
-                <div className="kt-cart-total">
-                  <span>Order total</span>
-                  <span>{money(cartTotal)}</span>
+                <div className="kt-cart-summary">
+                  <div className="kt-summary-row">
+                    <span>Items ({cartCount})</span>
+                    <strong>{money(cartTotal)}</strong>
+                  </div>
+
+                  <div className="kt-cart-total">
+                    <span>Order total</span>
+                    <strong>{money(cartTotal)}</strong>
+                  </div>
                 </div>
 
                 <button
                   className="kt-checkout-button"
                   type="submit"
+                  disabled={!cart.length}
                 >
-                  <MessageCircle size={17} />
+                  <MessageCircle size={18} />
                   Send Order Request on WhatsApp
                 </button>
 
@@ -1003,9 +1622,13 @@ export default function Shop() {
 
                 <button
                   type="button"
-                  className="kt-shop-category"
+                  className="kt-back-cart"
                   onClick={() => setShowCheckout(false)}
                 >
+                  <ArrowLeft
+                    size={15}
+                    style={{ verticalAlign: 'middle', marginRight: 7 }}
+                  />
                   Back to Cart
                 </button>
               </form>
