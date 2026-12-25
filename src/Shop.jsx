@@ -182,7 +182,7 @@ export default function Shop() {
 
     if (invalidStockItem) {
       alert(
-        `The available stock for ${invalidStockItem.name} has changed. Please update your cart before sending the request.`
+       `The stock for ${invalidStockItem.name} has changed. Please update your cart before placing your order.`
       );
       loadProducts();
       return;
