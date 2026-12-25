@@ -1391,6 +1391,7 @@ export default function Shop() {
     ? `${stock} ${product.unit || 'pcs'} left`
     : 'Out of Stock'}
 </div>
+</div>
                       {stock <= 0 ? (
                         <button className="kt-add-button" disabled>
                           Unavailable
