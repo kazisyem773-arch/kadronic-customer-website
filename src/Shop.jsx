@@ -1,3 +1,4 @@
+
 import React, { useEffect, useMemo, useState } from 'react';
 import { supabase } from './supabase';
 import {
@@ -266,14 +267,14 @@ export default function Shop() {
           box-sizing: border-box;
         }
 
-        /* PROFESSIONAL HEADER */
+        /* OFFICIAL KADRONIC HEADER */
 
         .kt-shop-top {
           position: relative;
           z-index: 10;
           min-height: 91px;
           background: #ffffff;
-          padding: 13px 6%;
+          padding: 8px 6%;
           display: flex;
           justify-content: space-between;
           align-items: center;
@@ -285,41 +286,22 @@ export default function Shop() {
         .kt-shop-brand {
           display: inline-flex;
           align-items: center;
-          gap: 13px;
           text-decoration: none;
           min-width: 0;
+          flex-shrink: 1;
         }
 
         .kt-shop-logo {
-          width: 59px;
-          height: 59px;
-          object-fit: contain;
           display: block;
-          flex-shrink: 0;
-        }
-
-        .kt-shop-brand-name {
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          color: #10213c;
-          font-family: 'Space Grotesk', sans-serif;
-          font-size: 23px;
-          font-weight: 800;
-          line-height: 1;
-          letter-spacing: 1.1px;
-        }
-
-        .kt-shop-brand-name small {
-          margin-top: 7px;
-          color: #3979ae;
-          font-family: 'DM Sans', sans-serif;
-          font-size: 10px;
-          font-weight: 800;
-          letter-spacing: 3.5px;
+          width: 390px;
+          max-width: 100%;
+          height: 76px;
+          object-fit: contain;
+          object-position: left center;
         }
 
         .kt-shop-cart {
+          flex-shrink: 0;
           border: 1px solid #dce6f1;
           border-radius: 12px;
           background: #f5f9fd;
@@ -521,7 +503,9 @@ export default function Shop() {
           object-fit: contain;
         }
 
-        .kt-product-placeholder { color: #94a3b8; }
+        .kt-product-placeholder {
+          color: #94a3b8;
+        }
 
         .kt-product-info {
           padding: 17px;
@@ -1150,28 +1134,21 @@ export default function Shop() {
         @media (max-width: 600px) {
           .kt-shop-top {
             min-height: 76px;
-            padding: 10px 15px;
-            gap: 10px;
+            padding: 9px 15px;
+            gap: 8px;
           }
 
           .kt-shop-brand {
-            gap: 9px;
+            flex: 1;
+            min-width: 0;
           }
 
           .kt-shop-logo {
-            width: 46px;
-            height: 46px;
-          }
-
-          .kt-shop-brand-name {
-            font-size: 17px;
-            letter-spacing: .5px;
-          }
-
-          .kt-shop-brand-name small {
-            font-size: 8px;
-            letter-spacing: 2.5px;
-            margin-top: 5px;
+            width: 245px;
+            max-width: calc(100vw - 125px);
+            height: 58px;
+            object-fit: contain;
+            object-position: left center;
           }
 
           .kt-shop-cart {
@@ -1287,20 +1264,19 @@ export default function Shop() {
         }
       `}</style>
 
-      {/* PROFESSIONAL KADRONIC HEADER */}
+      {/* OFFICIAL KADRONIC TECHNOLOGIES HEADER */}
 
       <header className="kt-shop-top">
-        <a className="kt-shop-brand" href="/" aria-label="KADRONIC Technologies Home">
+        <a
+          className="kt-shop-brand"
+          href="/"
+          aria-label="KADRONIC Technologies Home"
+        >
           <img
-            src="/kadronic-k.webp"
-            alt="KADRONIC K logo"
+            src="/kad%20logo.png"
+            alt="KADRONIC Technologies Official Logo"
             className="kt-shop-logo"
           />
-
-          <span className="kt-shop-brand-name">
-            KADRONIC
-            <small>TECHNOLOGIES</small>
-          </span>
         </a>
 
         <button className="kt-shop-cart" onClick={openCart}>
