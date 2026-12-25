@@ -327,25 +327,6 @@ function Products() {
             to creation.
           </p>
 
-          <div className="kt-store-categories">
-            <div>
-              <span>01</span>
-              <strong>Electronics</strong>
-            </div>
-            <div>
-              <span>02</span>
-              <strong>Sensors & Modules</strong>
-            </div>
-            <div>
-              <span>03</span>
-              <strong>Development Boards</strong>
-            </div>
-            <div>
-              <span>04</span>
-              <strong>Maker Essentials</strong>
-            </div>
-          </div>
-
           <a href="/shop" className="kt-store-cta">
             <span>EXPLORE THE STORE</span>
             <ArrowRight size={19} />
