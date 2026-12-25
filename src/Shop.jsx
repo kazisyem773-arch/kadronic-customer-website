@@ -1386,13 +1386,11 @@ export default function Shop() {
                           {price > 0 ? money(price) : 'Price on request'}
                         </div>
 
-                        <div className="kt-product-stock">
-                          {stock > 0
-                            `${stock} ${product.unit || 'pcs'} left`
-                            : 'Out of Stock'}
-                        </div>
-                      </div>
-
+<div className="kt-product-stock">
+  {stock > 0
+    ? `${stock} ${product.unit || 'pcs'} left`
+    : 'Out of Stock'}
+</div>
                       {stock <= 0 ? (
                         <button className="kt-add-button" disabled>
                           Unavailable
