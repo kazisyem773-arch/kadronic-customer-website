@@ -431,7 +431,14 @@ function Footer() {
             customerservice.kadronictech@gmail.com
           </a>
 
-          <span>Instagram: Kadronic Technologies</span>
+<a
+  href="https://www.instagram.com/kadronic_technologies/"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Visit KADRONIC Technologies on Instagram"
+>
+  Instagram: Kadronic Technologies
+</a>
         </div>
       </div>
 
