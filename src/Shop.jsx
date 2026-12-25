@@ -1388,7 +1388,7 @@ export default function Shop() {
 
                         <div className="kt-product-stock">
                           {stock > 0
-                            `${stock} ${product.unit || 'pcs'} available`
+                            `${stock} ${product.unit || 'pcs'} left`
                             : 'Out of Stock'}
                         </div>
                       </div>
