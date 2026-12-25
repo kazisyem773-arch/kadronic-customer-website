@@ -308,34 +308,54 @@ function Products() {
   return (
     <section className="kt-section kt-products" id="products">
       <div className="kt-products-inner">
+
         <div className="kt-products-copy">
-          <span className="kt-eyebrow">KADRONIC ONLINE STORE</span>
+          <span className="kt-eyebrow kt-products-eyebrow">
+            <span className="kt-eyebrow-dot" />
+            KADRONIC ONLINE STORE
+          </span>
 
           <h2>
-            Everything You Need to <span>Build.</span>
+            Everything You Need to
+            <span className="kt-products-title-accent"> Build.</span>
           </h2>
 
-          <p>
-            Discover electronic components, microcontrollers,
-            sensors, development boards and accessories for
-            your next innovation.
+          <p className="kt-products-description">
+            Discover quality electronic components, microcontrollers,
+            sensors, development boards and essential tools to bring
+            your next idea to life.
           </p>
 
           <div className="kt-product-features">
-            <div><CheckCircle2 size={17} /> Electronic Components</div>
-            <div><CheckCircle2 size={17} /> Sensors & Modules</div>
-            <div><CheckCircle2 size={17} /> Development Boards</div>
+            <div>
+              <CheckCircle2 size={19} />
+              <span>Electronic Components</span>
+            </div>
+            <div>
+              <CheckCircle2 size={19} />
+              <span>Sensors & Modules</span>
+            </div>
+            <div>
+              <CheckCircle2 size={19} />
+              <span>Development Boards</span>
+            </div>
           </div>
 
-          <a href="/shop" className="kt-button kt-button-primary">
-            Explore Products <ArrowRight size={18} />
+          <a href="/shop" className="kt-button kt-button-primary kt-products-button">
+            Explore Products
+            <ArrowRight size={19} />
           </a>
+
+          <div className="kt-products-note">
+            <ShoppingBag size={15} />
+            <span>Explore our electronics collection</span>
+          </div>
         </div>
 
         <div className="kt-product-visual">
           <img
-            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=85"
-            alt="Electronic components and development boards"
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=90"
+            alt="Electronic components and circuit board"
             loading="lazy"
             onError={(event) => {
               event.currentTarget.style.visibility = 'hidden';
@@ -343,20 +363,34 @@ function Products() {
           />
 
           <div className="kt-product-overlay" />
-
-          <div className="kt-product-floating">
-            <ShoppingCart size={22} />
-            <span>
-              <strong>Electronics Store</strong>
-              <small>Components • Sensors • Modules</small>
-            </span>
-          </div>
+          <div className="kt-product-image-glow" />
 
           <div className="kt-product-chip">
             <Cpu size={18} />
-            Technology Essentials
+            <span>TECHNOLOGY ESSENTIALS</span>
+          </div>
+
+          <div className="kt-product-floating">
+            <div className="kt-product-cart-icon">
+              <ShoppingCart size={23} />
+            </div>
+
+            <span>
+              <strong>Electronics Store</strong>
+              <small>Components · Sensors · Modules</small>
+            </span>
+
+            <div className="kt-product-card-arrow">
+              <ArrowRight size={17} />
+            </div>
+          </div>
+
+          <div className="kt-product-visual-caption">
+            <span className="kt-product-caption-line" />
+            <span>POWER YOUR NEXT INNOVATION</span>
           </div>
         </div>
+
       </div>
     </section>
   );
@@ -901,89 +935,237 @@ export default function App() {
           color: #7655d9;
         }
 
-        /* ONLINE STORE */
+     
+/* ONLINE STORE */
 
         .kt-products {
+          position: relative;
+          overflow: hidden;
           background:
-            radial-gradient(ellipse at 85% 15%,rgba(0,190,210,.09),transparent 40%),
-            linear-gradient(135deg,#fff,#f4f8ff);
+            radial-gradient(ellipse at 5% 15%,rgba(0,180,210,.08),transparent 35%),
+            radial-gradient(ellipse at 95% 85%,rgba(125,100,235,.08),transparent 38%),
+            linear-gradient(135deg,#ffffff 0%,#f5f8ff 100%);
           border-top: 1px solid #e9eef6;
           border-bottom: 1px solid #e9eef6;
         }
 
         .kt-products-inner {
-          max-width: 1400px;
+          max-width: 1450px;
           margin: auto;
           display: grid;
-          grid-template-columns: .9fr 1.1fr;
-          gap: 65px;
+          grid-template-columns: .88fr 1.12fr;
+          gap: 75px;
           align-items: center;
         }
 
-        .kt-products-copy p {
-          max-width: 500px;
-          margin-bottom: 24px;
+        .kt-products-copy {
+          position: relative;
+          z-index: 2;
+          max-width: 560px;
+        }
+
+        .kt-products-eyebrow {
+          display: inline-flex;
+          align-items: center;
+          gap: 11px;
+          color: #078fae;
+          font-size: 11px;
+          font-weight: 850;
+          letter-spacing: 2.8px;
+        }
+
+        .kt-eyebrow-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: #00b8c7;
+          box-shadow: 0 0 0 5px rgba(0,184,199,.12);
+        }
+
+        .kt-products-copy h2 {
+          color: #14243d;
+          font-family: 'Space Grotesk',sans-serif;
+          font-size: clamp(38px,4.3vw,58px);
+          letter-spacing: -2.5px;
+          line-height: 1.13;
+          font-weight: 700;
+          margin: 25px 0 22px;
+        }
+
+        .kt-products-title-accent {
+          display: inline-block;
+          background: linear-gradient(100deg,#16bfd0,#4776ed 65%,#9263df);
+          background-clip: text;
+          -webkit-background-clip: text;
+          color: transparent;
+        }
+
+        .kt-products-description {
+          max-width: 490px;
+          color: #68788e;
+          font-size: 15px;
+          line-height: 1.95;
+          margin: 0;
         }
 
         .kt-product-features {
           display: grid;
-          gap: 12px;
-          margin: 25px 0 30px;
+          gap: 15px;
+          margin: 29px 0 32px;
         }
 
         .kt-product-features div {
           display: flex;
           align-items: center;
-          gap: 10px;
-          color: #50627b;
-          font-size: 13px;
-          font-weight: 650;
+          gap: 12px;
+          color: #40536c;
+          font-size: 14px;
+          font-weight: 700;
         }
 
         .kt-product-features svg {
-          color: #00a9a5;
+          color: #08aaa8;
           flex-shrink: 0;
         }
 
+        .kt-products-button {
+          min-height: 57px;
+          padding: 0 27px;
+          border-radius: 12px;
+          font-size: 14px;
+          gap: 15px;
+        }
+
+        .kt-products-button svg {
+          transition: transform .25s;
+        }
+
+        .kt-products-button:hover svg {
+          transform: translateX(4px);
+        }
+
+        .kt-products-note {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          margin-top: 23px;
+          color: #8492a6;
+          font-size: 11px;
+          font-weight: 650;
+        }
+
+        .kt-products-note svg {
+          color: #0a9db7;
+        }
+
+        /* IMAGE PANEL */
+
         .kt-product-visual {
-          height: 390px;
+          height: 490px;
+          min-width: 0;
           position: relative;
           overflow: hidden;
-          border-radius: 23px;
-          background: #162943;
-          box-shadow: 0 22px 55px rgba(32,70,120,.14);
+          isolation: isolate;
+          border-radius: 25px;
+          background: #14243d;
+          box-shadow:
+            0 30px 65px rgba(28,55,100,.17),
+            0 5px 15px rgba(28,55,100,.06);
         }
 
         .kt-product-visual > img {
+          position: absolute;
+          inset: 0;
           display: block;
           width: 100%;
           height: 100%;
           object-fit: cover;
+          object-position: center;
+          transition: transform .8s ease;
+        }
+
+        .kt-product-visual:hover > img {
+          transform: scale(1.045);
         }
 
         .kt-product-overlay {
           position: absolute;
           inset: 0;
-          background: linear-gradient(0deg,rgba(5,16,34,.75),transparent 70%);
+          z-index: 1;
+          background:
+            linear-gradient(180deg,rgba(7,18,36,.25) 0%,transparent 36%),
+            linear-gradient(0deg,rgba(5,16,34,.86) 0%,rgba(5,16,34,.15) 52%,transparent 100%);
+        }
+
+        .kt-product-image-glow {
+          position: absolute;
+          z-index: 1;
+          width: 330px;
+          height: 330px;
+          top: -190px;
+          right: -100px;
+          border-radius: 50%;
+          background: rgba(0,190,220,.23);
+          filter: blur(65px);
+          pointer-events: none;
+        }
+
+        .kt-product-chip {
+          position: absolute;
+          top: 24px;
+          right: 24px;
+          z-index: 2;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 14px 17px;
+          color: white;
+          border: 1px solid rgba(255,255,255,.25);
+          border-radius: 12px;
+          background: rgba(12,29,51,.76);
+          backdrop-filter: blur(15px);
+          -webkit-backdrop-filter: blur(15px);
+          font-size: 10px;
+          font-weight: 850;
+          letter-spacing: 1.2px;
+        }
+
+        .kt-product-chip svg {
+          color: #69e2ef;
         }
 
         .kt-product-floating {
           position: absolute;
           z-index: 2;
-          bottom: 22px;
-          left: 22px;
+          left: 28px;
+          bottom: 48px;
           display: flex;
           align-items: center;
-          gap: 13px;
-          padding: 15px 18px;
-          color: #243750;
-          background: rgba(255,255,255,.95);
-          border-radius: 13px;
-          box-shadow: 0 12px 30px rgba(0,0,0,.12);
+          gap: 15px;
+          max-width: calc(100% - 56px);
+          padding: 17px 19px;
+          color: #1d304a;
+          background: rgba(255,255,255,.96);
+          border: 1px solid rgba(255,255,255,.7);
+          border-radius: 15px;
+          box-shadow: 0 15px 40px rgba(0,0,0,.17);
+          backdrop-filter: blur(15px);
+          -webkit-backdrop-filter: blur(15px);
         }
 
-        .kt-product-floating > svg {
-          color: #008daf;
+        .kt-product-cart-icon {
+          width: 45px;
+          height: 45px;
+          display: grid;
+          place-items: center;
+          flex-shrink: 0;
+          color: white;
+          border-radius: 12px;
+          background: linear-gradient(135deg,#05a9bd,#4774e9);
+        }
+
+        .kt-product-floating > span {
+          min-width: 0;
         }
 
         .kt-product-floating strong,
@@ -992,31 +1174,50 @@ export default function App() {
         }
 
         .kt-product-floating strong {
+          color: #1b2d46;
           font-size: 14px;
+          font-weight: 800;
         }
 
         .kt-product-floating small {
-          margin-top: 4px;
+          margin-top: 5px;
           color: #718096;
           font-size: 11px;
+          white-space: nowrap;
         }
 
-        .kt-product-chip {
+        .kt-product-card-arrow {
+          width: 32px;
+          height: 32px;
+          display: grid;
+          place-items: center;
+          margin-left: 5px;
+          flex-shrink: 0;
+          color: #087fae;
+          background: #edf8fc;
+          border-radius: 50%;
+        }
+
+        .kt-product-visual-caption {
           position: absolute;
-          top: 20px;
-          right: 20px;
           z-index: 2;
+          right: 27px;
+          bottom: 24px;
           display: flex;
           align-items: center;
           gap: 9px;
-          padding: 12px 15px;
-          color: white;
-          border: 1px solid rgba(255,255,255,.3);
-          border-radius: 11px;
-          background: rgba(16,31,55,.76);
-          backdrop-filter: blur(12px);
-          font-size: 12px;
-          font-weight: 750;
+          color: rgba(255,255,255,.76);
+          font-size: 9px;
+          font-weight: 800;
+          letter-spacing: 1.8px;
+        }
+
+        .kt-product-caption-line {
+          display: block;
+          width: 23px;
+          height: 2px;
+          background: #35d0df;
+          border-radius: 5px;
         }
 
         /* CONTACT */
@@ -1319,7 +1520,7 @@ export default function App() {
           }
 
           .kt-product-visual {
-            height: 310px;
+            height: 370px;
           }
 
           .kt-contact-section {
@@ -1391,7 +1592,7 @@ export default function App() {
           }
 
           .kt-product-visual {
-            height: 270px;
+            height: 290px;
           }
 
           .kt-product-chip {
