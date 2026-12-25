@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import Shop from './Shop';
 import {
@@ -303,136 +302,109 @@ function Services() {
 }
 
 
-/* KADRONIC TECH MARKET */
+/* ONLINE STORE PROMOTION */
 
 function Products() {
   return (
     <section className="kt-section kt-products" id="products">
-      <div className="kt-market-inner">
+      <div className="kt-products-inner">
 
-        {/* TOP IDENTITY */}
-        <div className="kt-market-top">
-          <div className="kt-market-brand">
-            <span className="kt-market-brand-icon">
-              <Cpu size={19} />
-            </span>
-            <span>KADRONIC <strong>TECH MARKET</strong></span>
+        <div className="kt-products-copy">
+          <div className="kt-store-label">
+            <span className="kt-store-label-dot" />
+            KADRONIC TECHNOLOGIES / ONLINE STORE
           </div>
 
-          <span className="kt-market-index">
-            <span>01</span> / COMPONENTS & TECHNOLOGY
-          </span>
-        </div>
+          <h2>
+            Ideas Need
+            <span> The Right Tools.</span>
+          </h2>
 
-        {/* MAIN SHOWCASE */}
-        <div className="kt-market-main">
+          <p>
+            Discover quality electronic components, sensors,
+            microcontrollers and development boards. Everything
+            you need to take your next project from concept
+            to creation.
+          </p>
 
-          <div className="kt-market-copy">
-            <span className="kt-market-kicker">
-              ENGINEER YOUR NEXT IDEA
-            </span>
-
-            <h2>
-              Build
-              <span> Beyond</span>
-              <span className="kt-market-outline"> Limits.</span>
-            </h2>
-
-            <p>
-              The components, tools and technology that turn
-              ambitious ideas into real-world innovation.
-              Find what you need to create something extraordinary.
-            </p>
-
-            <div className="kt-market-categories">
-              <span>01 / ELECTRONICS</span>
-              <span>02 / SENSORS</span>
-              <span>03 / DEVELOPMENT BOARDS</span>
-              <span>04 / TOOLS</span>
+          <div className="kt-store-categories">
+            <div>
+              <span>01</span>
+              <strong>Electronics</strong>
             </div>
-
-            <a href="/shop" className="kt-market-cta">
-              <span>EXPLORE THE COLLECTION</span>
-              <ArrowRight size={20} />
-            </a>
-
-            <div className="kt-market-footnote">
-              <span className="kt-market-live-dot" />
-              YOUR NEXT PROJECT STARTS HERE
-            </div>
-          </div>
-
-          {/* VISUAL SHOWCASE */}
-          <div className="kt-market-showcase">
-
-            <img
-              src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=90"
-              alt="Detailed electronic circuit board"
-              loading="lazy"
-            />
-
-            <div className="kt-market-image-shade" />
-
-            <div className="kt-market-image-label">
-              <span>ENGINEERING / 001</span>
-              <span>TECHNOLOGY IN MOTION</span>
-            </div>
-
-            <div className="kt-market-floating-label">
-              <span className="kt-market-floating-icon">
-                <Cpu size={23} />
-              </span>
-              <span>
-                <small>DISCOVER OUR RANGE</small>
-                <strong>Electronics & Innovation</strong>
-              </span>
-              <ArrowRight size={18} />
-            </div>
-
-            <div className="kt-market-side-number">K / 01</div>
-          </div>
-        </div>
-
-        {/* CATEGORY STRIP */}
-        <div className="kt-market-bottom">
-          <div>
-            <span className="kt-market-bottom-number">01</span>
-            <span>
-              <strong>Components</strong>
-              <small>Electronic essentials</small>
-            </span>
-          </div>
-
-          <div>
-            <span className="kt-market-bottom-number">02</span>
-            <span>
+            <div>
+              <span>02</span>
               <strong>Sensors & Modules</strong>
-              <small>Explore possibilities</small>
-            </span>
-          </div>
-
-          <div>
-            <span className="kt-market-bottom-number">03</span>
-            <span>
+            </div>
+            <div>
+              <span>03</span>
               <strong>Development Boards</strong>
-              <small>Build and prototype</small>
-            </span>
+            </div>
+            <div>
+              <span>04</span>
+              <strong>Maker Essentials</strong>
+            </div>
           </div>
 
-          <div>
-            <span className="kt-market-bottom-number">04</span>
-            <span>
-              <strong>Tools & Accessories</strong>
-              <small>Made for makers</small>
-            </span>
+          <a href="/shop" className="kt-store-cta">
+            <span>EXPLORE THE STORE</span>
+            <ArrowRight size={19} />
+          </a>
+
+          <div className="kt-store-note">
+            <CheckCircle2 size={15} />
+            <span>BUILT FOR MAKERS. READY FOR INNOVATION.</span>
           </div>
         </div>
 
+        <div className="kt-product-visual">
+
+          <img
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=90"
+            alt="Electronic circuit board and technology components"
+            loading="lazy"
+            onError={(event) => {
+              event.currentTarget.style.visibility = 'hidden';
+            }}
+          />
+
+          <div className="kt-product-overlay" />
+
+          <div className="kt-store-image-top">
+            <span>KADRONIC / 001</span>
+            <span>ENGINEERING COLLECTION</span>
+          </div>
+
+          <div className="kt-product-chip">
+            <Cpu size={17} />
+            TECHNOLOGY ESSENTIALS
+          </div>
+
+          <div className="kt-product-floating">
+            <div className="kt-store-cart-icon">
+              <ShoppingCart size={22} />
+            </div>
+
+            <span>
+              <strong>Build Something Amazing.</strong>
+              <small>Components for your next big idea.</small>
+            </span>
+
+            <ArrowRight size={19} />
+          </div>
+
+          <span className="kt-store-image-index">K / 01</span>
+        </div>
+
+      </div>
+
+      <div className="kt-store-bottom">
+        <span>EXPLORE WHAT'S POSSIBLE</span>
+        <span>ENGINEERING <i>•</i> ELECTRONICS <i>•</i> INNOVATION</span>
       </div>
     </section>
   );
 }
-
 
 /* CONTACT */
 
@@ -973,209 +945,172 @@ export default function App() {
           color: #7655d9;
         }
 
-
-/* KADRONIC TECH MARKET */
+      
+        /* ONLINE STORE */
 
         .kt-products {
           position: relative;
           overflow: hidden;
           background:
-            radial-gradient(circle at 85% 12%,rgba(38,190,195,.10),transparent 28%),
-            linear-gradient(135deg,#f8fafb 0%,#ffffff 55%,#f0f5f8 100%);
-          border-top: 1px solid #e8edf0;
-          border-bottom: 1px solid #e8edf0;
+            radial-gradient(ellipse at 85% 15%,rgba(0,169,199,.09),transparent 35%),
+            radial-gradient(ellipse at 5% 90%,rgba(85,110,220,.055),transparent 35%),
+            #f8fafc;
+          border-top: 1px solid #e7edf2;
+          border-bottom: 1px solid #e7edf2;
         }
 
-        .kt-market-inner {
-          max-width: 1450px;
+        .kt-products-inner {
+          max-width: 1400px;
           margin: auto;
-        }
-
-        .kt-market-top {
-          display: flex;
-          justify-content: space-between;
+          display: grid;
+          grid-template-columns: .9fr 1.1fr;
+          gap: clamp(35px,5vw,75px);
           align-items: center;
-          padding-bottom: 25px;
-          border-bottom: 1px solid #dfe7eb;
         }
 
-        .kt-market-brand {
+        .kt-products-copy {
+          position: relative;
+          z-index: 2;
+          max-width: 560px;
+        }
+
+        .kt-store-label {
+          display: inline-flex;
+          align-items: center;
+          gap: 11px;
+          color: #168b9c;
+          font-size: 10px;
+          font-weight: 850;
+          letter-spacing: 2px;
+        }
+
+        .kt-store-label-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: #0ba9b5;
+          box-shadow: 0 0 0 5px rgba(11,169,181,.11);
+        }
+
+        .kt-products-copy h2 {
+          margin: 25px 0 20px;
+          color: #14283b;
+          font-family: 'Space Grotesk',sans-serif;
+          font-size: clamp(39px,4.5vw,61px);
+          line-height: 1.08;
+          letter-spacing: -2.8px;
+          font-weight: 700;
+        }
+
+        .kt-products-copy h2 span {
+          display: block;
+          color: #079eaa;
+          background: none;
+          -webkit-text-fill-color: initial;
+        }
+
+        .kt-products-copy > p {
+          max-width: 475px;
+          margin: 0;
+          color: #687b8b;
+          font-size: 14px;
+          line-height: 1.95;
+        }
+
+        .kt-store-categories {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0 22px;
+          margin: 28px 0 30px;
+          border-top: 1px solid #dfe7ec;
+        }
+
+        .kt-store-categories > div {
           display: flex;
           align-items: center;
           gap: 12px;
-          color: #152b3b;
-          font-size: 13px;
-          font-weight: 850;
-          letter-spacing: 2px;
+          min-height: 48px;
+          border-bottom: 1px solid #dfe7ec;
         }
 
-        .kt-market-brand strong {
-          color: #08a6ae;
-        }
-
-        .kt-market-brand-icon {
-          width: 38px;
-          height: 38px;
-          display: grid;
-          place-items: center;
-          color: white;
-          background: #142d3d;
-          border-radius: 11px;
-        }
-
-        .kt-market-index {
-          color: #8998a3;
-          font-size: 10px;
-          font-weight: 800;
-          letter-spacing: 2px;
-        }
-
-        .kt-market-index span {
-          color: #08a6ae;
-        }
-
-        .kt-market-main {
-          display: grid;
-          grid-template-columns: .88fr 1.12fr;
-          gap: 65px;
-          align-items: center;
-          padding: 65px 0 55px;
-        }
-
-        .kt-market-copy {
-          max-width: 550px;
-        }
-
-        .kt-market-kicker {
-          display: inline-flex;
-          align-items: center;
-          gap: 10px;
-          color: #079ba5;
+        .kt-store-categories span {
+          color: #0b9ca9;
           font-size: 10px;
           font-weight: 850;
-          letter-spacing: 3px;
         }
 
-        .kt-market-kicker::before {
-          content: "";
-          width: 25px;
-          height: 2px;
-          background: #08afb4;
-        }
-
-        .kt-market-copy h2 {
-          margin: 25px 0;
-          color: #172c3b;
-          font-family: 'Space Grotesk',sans-serif;
-          font-size: clamp(55px,6.2vw,88px);
+        .kt-store-categories strong {
+          color: #344c5e;
+          font-size: 11px;
           font-weight: 750;
-          letter-spacing: -5px;
-          line-height: .99;
         }
 
-        .kt-market-copy h2 > span {
-          display: block;
-          color: #0b9fa8;
-        }
-
-        .kt-market-copy h2 .kt-market-outline {
-          color: transparent;
-          -webkit-text-stroke: 1.5px #253e4e;
-        }
-
-        .kt-market-copy > p {
-          max-width: 440px;
-          margin: 0;
-          color: #72818d;
-          font-size: 15px;
-          line-height: 1.9;
-        }
-
-        .kt-market-categories {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 13px 18px;
-          margin: 31px 0;
-          padding: 21px 0;
-          border-top: 1px solid #e0e8eb;
-          border-bottom: 1px solid #e0e8eb;
-        }
-
-        .kt-market-categories span {
-          color: #657783;
-          font-size: 9px;
-          font-weight: 800;
-          letter-spacing: 1.1px;
-        }
-
-        .kt-market-cta {
+        .kt-store-cta {
           display: inline-flex;
-          min-height: 58px;
           align-items: center;
           justify-content: space-between;
-          gap: 30px;
-          padding: 0 22px;
+          gap: 35px;
+          min-height: 56px;
+          padding: 0 21px;
           color: white;
-          background: #142f40;
-          border: 1px solid #142f40;
+          background: #142f43;
+          border: 1px solid #142f43;
           border-radius: 5px;
-          text-decoration: none;
           font-size: 10px;
           font-weight: 850;
-          letter-spacing: 1.3px;
-          transition: background .25s,transform .25s;
+          letter-spacing: 1.4px;
+          box-shadow: 0 10px 24px rgba(20,47,67,.13);
+          transition: background .25s,transform .25s,box-shadow .25s;
         }
 
-        .kt-market-cta:hover {
-          background: #079da7;
-          border-color: #079da7;
-          transform: translateY(-3px);
-        }
-
-        .kt-market-cta svg {
-          color: #70e1dc;
+        .kt-store-cta svg {
+          color: #69dce0;
           transition: transform .25s;
         }
 
-        .kt-market-cta:hover svg {
+        .kt-store-cta:hover {
+          background: #078f9c;
+          border-color: #078f9c;
+          transform: translateY(-3px);
+          box-shadow: 0 14px 28px rgba(7,143,156,.2);
+        }
+
+        .kt-store-cta:hover svg {
           transform: translateX(5px);
         }
 
-        .kt-market-footnote {
+        .kt-store-note {
           display: flex;
           align-items: center;
-          gap: 10px;
-          margin-top: 25px;
-          color: #8b9aa4;
+          gap: 9px;
+          margin-top: 23px;
+          color: #84949e;
           font-size: 9px;
           font-weight: 800;
-          letter-spacing: 1.5px;
+          letter-spacing: 1.2px;
         }
 
-        .kt-market-live-dot {
-          width: 7px;
-          height: 7px;
-          border-radius: 50%;
-          background: #10b6a5;
-          box-shadow: 0 0 0 4px rgba(16,182,165,.12);
+        .kt-store-note svg {
+          color: #0aa69d;
         }
 
-        /* PRODUCT SHOWCASE */
+        /* STORE IMAGE */
 
-        .kt-market-showcase {
-          position: relative;
+        .kt-product-visual {
+          height: 445px;
           min-width: 0;
-          height: 525px;
+          position: relative;
           overflow: hidden;
           isolation: isolate;
-          background: #142b3c;
-          border-radius: 3px;
-          box-shadow: 0 28px 65px rgba(24,48,65,.17);
+          background: #10283b;
+          border-radius: 4px 24px 4px 24px;
+          box-shadow: 0 25px 60px rgba(20,45,65,.17);
         }
 
-        .kt-market-showcase > img {
+        .kt-product-visual > img {
           position: absolute;
           inset: 0;
+          display: block;
           width: 100%;
           height: 100%;
           object-fit: cover;
@@ -1183,250 +1118,256 @@ export default function App() {
           transition: transform .8s ease;
         }
 
-        .kt-market-showcase:hover > img {
+        .kt-product-visual:hover > img {
           transform: scale(1.045);
         }
 
-        .kt-market-image-shade {
+        .kt-product-overlay {
           position: absolute;
           inset: 0;
           z-index: 1;
           background:
-            linear-gradient(180deg,rgba(10,26,39,.22),transparent 35%),
-            linear-gradient(0deg,rgba(7,22,34,.88),transparent 65%);
+            linear-gradient(180deg,rgba(7,23,37,.42),transparent 38%),
+            linear-gradient(0deg,rgba(5,18,32,.88),transparent 70%);
         }
 
-        .kt-market-image-label {
+        .kt-store-image-top {
           position: absolute;
+          top: 23px;
+          left: 24px;
+          right: 24px;
           z-index: 2;
-          top: 25px;
-          left: 25px;
-          right: 25px;
           display: flex;
           justify-content: space-between;
           gap: 10px;
-          color: rgba(255,255,255,.88);
+          color: rgba(255,255,255,.86);
           font-size: 9px;
-          font-weight: 800;
-          letter-spacing: 1.5px;
-        }
-
-        .kt-market-floating-label {
-          position: absolute;
-          z-index: 2;
-          left: 25px;
-          right: 25px;
-          bottom: 28px;
-          display: flex;
-          align-items: center;
-          gap: 14px;
-          padding: 19px;
-          color: #193344;
-          background: rgba(255,255,255,.95);
-          border: 1px solid rgba(255,255,255,.8);
-          box-shadow: 0 15px 40px rgba(0,0,0,.18);
-        }
-
-        .kt-market-floating-icon {
-          width: 47px;
-          height: 47px;
-          flex-shrink: 0;
-          display: grid;
-          place-items: center;
-          color: white;
-          background: #0c9da6;
-          border-radius: 3px;
-        }
-
-        .kt-market-floating-label > span:nth-child(2) {
-          flex: 1;
-          min-width: 0;
-        }
-
-        .kt-market-floating-label small,
-        .kt-market-floating-label strong {
-          display: block;
-        }
-
-        .kt-market-floating-label small {
-          margin-bottom: 6px;
-          color: #84949e;
-          font-size: 8px;
           font-weight: 850;
           letter-spacing: 1.5px;
         }
 
-        .kt-market-floating-label strong {
-          color: #1b3445;
-          font-size: 14px;
-          font-weight: 800;
+        .kt-product-chip {
+          position: absolute;
+          top: 65px;
+          right: 23px;
+          z-index: 2;
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          padding: 12px 15px;
+          color: white;
+          border: 1px solid rgba(255,255,255,.25);
+          border-radius: 5px;
+          background: rgba(13,32,49,.72);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          font-size: 9px;
+          font-weight: 850;
+          letter-spacing: 1px;
         }
 
-        .kt-market-floating-label > svg {
-          color: #079da6;
-          flex-shrink: 0;
+        .kt-product-chip svg {
+          color: #67dce5;
         }
 
-        .kt-market-side-number {
+        .kt-product-floating {
           position: absolute;
           z-index: 2;
-          top: 50%;
-          right: 17px;
-          color: rgba(255,255,255,.65);
+          left: 23px;
+          right: 23px;
+          bottom: 24px;
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          padding: 17px;
+          color: #1c3447;
+          background: rgba(255,255,255,.96);
+          border: 1px solid rgba(255,255,255,.8);
+          border-radius: 8px;
+          box-shadow: 0 15px 35px rgba(0,0,0,.16);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+        }
+
+        .kt-store-cart-icon {
+          width: 45px;
+          height: 45px;
+          flex-shrink: 0;
+          display: grid;
+          place-items: center;
+          color: white;
+          background: linear-gradient(135deg,#079ca9,#386c9d);
+          border-radius: 6px;
+        }
+
+        .kt-product-floating > span {
+          flex: 1;
+          min-width: 0;
+        }
+
+        .kt-product-floating strong,
+        .kt-product-floating small {
+          display: block;
+        }
+
+        .kt-product-floating strong {
+          color: #1a3448;
+          font-size: 13px;
+          font-weight: 850;
+        }
+
+        .kt-product-floating small {
+          margin-top: 5px;
+          color: #7c8d99;
           font-size: 10px;
+        }
+
+        .kt-product-floating > svg {
+          flex-shrink: 0;
+          color: #079da8;
+        }
+
+        .kt-store-image-index {
+          position: absolute;
+          z-index: 2;
+          right: 10px;
+          top: 50%;
+          color: rgba(255,255,255,.65);
+          font-size: 9px;
           font-weight: 850;
           letter-spacing: 2px;
           writing-mode: vertical-rl;
         }
 
-        /* CATEGORY STRIP */
+        /* BOTTOM SIGNATURE */
 
-        .kt-market-bottom {
-          display: grid;
-          grid-template-columns: repeat(4,1fr);
-          border-top: 1px solid #dfe7eb;
-          padding-top: 25px;
-          gap: 20px;
-        }
-
-        .kt-market-bottom > div {
+        .kt-store-bottom {
+          max-width: 1400px;
+          margin: 34px auto 0;
+          padding-top: 19px;
+          border-top: 1px solid #dfe7ec;
           display: flex;
-          align-items: flex-start;
-          gap: 13px;
-          padding-right: 12px;
-        }
-
-        .kt-market-bottom-number {
-          color: #0aa2a9;
-          font-size: 11px;
+          justify-content: space-between;
+          align-items: center;
+          gap: 15px;
+          color: #8796a1;
+          font-size: 9px;
           font-weight: 850;
-          letter-spacing: 1px;
+          letter-spacing: 1.5px;
         }
 
-        .kt-market-bottom strong,
-        .kt-market-bottom small {
-          display: block;
-        }
-
-        .kt-market-bottom strong {
-          color: #203b4c;
-          font-size: 12px;
-          font-weight: 800;
-        }
-
-        .kt-market-bottom small {
-          margin-top: 6px;
-          color: #8a99a3;
-          font-size: 10px;
+        .kt-store-bottom i {
+          color: #0b9fab;
+          font-style: normal;
+          padding: 0 5px;
         }
 
         /* TABLET */
 
-        @media(max-width: 1000px) {
-          .kt-market-main {
-            grid-template-columns: 1fr 1fr;
+        @media(max-width: 1150px) {
+          .kt-products-inner {
             gap: 35px;
           }
 
-          .kt-market-showcase {
-            height: 450px;
+          .kt-product-visual {
+            height: 400px;
           }
 
-          .kt-market-copy h2 {
-            font-size: clamp(48px,6vw,68px);
-          }
-
-          .kt-market-bottom {
-            grid-template-columns: 1fr 1fr;
-            row-gap: 25px;
+          .kt-products-copy h2 {
+            font-size: clamp(36px,4.5vw,52px);
           }
         }
 
         /* MOBILE */
 
         @media(max-width: 760px) {
-          .kt-market-top {
-            align-items: flex-start;
-            gap: 15px;
-            flex-direction: column;
-          }
-
-          .kt-market-main {
+          .kt-products-inner {
             grid-template-columns: 1fr;
             gap: 35px;
-            padding: 45px 0 40px;
           }
 
-          .kt-market-copy h2 {
-            font-size: clamp(55px,12vw,76px);
-            letter-spacing: -3.5px;
+          .kt-products-copy h2 {
+            font-size: clamp(40px,9vw,55px);
           }
 
-          .kt-market-copy > p {
-            font-size: 14px;
+          .kt-product-visual {
+            height: 370px;
           }
 
-          .kt-market-showcase {
-            height: 390px;
-          }
-
-          .kt-market-bottom {
-            grid-template-columns: 1fr 1fr;
-            gap: 22px 12px;
-          }
-
-          .kt-market-bottom strong {
-            font-size: 11px;
+          .kt-store-bottom {
+            align-items: flex-start;
+            flex-direction: column;
+            line-height: 1.8;
           }
         }
 
         @media(max-width: 480px) {
-          .kt-market-brand {
-            font-size: 11px;
-          }
-
-          .kt-market-index {
-            font-size: 9px;
-          }
-
-          .kt-market-copy h2 {
-            font-size: 54px;
-          }
-
-          .kt-market-categories {
-            grid-template-columns: 1fr 1fr;
-            gap: 13px 8px;
-          }
-
-          .kt-market-categories span {
+          .kt-store-label {
             font-size: 8px;
+            letter-spacing: 1.3px;
           }
 
-          .kt-market-showcase {
-            height: 320px;
+          .kt-products-copy h2 {
+            font-size: 39px;
+            letter-spacing: -1.8px;
           }
 
-          .kt-market-image-label {
+          .kt-products-copy > p {
+            font-size: 13px;
+          }
+
+          .kt-store-categories {
+            gap: 0 12px;
+          }
+
+          .kt-store-categories strong {
+            font-size: 10px;
+          }
+
+          .kt-product-visual {
+            height: 290px;
+            border-radius: 4px 17px 4px 17px;
+          }
+
+          .kt-store-image-top {
+            left: 14px;
+            right: 14px;
+            top: 16px;
             font-size: 7px;
           }
 
-          .kt-market-floating-label {
-            left: 13px;
-            right: 13px;
-            bottom: 15px;
-            padding: 13px;
+          .kt-product-chip {
+            top: 48px;
+            right: 12px;
+            padding: 9px 10px;
+            font-size: 8px;
+          }
+
+          .kt-product-floating {
+            left: 12px;
+            right: 12px;
+            bottom: 13px;
+            padding: 12px;
             gap: 10px;
           }
 
-          .kt-market-floating-label strong {
+          .kt-store-cart-icon {
+            width: 38px;
+            height: 38px;
+          }
+
+          .kt-product-floating strong {
             font-size: 11px;
           }
 
-          .kt-market-bottom {
-            grid-template-columns: 1fr;
+          .kt-product-floating small {
+            font-size: 9px;
+          }
+
+          .kt-store-bottom {
+            font-size: 8px;
           }
         }
-
 
         /* CONTACT */
 
@@ -1728,7 +1669,7 @@ export default function App() {
           }
 
           .kt-product-visual {
-            height: 370px;
+            height: 310px;
           }
 
           .kt-contact-section {
@@ -1800,7 +1741,7 @@ export default function App() {
           }
 
           .kt-product-visual {
-            height: 290px;
+            height: 270px;
           }
 
           .kt-product-chip {
