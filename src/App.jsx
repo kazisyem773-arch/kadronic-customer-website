@@ -48,7 +48,7 @@ const services = [
     number: '04',
     title: 'Programming & IoT',
     description: 'Embedded systems, microcontroller programming, automation and connected solutions.',
-    image: '/services/programming.webp'
+    image: '/services/programming.png'
   },
   {
     icon: Headset,
