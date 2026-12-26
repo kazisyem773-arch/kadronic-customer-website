@@ -1074,7 +1074,8 @@ export default function App() {
         /* STORE IMAGE */
 
         .kt-product-visual {
-          height: 445px;
+         height: 100%;
+         min-height: 560px;
           min-width: 0;
           position: relative;
           overflow: hidden;
