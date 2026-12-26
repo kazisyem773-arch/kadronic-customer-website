@@ -34,7 +34,7 @@ const services = [
     number: '02',
     title: '3D Printing',
     description: 'Custom 3D printed parts, functional components, models and engineering prototypes.',
-    image: '/services/3d-printing.webp'
+    image: '/services/3d-printing.png'
   },
   {
     icon: Box,
