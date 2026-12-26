@@ -303,7 +303,7 @@ function Services() {
 function Products() {
   return (
     <section className="kt-section kt-products" id="products">
-      <div className="kt-products-inner">
+     <div className="kt-products-inner">
 
         <div className="kt-products-copy">
           <div className="kt-store-label">
@@ -332,45 +332,6 @@ function Products() {
             <CheckCircle2 size={15} />
             <span>BUILT FOR MAKERS. READY FOR INNOVATION.</span>
           </div>
-        </div>
-
-        <div className="kt-product-visual">
-
-          <img
-          src="/kadronic-inventory-showcase.png"
-            alt="Electronic circuit board and technology components"
-            loading="lazy"
-            onError={(event) => {
-              event.currentTarget.style.visibility = 'hidden';
-            }}
-          />
-
-          <div className="kt-product-overlay" />
-
-          <div className="kt-store-image-top">
-            <span>KADRONIC / 001</span>
-            <span>ENGINEERING COLLECTION</span>
-          </div>
-
-          <div className="kt-product-chip">
-            <Cpu size={17} />
-            TECHNOLOGY ESSENTIALS
-          </div>
-
-          <div className="kt-product-floating">
-            <div className="kt-store-cart-icon">
-              <ShoppingCart size={22} />
-            </div>
-
-            <span>
-              <strong>Build Something Amazing.</strong>
-              <small>Components for your next big idea.</small>
-            </span>
-
-            <ArrowRight size={19} />
-          </div>
-
-          <span className="kt-store-image-index">K / 01</span>
         </div>
 
       </div>
@@ -925,25 +886,30 @@ export default function App() {
       
         /* ONLINE STORE */
 
-        .kt-products {
-          position: relative;
-          overflow: hidden;
-          background:
-            radial-gradient(ellipse at 85% 15%,rgba(0,169,199,.09),transparent 35%),
-            radial-gradient(ellipse at 5% 90%,rgba(85,110,220,.055),transparent 35%),
-            #f8fafc;
-          border-top: 1px solid #e7edf2;
-          border-bottom: 1px solid #e7edf2;
-        }
-
-        .kt-products-inner {
-          max-width: 1400px;
-          margin: auto;
-          display: grid;
-          grid-template-columns: .9fr 1.1fr;
-          gap: clamp(35px,5vw,75px);
-          align-items: center;
-        }
+      .kt-products {
+  position: relative;
+  overflow: hidden;
+  min-height: 620px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 19, 34, .88) 0%,
+      rgba(5, 19, 34, .68) 48%,
+      rgba(5, 19, 34, .20) 100%
+    ),
+    url('/kadronic-inventory-showcase.png') center center / cover no-repeat;
+  border-top: 1px solid #e7edf2;
+  border-bottom: 1px solid #e7edf2;
+}
+.kt-products-inner {
+  position: relative;
+  max-width: 1400px;
+  min-height: 620px;
+  margin: auto;
+  padding: 90px 6%;
+  display: flex;
+  align-items: center;
+}
 
         .kt-products-copy {
           position: relative;
@@ -951,16 +917,15 @@ export default function App() {
           max-width: 560px;
         }
 
-        .kt-store-label {
-          display: inline-flex;
-          align-items: center;
-          gap: 11px;
-          color: #168b9c;
-          font-size: 10px;
-          font-weight: 850;
-          letter-spacing: 2px;
-        }
-
+.kt-store-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #75e2e8;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
         .kt-store-label-dot {
           width: 8px;
           height: 8px;
@@ -969,30 +934,29 @@ export default function App() {
           box-shadow: 0 0 0 5px rgba(11,169,181,.11);
         }
 
-        .kt-products-copy h2 {
-          margin: 25px 0 20px;
-          color: #14283b;
-          font-family: 'Space Grotesk',sans-serif;
-          font-size: clamp(39px,4.5vw,61px);
-          line-height: 1.08;
-          letter-spacing: -2.8px;
-          font-weight: 700;
-        }
+.kt-products-copy h2 {
+  margin: 25px 0 20px;
+  color: #ffffff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(39px,4.5vw,61px);
+  line-height: 1.08;
+  letter-spacing: -2.8px;
+  font-weight: 700;
+}
 
-        .kt-products-copy h2 span {
-          display: block;
-          color: #079eaa;
-          background: none;
-          -webkit-text-fill-color: initial;
-        }
-
-        .kt-products-copy > p {
-          max-width: 475px;
-          margin: 0;
-          color: #687b8b;
-          font-size: 14px;
-          line-height: 1.95;
-        }
+.kt-products-copy h2 span {
+  display: block;
+  color: #69dce5;
+  background: none;
+  -webkit-text-fill-color: initial;
+}
+.kt-products-copy > p {
+  max-width: 475px;
+  margin: 0;
+  color: rgba(255,255,255,.84);
+  font-size: 14px;
+  line-height: 1.95;
+}
 
         .kt-store-categories {
           display: grid;
@@ -1056,17 +1020,16 @@ export default function App() {
           transform: translateX(5px);
         }
 
-        .kt-store-note {
-          display: flex;
-          align-items: center;
-          gap: 9px;
-          margin-top: 23px;
-          color: #84949e;
-          font-size: 9px;
-          font-weight: 800;
-          letter-spacing: 1.2px;
-        }
-
+.kt-store-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 23px;
+  color: rgba(255,255,255,.75);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
         .kt-store-note svg {
           color: #0aa69d;
         }
