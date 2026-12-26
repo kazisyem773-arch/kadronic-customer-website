@@ -27,7 +27,7 @@ const services = [
     number: '01',
     title: 'Electronics & Components',
     description: 'Microcontrollers, sensors, development boards and electronic components for your next project.',
-    image: '/services/electronics.webp'
+    image: '/services/electronics.png'
   },
   {
     icon: Printer,
