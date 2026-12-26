@@ -204,18 +204,12 @@ function Header() {
 function Hero() {
   return (
     <section className="kt-hero" id="home">
-      <div className="kt-video-background">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85"
-        >
-          <source src="/kadronic-showreel.mp4" type="video/mp4" />
-        </video>
-      </div>
+  <div className="kt-video-background">
+  <img
+    src="/kadronic-hero-chip.png"
+    alt="KADRONIC Technologies electronic processor"
+  />
+</div>
 
       <div className="kt-hero-overlay" />
       <div className="kt-hero-grid" />
