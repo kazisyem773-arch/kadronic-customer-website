@@ -335,11 +335,6 @@ function Products() {
         </div>
 
       </div>
-
-      <div className="kt-store-bottom">
-        <span>EXPLORE WHAT'S POSSIBLE</span>
-        <span>ENGINEERING <i>•</i> ELECTRONICS <i>•</i> INNOVATION</span>
-      </div>
     </section>
   );
 }
