@@ -20,64 +20,66 @@ import {
   ShoppingCart
 } from 'lucide-react';
 
+
 const services = [
   {
     icon: Cpu,
     number: '01',
     title: 'Electronics & Components',
     description: 'Microcontrollers, sensors, development boards and electronic components for your next project.',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85'
+    image: '/services/electronics.webp'
   },
   {
     icon: Printer,
     number: '02',
     title: '3D Printing',
     description: 'Custom 3D printed parts, functional components, models and engineering prototypes.',
-    image: 'https://images.unsplash.com/photo-1758387933125-5ac945b4e2cd?auto=format&fit=crop&w=1000&q=85'
+    image: '/services/3d-printing.webp'
   },
   {
     icon: Box,
     number: '03',
     title: '3D Designing',
     description: 'Professional CAD modelling, mechanical design and product development for your ideas.',
-    image: 'https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?auto=format&fit=crop&w=1000&q=85'
+    image: '/services/designing.webp'
   },
   {
     icon: Code2,
     number: '04',
     title: 'Programming & IoT',
     description: 'Embedded systems, microcontroller programming, automation and connected solutions.',
-    image: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1000&q=85'
+    image: '/services/programming.webp'
   },
   {
     icon: Headset,
     number: '05',
     title: 'Technical Consultation',
     description: 'Technical guidance, digital collaboration and engineering support for your projects.',
-    image: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1000&q=85'
+    image: '/services/technical-consultant.webp'
   },
   {
     icon: Globe,
     number: '06',
     title: 'Website Development',
     description: 'Modern, responsive websites and digital solutions for businesses and projects.',
-    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85'
+    image: '/services/websites.webp'
   },
   {
     icon: ShoppingBag,
     number: '07',
     title: 'Online Store',
     description: 'Explore electronic components, development boards, sensors and maker essentials.',
-    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85'
+    image: '/services/online-store.webp'
   },
   {
     icon: Lightbulb,
     number: '08',
     title: 'Prototyping',
     description: 'Transform concepts into practical prototypes through engineering and creative development.',
-    image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85'
+    image: '/services/prototyping.png'
   }
 ];
+
 
 /* IMAGE FALLBACK */
 
