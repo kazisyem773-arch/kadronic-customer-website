@@ -1740,22 +1740,51 @@ export default function App() {
           }
         }
 
-        /* ACCESSIBILITY */
+    /* MOBILE HERO RESPONSIVE FIX */
 
-        @media(prefers-reduced-motion: reduce) {
-          .kt-website *,
-          .kt-website *::before,
-          .kt-website *::after {
-            animation-duration: .01ms !important;
-            transition-duration: .01ms !important;
-            scroll-behavior: auto !important;
-          }
-        }
-      `}</style>
+@media (max-width: 760px) {
+  .kt-hero-bottom {
+    left: 22px;
+    right: 22px;
+    bottom: 20px;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .kt-video-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    background: #07162a;
+  }
+}
+
+@media (max-width: 380px) {
+  .kt-hero-bottom {
+    left: 17px;
+    right: 17px;
+    font-size: 7px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .kt-website *,
+  .kt-website *::before,
+  .kt-website *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+`}</style>
     </div>
   );
 }
-
 /* =====================================
    KADRONIC — MOBILE HERO RESPONSIVE FIX
 ===================================== */
