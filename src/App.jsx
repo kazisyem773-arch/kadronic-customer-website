@@ -1238,12 +1238,13 @@ export default function App() {
 
         /* MOBILE */
 
-        @media(max-width: 760px) {
-        .kt-video-background img {
-width: 100%;
-height: 100%;
-object-fit: cover;
-object-position: 65% center;
+@media(max-width: 760px) {
+  .kt-video-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+  }
 }
           .kt-products-inner {
             grid-template-columns: 1fr;
