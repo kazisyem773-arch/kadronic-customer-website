@@ -268,11 +268,11 @@ function Services() {
         </p>
       </div>
 
-      <div className="kt-service-grid">
-        {services.map(({ icon: Icon, number, title, description, image }) => {
-          const destination = /electronics|online store/i.test(title)
-            ? "/shop"
-            : "#contact";
+<div className="kt-service-grid">
+  {services.map(({ icon: Icon, number, title, description, image }) => {
+    const destination = /elect|component|online|store|inventory|shop/i.test(title)
+      ? "/shop"
+      : "#contact";
 
           return (
             <a
