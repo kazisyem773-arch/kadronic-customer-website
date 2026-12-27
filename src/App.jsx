@@ -1203,9 +1203,9 @@ export default function App() {
 
         /* TABLET */
 
-        @media(max-width: 1150px) {
-          .kt-products-inner {
-            gap: 35px;
+@media(max-width: 1150px) {
+  .kt-products-inner {
+    gap: 35px;
           }
 
           .kt-product-visual {
