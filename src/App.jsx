@@ -607,13 +607,32 @@ export default function App() {
           color: white;
         }
 
-        .kt-video-background,
-        .kt-video-background video {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-        }
+.kt-video-background,
+.kt-video-background,
+.kt-video-background img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.kt-video-background {
+  z-index: -3;
+  background: #07162a;
+  overflow: hidden;
+}
+
+.kt-video-background img {
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  opacity: .75;
+}
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  opacity: .75;
+  }
 
         .kt-video-background {
           z-index: -3;
@@ -1220,6 +1239,10 @@ export default function App() {
         /* MOBILE */
 
         @media(max-width: 760px) {
+        .kt-video-background img {
+  object-fit: contain;
+  object-position: center;
+}
           .kt-products-inner {
             grid-template-columns: 1fr;
             gap: 35px;
