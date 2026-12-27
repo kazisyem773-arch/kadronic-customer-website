@@ -270,11 +270,12 @@ function Services() {
 
       <div className="kt-service-grid">
         {services.map(({ icon: Icon, number, title, description, image }) => {
-          const destination =
-            title === 'Electronics & Components' ||
-            title === 'Online Store'
-              ? '/shop'
-              : '#contact';
+const destination = [
+  'Online Store',
+  'Electronics & Components'
+].includes(title)
+  ? '/shop'
+  : '#contact';
 
           return (
             <article className="kt-service-card" key={title}>
