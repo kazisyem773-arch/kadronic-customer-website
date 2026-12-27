@@ -1769,7 +1769,6 @@ export default function App() {
 ===================================== */
 
 @media (max-width: 760px) {
-
   .kt-hero {
     min-height: 650px;
     height: auto;
@@ -1835,9 +1834,12 @@ export default function App() {
     background-size: 42px 42px;
   }
 
-  .kt-video-background video {
-    object-fit: cover;
-    object-position: center;
+  .kt-video-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    background: #07162a;
   }
 }
 
@@ -1863,11 +1865,3 @@ export default function App() {
     font-size: 7px;
   }
 }
-@media (max-width: 760px) {
-  .kt-video-background video {
-    object-fit: contain;
-    object-position: center;
-    background: #07162a;
-  }
-}
-
