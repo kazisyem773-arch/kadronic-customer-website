@@ -177,13 +177,7 @@ function Header() {
         <img src="/kad%20logo.png" alt="KADRONIC Technologies" />
       </a>
 
-      <nav className={`kt-nav ${menuOpen ? 'kt-nav-open' : ''}`}>
-        <a href="#home" onClick={closeMenu}>Home</a>
-        <a href="#services" onClick={closeMenu}>Services</a>
-        <a href="#products" onClick={closeMenu}>Products</a>
-        <a href="#contact" onClick={closeMenu}>Contact</a>
-      </nav>
-
+c
       <a href="/shop" className="kt-shop-button">
         <ShoppingBag size={18} />
         Shop Now
@@ -466,25 +460,12 @@ export default function App() {
     };
   }, []);
 
-  const openShop = (event) => {
-    const link = event.target.closest('a');
-
-    if (!link || link.getAttribute('href') !== '/shop') {
-      return;
-    }
-
-    event.preventDefault();
-    window.history.pushState({}, '', '/shop');
-    setCurrentPath('/shop');
-    window.scrollTo(0, 0);
-  };
-
   if (currentPath === '/shop' || currentPath === '/shop/') {
     return <Shop />;
   }
 
   return (
-    <div className="kt-website" onClick={openShop}>
+   <div className="kt-website">
       <Header />
 
       <main>
