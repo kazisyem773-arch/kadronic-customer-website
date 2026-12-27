@@ -254,70 +254,7 @@ function Hero() {
 /* SERVICES */
 
 
-function Services() {
-  return (
-    <section className="kt-section kt-services" id="services">
-      <div className="kt-section-heading">
-        <span className="kt-eyebrow">WHAT WE DO</span>
-        <h2>
-          Technology Meets <span>Creativity.</span>
-        </h2>
-        <p>
-          Complete engineering, electronics and digital solutions
-          for makers, students, businesses and innovators.
-        </p>
-      </div>
-
-<div className="kt-service-grid">
-  {services.map(({ icon: Icon, number, title, description, image }) => {
-    const destination = /elect|component|online|store|inventory|shop/i.test(title)
-      ? "/shop"
-      : "#contact";
-
-          return (
-            <a
-              href={destination}
-              className="kt-service-card"
-              key={number}
-              aria-label={`Explore ${title}`}
-              style={{
-                display: "block",
-                color: "inherit",
-                textDecoration: "none",
-                cursor: "pointer"
-              }}
-            >
-              <div className="kt-service-image">
-                <img
-                  src={image}
-                  alt={title}
-                  loading="lazy"
-                  onError={(event) => handleImageError(event, title)}
-                />
-
-                <span className="kt-service-number">{number}</span>
-
-                <div className="kt-service-image-icon">
-                  <Icon size={22} />
-                </div>
-              </div>
-
-              <div className="kt-service-body">
-                <h3>{title}</h3>
-                <p>{description}</p>
-
-                <span className="kt-service-link">
-                  Explore Service <ArrowRight size={16} />
-                </span>
-              </div>
-            </a>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
+Services()
 
 /* ONLINE STORE PROMOTION */
 
