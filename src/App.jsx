@@ -69,7 +69,7 @@ const services = [
     number: '07',
     title: 'Online Store',
     description: 'Explore electronic components, development boards, sensors and maker essentials.',
-    image: '/services/online-store.webp'
+    image: '/services/online-store.png'
   },
   {
     icon: Lightbulb,
