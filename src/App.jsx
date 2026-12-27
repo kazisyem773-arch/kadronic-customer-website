@@ -62,7 +62,7 @@ const services = [
     number: '06',
     title: 'Website Development',
     description: 'Modern, responsive websites and digital solutions for businesses and projects.',
-    image: '/services/websites.webp'
+    image: '/services/websites.png'
   },
   {
     icon: ShoppingBag,
