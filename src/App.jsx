@@ -296,9 +296,17 @@ const destination = [
                 <h3>{title}</h3>
                 <p>{description}</p>
 
-                <a href={destination} className="kt-service-link">
-                  Explore Service <ArrowRight size={15} />
-                </a>
+<a
+  href={
+    title === 'Online Store' ||
+    title === 'Electronics & Components'
+      ? '/shop'
+      : '#contact'
+  }
+  className="kt-service-link"
+>
+  Explore Service <ArrowRight size={15} />
+</a>
               </div>
             </article>
           );
