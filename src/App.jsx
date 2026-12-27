@@ -251,10 +251,62 @@ function Hero() {
   );
 }
 
+
 /* SERVICES */
 
+function Services() {
+  return (
+    <section className="kt-section kt-services" id="services">
+      <div className="kt-section-heading">
+        <span className="kt-eyebrow">WHAT WE DO</span>
+        <h2>
+          Engineering Ideas Into <span>Reality.</span>
+        </h2>
+        <p>
+          Explore our engineering, technology and digital services
+          designed to turn your ideas into practical solutions.
+        </p>
+      </div>
 
-Services()
+      <div className="kt-service-grid">
+        {services.map(({ icon: Icon, number, title, description, image }) => {
+          const destination =
+            title === 'Electronics & Components' ||
+            title === 'Online Store'
+              ? '/shop'
+              : '#contact';
+
+          return (
+            <article className="kt-service-card" key={title}>
+              <div className="kt-service-image">
+                <img
+                  src={image}
+                  alt={title}
+                  loading="lazy"
+                  onError={(event) => handleImageError(event, title)}
+                />
+                <span className="kt-service-number">{number}</span>
+                <span className="kt-service-image-icon">
+                  <Icon size={21} />
+                </span>
+              </div>
+
+              <div className="kt-service-body">
+                <h3>{title}</h3>
+                <p>{description}</p>
+
+                <a href={destination} className="kt-service-link">
+                  Explore Service <ArrowRight size={15} />
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 
 /* ONLINE STORE PROMOTION */
 
