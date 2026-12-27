@@ -1737,3 +1737,104 @@ export default function App() {
     </div>
   );
 }
+
+/* =====================================
+   KADRONIC — MOBILE HERO RESPONSIVE FIX
+===================================== */
+
+@media (max-width: 760px) {
+
+  .kt-hero {
+    min-height: 650px;
+    height: auto;
+    padding: 105px 22px 100px;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .kt-hero-content {
+    width: 100%;
+    max-width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .kt-hero h1 {
+    font-size: clamp(38px, 10vw, 54px);
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+    margin-bottom: 18px;
+    overflow-wrap: break-word;
+  }
+
+  .kt-hero-content > p {
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1.75;
+    margin-top: 12px;
+  }
+
+  .kt-hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    margin-top: 27px;
+  }
+
+  .kt-hero-actions .kt-button {
+    width: 100%;
+    min-height: 50px;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .kt-hero-bottom {
+    left: 22px;
+    right: 22px;
+    bottom: 20px;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .kt-scroll-indicator {
+    font-size: 8px;
+  }
+
+  .kt-hero-grid {
+    background-size: 42px 42px;
+  }
+
+  .kt-video-background video {
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .kt-hero {
+    min-height: 620px;
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .kt-hero h1 {
+    font-size: 36px;
+    letter-spacing: -1.3px;
+  }
+
+  .kt-hero-content > p {
+    font-size: 13px;
+  }
+
+  .kt-hero-bottom {
+    left: 17px;
+    right: 17px;
+    font-size: 7px;
+  }
+}
+
