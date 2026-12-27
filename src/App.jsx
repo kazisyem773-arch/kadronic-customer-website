@@ -41,7 +41,7 @@ const services = [
     number: '03',
     title: '3D Designing',
     description: 'Professional CAD modelling, mechanical design and product development for your ideas.',
-    image: '/services/designing.webp'
+    image: '/services/designing.png'
   },
   {
     icon: Code2,
