@@ -1837,7 +1837,6 @@ export default function App() {
     font-size: 7px;
   }
 }
-
 @media (max-width: 760px) {
   .kt-video-background video {
     object-fit: contain;
@@ -1845,3 +1844,4 @@ export default function App() {
     background: #07162a;
   }
 }
+
