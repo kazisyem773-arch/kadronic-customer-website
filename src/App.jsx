@@ -1240,8 +1240,10 @@ export default function App() {
 
         @media(max-width: 760px) {
         .kt-video-background img {
-  object-fit: contain;
-  object-position: center;
+width: 100%;
+height: 100%;
+object-fit: cover;
+object-position: 65% center;
 }
           .kt-products-inner {
             grid-template-columns: 1fr;
