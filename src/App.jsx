@@ -1245,11 +1245,11 @@ export default function App() {
     object-fit: contain;
     object-position: center center;
   }
-}
-          .kt-products-inner {
-            grid-template-columns: 1fr;
-            gap: 35px;
-          }
+
+  .kt-products-inner {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
 
           .kt-products-copy h2 {
             font-size: clamp(40px,9vw,55px);
