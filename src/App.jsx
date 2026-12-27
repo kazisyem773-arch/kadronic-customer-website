@@ -55,7 +55,7 @@ const services = [
     number: '05',
     title: 'Technical Consultation',
     description: 'Technical guidance, digital collaboration and engineering support for your projects.',
-    image: '/services/technical-consultant.webp'
+    image: '/services/technical-consultant.png'
   },
   {
     icon: Globe,
