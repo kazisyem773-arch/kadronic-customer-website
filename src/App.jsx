@@ -23,18 +23,18 @@ import {
 
 const services = [
   {
-    icon: Cpu,
-    number: '01',
-    title: 'Electronics & Components',
-    description: 'Microcontrollers, sensors, development boards and electronic components for your next project.',
-    image: '/services/electronics.png'
-  },
-  {
     icon: Printer,
     number: '02',
     title: '3D Printing',
     description: 'Custom 3D printed parts, functional components, models and engineering prototypes.',
     image: '/services/3d-printing.png'
+  },
+  {
+        icon: Cpu,
+    number: '01',
+    title: 'Electronics & Components',
+    description: 'Microcontrollers, sensors, development boards and electronic components for your next project.',
+    image: '/services/electronics.png'
   },
   {
     icon: Box,
