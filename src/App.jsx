@@ -1838,3 +1838,10 @@ export default function App() {
   }
 }
 
+@media (max-width: 760px) {
+  .kt-video-background video {
+    object-fit: contain;
+    object-position: center;
+    background: #07162a;
+  }
+}
