@@ -253,6 +253,7 @@ function Hero() {
 
 /* SERVICES */
 
+
 function Services() {
   return (
     <section className="kt-section kt-services" id="services">
@@ -268,33 +269,50 @@ function Services() {
       </div>
 
       <div className="kt-service-grid">
-        {services.map(({ icon: Icon, number, title, description, image }) => (
-          <article className="kt-service-card" key={number}>
-            <div className="kt-service-image">
-              <img
-                src={image}
-                alt={title}
-                loading="lazy"
-                onError={(event) => handleImageError(event, title)}
-              />
+        {services.map(({ icon: Icon, number, title, description, image }) => {
+          const destination = /electronics|online store/i.test(title)
+            ? "/shop"
+            : "#contact";
 
-              <span className="kt-service-number">{number}</span>
+          return (
+            <a
+              href={destination}
+              className="kt-service-card"
+              key={number}
+              aria-label={`Explore ${title}`}
+              style={{
+                display: "block",
+                color: "inherit",
+                textDecoration: "none",
+                cursor: "pointer"
+              }}
+            >
+              <div className="kt-service-image">
+                <img
+                  src={image}
+                  alt={title}
+                  loading="lazy"
+                  onError={(event) => handleImageError(event, title)}
+                />
 
-              <div className="kt-service-image-icon">
-                <Icon size={22} />
+                <span className="kt-service-number">{number}</span>
+
+                <div className="kt-service-image-icon">
+                  <Icon size={22} />
+                </div>
               </div>
-            </div>
 
-            <div className="kt-service-body">
-              <h3>{title}</h3>
-              <p>{description}</p>
+              <div className="kt-service-body">
+                <h3>{title}</h3>
+                <p>{description}</p>
 
-              <a href="#contact" className="kt-service-link">
-                Explore Service <ArrowRight size={16} />
-              </a>
-            </div>
-          </article>
-        ))}
+                <span className="kt-service-link">
+                  Explore Service <ArrowRight size={16} />
+                </span>
+              </div>
+            </a>
+          );
+        })}
       </div>
     </section>
   );
