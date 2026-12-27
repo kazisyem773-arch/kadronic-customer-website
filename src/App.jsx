@@ -23,25 +23,11 @@ import {
 
 const services = [
   {
-    icon: Printer,
-    number: '02',
-    title: '3D Printing',
-    description: 'Custom 3D printed parts, functional components, models and engineering prototypes.',
-    image: '/services/3d-printing.png'
-  },
-  {
-        icon: Cpu,
+       icon: Cpu,
     number: '01',
     title: 'Electronics & Components',
     description: 'Microcontrollers, sensors, development boards and electronic components for your next project.',
     image: '/services/electronics.png'
-  },
-  {
-    icon: Box,
-    number: '03',
-    title: '3D Designing',
-    description: 'Professional CAD modelling, mechanical design and product development for your ideas.',
-    image: '/services/designing.png'
   },
   {
     icon: Code2,
@@ -49,13 +35,29 @@ const services = [
     title: 'Programming & IoT',
     description: 'Embedded systems, microcontroller programming, automation and connected solutions.',
     image: '/services/programming.png'
+
   },
   {
-    icon: Headset,
-    number: '05',
-    title: 'Technical Consultation',
-    description: 'Technical guidance, digital collaboration and engineering support for your projects.',
-    image: '/services/technical-consultant.png'
+
+    icon: Box,
+    number: '03',
+    title: '3D Designing',
+    description: 'Professional CAD modelling, mechanical design and product development for your ideas.',
+    image: '/services/designing.png'
+  },
+  {
+    icon: Printer,
+    number: '02',
+    title: '3D Printing',
+    description: 'Custom 3D printed parts, functional components, models and engineering prototypes.',
+    image: '/services/3d-printing.png'
+  },
+  {
+    icon: Lightbulb,
+    number: '08',
+    title: 'Prototyping',
+    description: 'Transform concepts into practical prototypes through engineering and creative development.',
+    image: '/services/prototyping.png'
   },
   {
     icon: Globe,
@@ -65,18 +67,19 @@ const services = [
     image: '/services/websites.png'
   },
   {
+    icon: Headset,
+    number: '05',
+    title: 'Technical Consultation',
+    description: 'Technical guidance, digital collaboration and engineering support for your projects.',
+    image: '/services/technical-consultant.png'
+
+  },
+  {
     icon: ShoppingBag,
     number: '07',
     title: 'Online Store',
     description: 'Explore electronic components, development boards, sensors and maker essentials.',
     image: '/services/online-store.png'
-  },
-  {
-    icon: Lightbulb,
-    number: '08',
-    title: 'Prototyping',
-    description: 'Transform concepts into practical prototypes through engineering and creative development.',
-    image: '/services/prototyping.png'
   }
 ];
 
