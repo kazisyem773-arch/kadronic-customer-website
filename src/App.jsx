@@ -168,7 +168,44 @@ function ContactOptions() {
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(() => {
+  try {
+    const cart = JSON.parse(
+      localStorage.getItem('kadronic-shop-cart') || '[]'
+    );
 
+    return Array.isArray(cart)
+      ? cart.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0)
+      : 0;
+  } catch {
+    return 0;
+  }
+});
+useEffect(() => {
+  const updateCartCount = () => {
+    try {
+      const cart = JSON.parse(
+        localStorage.getItem('kadronic-shop-cart') || '[]'
+      );
+
+      setCartCount(
+        Array.isArray(cart)
+          ? cart.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0)
+          : 0
+      );
+    } catch {
+      setCartCount(0);
+    }
+  };
+
+  window.addEventListener('storage', updateCartCount);
+  window.addEventListener('kadronic-cart-updated', updateCartCount);
+
+  return () => {
+    window.removeEventListener('storage', updateCartCount);
+    window.removeEventListener('kadronic-cart-updated', updateCartCount);
+  };
+}, []);
   const closeMenu = () => setMenuOpen(false);
 
   return (
@@ -192,6 +229,9 @@ function Header() {
 <a href="/shop?cart=open" className="kt-home-cart-button">
   <ShoppingCart size={20} />
   Cart
+  {cartCount > 0 && (
+    <span className="kt-home-cart-count">{cartCount}</span>
+  )}
 </a>
       <button
         type="button"
@@ -1903,6 +1943,24 @@ export default function App() {
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+  position: relative;
+}
+.kt-home-cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: #ffb547;
+  color: #10213c;
+  border: 2px solid #2563eb;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
 }
 `}</style>
     </div>
