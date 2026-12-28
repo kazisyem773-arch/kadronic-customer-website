@@ -177,7 +177,13 @@ function Header() {
         <img src="/kad%20logo.png" alt="KADRONIC Technologies" />
       </a>
 
-c
+      <nav className={`kt-nav ${menuOpen ? 'kt-nav-open' : ''}`}>
+        <a href="#home" onClick={closeMenu}>Home</a>
+        <a href="#products" onClick={closeMenu}>Products</a>
+        <a href="#services" onClick={closeMenu}>Services</a>
+        <a href="#contact" onClick={closeMenu}>Contact</a>
+      </nav>
+
       <a href="/shop" className="kt-shop-button">
         <ShoppingBag size={18} />
         Shop Now
@@ -195,7 +201,6 @@ c
     </header>
   );
 }
-
 /* HERO */
 
 function Hero() {
@@ -515,88 +520,6 @@ export default function App() {
           font: inherit;
         }
 
-        /* HEADER */
-
-        .kt-header {
-          height: 86px;
-          padding: 0 7%;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 25px;
-          position: relative;
-          z-index: 20;
-          background: rgba(255,255,255,.94);
-          border-bottom: 1px solid #e7edf5;
-          backdrop-filter: blur(20px);
-        }
-
-        .kt-brand img {
-          display: block;
-          width: 205px;
-          max-height: 68px;
-          object-fit: contain;
-        }
-
-        .kt-nav {
-          display: flex;
-          align-items: center;
-          gap: 36px;
-        }
-
-        .kt-nav a {
-          color: #43516a;
-          font-size: 14px;
-          font-weight: 700;
-          transition: color .2s;
-        }
-
-        .kt-nav a:hover {
-          color: var(--kt-cyan);
-        }
-
-        .kt-shop-button,
-        .kt-button {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 11px;
-          border-radius: 11px;
-          font-weight: 750;
-          transition: transform .25s, box-shadow .25s;
-        }
-
-        .kt-shop-button {
-          padding: 14px 20px;
-          color: white;
-          background: linear-gradient(110deg,#087fc8,#4167e9);
-          font-size: 14px;
-        }
-
-        .kt-button {
-          padding: 15px 22px;
-          font-size: 14px;
-        }
-
-        .kt-button:hover,
-        .kt-shop-button:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 12px 30px rgba(35,100,190,.2);
-        }
-
-        .kt-button-primary {
-          background: linear-gradient(105deg,#00a9c7,#416de9 65%,#8562dc);
-          color: white;
-          box-shadow: 0 10px 28px rgba(0,150,210,.23);
-        }
-
-        .kt-mobile-menu {
-          display: none;
-          border: 0;
-          background: transparent;
-          color: var(--kt-ink);
-          cursor: pointer;
-        }
 
         /* HERO */
 
@@ -612,41 +535,24 @@ export default function App() {
           color: white;
         }
 
-.kt-video-background,
-.kt-video-background,
-.kt-video-background img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.kt-video-background {
-  z-index: -3;
-  background: #07162a;
-  overflow: hidden;
-}
-
-.kt-video-background img {
-  display: block;
-  object-fit: cover;
-  object-position: center;
-  opacity: .75;
-}
-  display: block;
-  object-fit: cover;
-  object-position: center;
-  opacity: .75;
-  }
-
         .kt-video-background {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
           z-index: -3;
           background: #07162a;
+          overflow: hidden;
         }
 
-        .kt-video-background video {
+        .kt-video-background img {
+          display: block;
+          width: 100%;
+          height: 100%;
           object-fit: cover;
+          object-position: center;
           opacity: .75;
+        }
         }
 
         .kt-hero-overlay {
