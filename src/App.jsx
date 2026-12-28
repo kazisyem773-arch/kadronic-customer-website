@@ -523,7 +523,8 @@ export default function App() {
 
         /* HERO */
 
-        .kt-hero {
+            .kt-hero {
+          width: 100%;
           min-height: 690px;
           position: relative;
           isolation: isolate;
@@ -531,50 +532,61 @@ export default function App() {
           align-items: center;
           padding: 90px 9% 115px;
           overflow: hidden;
+          box-sizing: border-box;
           background: #07162a;
           color: white;
         }
 
         .kt-video-background {
           position: absolute;
-          inset: 0;
-          width: 100%;
+          top: 0;
+          bottom: 0;
+          left: 50%;
+          width: 100vw;
           height: 100%;
+          transform: translateX(-50%);
           z-index: -3;
           background: #07162a;
           overflow: hidden;
         }
 
-.kt-video-background img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  background: #07162a;
-        }
+        .kt-video-background img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center center;
         }
 
         .kt-hero-overlay {
           position: absolute;
-          inset: 0;
+          top: 0;
+          bottom: 0;
+          left: 50%;
+          width: 100vw;
+          transform: translateX(-50%);
           z-index: -2;
           background:
             linear-gradient(
               90deg,
-              rgba(5, 16, 34, 0.96) 0%,
-              rgba(5, 16, 34, 0.88) 60%,
-              rgba(5, 16, 34, 0.68) 100%
+              rgba(5, 16, 34, 0.65) 0%,
+              rgba(5, 16, 34, 0.55) 60%,
+              rgba(5, 16, 34, 0.45) 100%
             ),
             linear-gradient(
               0deg,
-              rgba(5, 16, 34, 0.65),
-              rgba(5, 16, 34, 0.15)
+              rgba(5, 16, 34, 0.45),
+              rgba(5, 16, 34, 0.10)
             );
         }
 
         .kt-hero-grid {
           position: absolute;
-          inset: 0;
+          top: 0;
+          bottom: 0;
+          left: 50%;
+          width: 100vw;
+          transform: translateX(-50%);
           z-index: -1;
           opacity: .13;
           pointer-events: none;
@@ -589,11 +601,16 @@ export default function App() {
           max-width: 760px;
           animation: ktAppear .9s ease both;
         }
-        }
 
         @keyframes ktAppear {
-          from { opacity: 0; transform: translateY(24px); }
-          to { opacity: 1; transform: translateY(0); }
+          from {
+            opacity: 0;
+            transform: translateY(24px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
         }
 
         .kt-hero h1 {
@@ -618,16 +635,24 @@ export default function App() {
 
         .kt-hero-content > p {
           max-width: 590px;
-          color: rgba(235,244,255,.78);
+          color: rgba(235,244,255,.88);
           font-size: 17px;
           line-height: 1.9;
         }
 
         .kt-hero-actions {
           display: flex;
+          flex-direction: row;
+          align-items: center;
           gap: 15px;
           flex-wrap: wrap;
           margin-top: 34px;
+          width: auto;
+        }
+
+        .kt-hero-actions .kt-button {
+          width: auto;
+          flex: 0 0 auto;
         }
 
         .kt-button-glass {
@@ -656,7 +681,6 @@ export default function App() {
           gap: 8px;
           color: inherit;
         }
-
         /* SERVICES */
 
         .kt-section {
