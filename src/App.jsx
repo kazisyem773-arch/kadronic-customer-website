@@ -1708,14 +1708,43 @@ export default function App() {
    KADRONIC — MOBILE HERO RESPONSIVE FIX
 ===================================== */
 
+
+/* =====================================
+   KADRONIC — MOBILE RESPONSIVE
+===================================== */
+
 @media (max-width: 760px) {
 
   .kt-hero {
+    width: 100%;
     min-height: 650px;
     height: auto;
     padding: 105px 22px 100px;
     align-items: center;
     overflow: hidden;
+  }
+
+  .kt-video-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+
+  .kt-video-background img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .kt-hero-overlay,
+  .kt-hero-grid {
+    width: 100%;
+    left: 0;
+    transform: none;
   }
 
   .kt-hero-content {
@@ -1724,7 +1753,7 @@ export default function App() {
     position: relative;
     z-index: 2;
   }
-  }
+
   .kt-hero h1 {
     font-size: clamp(38px, 10vw, 54px);
     line-height: 1.12;
@@ -1743,14 +1772,15 @@ export default function App() {
   .kt-hero-actions {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-start;
     gap: 12px;
     width: 100%;
     margin-top: 27px;
   }
 
   .kt-hero-actions .kt-button {
-    width: 100%;
+    width: auto;
+    min-width: 190px;
     min-height: 50px;
     justify-content: center;
     text-align: center;
@@ -1774,17 +1804,11 @@ export default function App() {
   .kt-hero-grid {
     background-size: 42px 42px;
   }
-
-  .kt-video-background img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center center;
-    background: #07162a;
-  }
 }
 
-/* SMALL MOBILE SCREENS */
+/* =====================================
+   SMALL MOBILE SCREENS
+===================================== */
 
 @media (max-width: 380px) {
 
@@ -1803,13 +1827,16 @@ export default function App() {
     font-size: 13px;
   }
 
+  .kt-hero-actions .kt-button {
+    min-width: 175px;
+  }
+
   .kt-hero-bottom {
     left: 17px;
     right: 17px;
     font-size: 7px;
   }
 }
-
 
 /* ACCESSIBILITY */
 
