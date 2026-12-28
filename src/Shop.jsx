@@ -318,27 +318,26 @@ useEffect(() => {
           object-position: left center;
         }
 
-        .kt-shop-cart {
-          flex-shrink: 0;
-          border: 1px solid #dce6f1;
-          border-radius: 12px;
-          background: #f5f9fd;
-          color: #10213c;
-          padding: 12px 18px;
-          display: flex;
-          align-items: center;
-          gap: 9px;
-          font-weight: 800;
-          cursor: pointer;
-          transition: all .2s ease;
-        }
+.kt-shop-cart {
+  flex-shrink: 0;
+  border: 1px solid #2563eb;
+  border-radius: 12px;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all .2s ease;
+}
 
-        .kt-shop-cart:hover {
-          background: #eaf3fb;
-          border-color: #b8d3eb;
-          transform: translateY(-2px);
-        }
-
+.kt-shop-cart:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  transform: translateY(-2px);
+}
         /* HERO SECTION */
 
         .kt-shop-hero {
