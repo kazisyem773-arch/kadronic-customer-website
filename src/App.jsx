@@ -551,7 +551,7 @@ export default function App() {
           height: 100%;
           object-fit: cover;
           object-position: center;
-          opacity: .75;
+          opacity: .40;
         }
         }
 
@@ -587,18 +587,9 @@ export default function App() {
         }
 
         .kt-hero-content {
-          position: relative;
-          z-index: 2;
-          width: 100%;
-          max-width: 680px;
-          padding: 30px 34px;
-          background: rgba(4, 15, 34, 0.78);
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          border-radius: 18px;
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
-          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+          max-width: 760px;
           animation: ktAppear .9s ease both;
+        }
         }
 
         @keyframes ktAppear {
@@ -1698,13 +1689,7 @@ export default function App() {
     max-width: 100%;
     position: relative;
     z-index: 2;
-    padding: 22px 20px;
-    background: rgba(4, 15, 34, 0.82);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 16px;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-sizing: border-box;
+  }
   }
   .kt-hero h1 {
     font-size: clamp(38px, 10vw, 54px);
