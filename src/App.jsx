@@ -1180,10 +1180,21 @@ export default function App() {
             height: 370px;
           }
 
-          .kt-store-bottom {
-            align-items: flex-start;
-            flex-direction: column;
-            line-height: 1.8;
+          .kt-hero-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: auto;
+    margin-top: 34px;
+  }
+
+  .kt-hero-actions .kt-button {
+    width: auto;
+    min-height: 50px;
+    justify-content: center;
+  }
           }
         }
 
