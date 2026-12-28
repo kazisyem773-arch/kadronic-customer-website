@@ -545,13 +545,12 @@ export default function App() {
           overflow: hidden;
         }
 
-        .kt-video-background img {
-          display: block;
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          object-position: center;
-          opacity: .40;
+.kt-video-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  background: #07162a;
         }
         }
 
