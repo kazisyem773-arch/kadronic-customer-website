@@ -30,7 +30,15 @@ const EMPTY_CUSTOMER = {
 
 export default function Shop() {
   const [products, setProducts] = useState([]);
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState(() => {
+  try {
+    return JSON.parse(
+      localStorage.getItem('kadronic-shop-cart') || '[]'
+    );
+  } catch {
+    return [];
+  }
+});
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
   const [loading, setLoading] = useState(true);
@@ -57,7 +65,9 @@ export default function Shop() {
 
     setLoading(false);
   }
-
+useEffect(() => {
+  localStorage.setItem('kadronic-shop-cart', JSON.stringify(cart));
+}, [cart]);
   useEffect(() => {
     loadProducts();
 
@@ -109,10 +119,18 @@ export default function Shop() {
     return cart.find(item => item.id === productId)?.quantity || 0;
   }
 
-  function openCart() {
-    setShowCart(true);
-    setShowCheckout(false);
+function openCart() {
+  setShowCart(true);
+  setShowCheckout(false);
+}
+
+useEffect(() => {
+  const params = new URLSearchParams(window.location.search);
+
+  if (params.get('cart') === 'open') {
+    openCart();
   }
+}, []);
 
   function addToCart(product) {
     const stock = Number(product.quantity || 0);
