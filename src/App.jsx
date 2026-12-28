@@ -1888,6 +1888,22 @@ export default function App() {
     scroll-behavior: auto !important;
   }
 }
+/* CART BUTTON — MATCH SHOP NOW */
+.kt-home-cart-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 13px;
+  background: #2563eb;
+  color: #ffffff;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
 `}</style>
     </div>
   );
