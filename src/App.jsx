@@ -1698,8 +1698,14 @@ export default function App() {
     max-width: 100%;
     position: relative;
     z-index: 2;
+    padding: 22px 20px;
+    background: rgba(4, 15, 34, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-sizing: border-box;
   }
-
   .kt-hero h1 {
     font-size: clamp(38px, 10vw, 54px);
     line-height: 1.12;
