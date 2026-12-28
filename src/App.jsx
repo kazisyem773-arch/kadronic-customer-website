@@ -190,7 +190,7 @@ function Header() {
 </a>
 
 <a href="/shop?cart=open" className="kt-home-cart-button">
-  <ShoppingCart size={18} />
+  <ShoppingCart size={20} />
   Cart
 </a>
       <button
