@@ -184,11 +184,15 @@ function Header() {
         <a href="#contact" onClick={closeMenu}>Contact</a>
       </nav>
 
-      <a href="/shop" className="kt-shop-button">
-        <ShoppingBag size={18} />
-        Shop Now
-      </a>
+<a href="/shop" className="kt-shop-button">
+  <ShoppingBag size={18} />
+  Shop Now
+</a>
 
+<a href="/shop?cart=open" className="kt-home-cart-button">
+  <ShoppingCart size={18} />
+  Cart
+</a>
       <button
         type="button"
         className="kt-mobile-menu"
@@ -1532,12 +1536,12 @@ export default function App() {
             gap: 22px;
           }
 
-          .kt-shop-button {
-            margin-left: auto;
-            padding: 11px 13px;
-            font-size: 12px;
-          }
-
+.kt-shop-button,
+.kt-home-cart-button {
+  margin-left: auto;
+  padding: 11px 13px;
+  font-size: 12px;
+}
           .kt-hero {
             min-height: 680px;
             padding: 70px 7% 105px;
@@ -1614,17 +1618,19 @@ export default function App() {
             width: 135px;
           }
 
-          .kt-shop-button {
-            width: 42px;
-            height: 42px;
-            padding: 0;
-            font-size: 0;
-            gap: 0;
-          }
+.kt-shop-button,
+.kt-home-cart-button {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  font-size: 0;
+  gap: 0;
+}
 
-          .kt-shop-button svg {
-            width: 19px;
-          }
+.kt-shop-button svg,
+.kt-home-cart-button svg {
+  width: 19px;
+}
 
           .kt-hero {
             min-height: 660px;
