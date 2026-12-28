@@ -67,6 +67,7 @@ export default function Shop() {
   }
 useEffect(() => {
   localStorage.setItem('kadronic-shop-cart', JSON.stringify(cart));
+  window.dispatchEvent(new Event('kadronic-cart-updated'));
 }, [cart]);
   useEffect(() => {
     loadProducts();
