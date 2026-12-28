@@ -560,8 +560,17 @@ export default function App() {
           inset: 0;
           z-index: -2;
           background:
-            linear-gradient(90deg,rgba(5,16,34,.96) 0%,rgba(5,18,39,.83) 48%,rgba(5,18,39,.34) 100%),
-            linear-gradient(0deg,rgba(5,16,34,.55),transparent 45%);
+            linear-gradient(
+              90deg,
+              rgba(5, 16, 34, 0.96) 0%,
+              rgba(5, 16, 34, 0.88) 60%,
+              rgba(5, 16, 34, 0.68) 100%
+            ),
+            linear-gradient(
+              0deg,
+              rgba(5, 16, 34, 0.65),
+              rgba(5, 16, 34, 0.15)
+            );
         }
 
         .kt-hero-grid {
