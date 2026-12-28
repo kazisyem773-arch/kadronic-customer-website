@@ -1854,15 +1854,26 @@ export default function App() {
 }
 /* DESKTOP — REDUCE SHOP AND CART GAP */
 
+/* DESKTOP — KEEP SHOP AND CART TOGETHER */
+
 @media (min-width: 761px) {
+  .kt-header {
+    display: flex;
+    justify-content: flex-start !important;
+    gap: 0;
+  }
+
+  .kt-nav {
+    margin-left: auto !important;
+  }
+
   .kt-shop-button {
-    margin-left: 0;
+    margin-left: 24px !important;
   }
 
   .kt-home-cart-button {
-    margin-left: 12px;
+    margin-left: 12px !important;
   }
-}
 }
 
 /* ACCESSIBILITY */
