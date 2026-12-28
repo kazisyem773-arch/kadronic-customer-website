@@ -1863,9 +1863,10 @@ export default function App() {
     gap: 0;
   }
 
-  .kt-nav {
-    margin-left: auto !important;
-  }
+.kt-nav {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
 
   .kt-shop-button {
     margin-left: 24px !important;
