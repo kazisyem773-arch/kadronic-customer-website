@@ -587,7 +587,17 @@ export default function App() {
         }
 
         .kt-hero-content {
-          max-width: 760px;
+          position: relative;
+          z-index: 2;
+          width: 100%;
+          max-width: 680px;
+          padding: 30px 34px;
+          background: rgba(4, 15, 34, 0.78);
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          border-radius: 18px;
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
           animation: ktAppear .9s ease both;
         }
 
