@@ -1536,9 +1536,14 @@ export default function App() {
             gap: 22px;
           }
 
-.kt-shop-button,
-.kt-home-cart-button {
+.kt-shop-button {
   margin-left: auto;
+  padding: 11px 13px;
+  font-size: 12px;
+}
+
+.kt-home-cart-button {
+  margin-left: 0;
   padding: 11px 13px;
   font-size: 12px;
 }
@@ -1625,6 +1630,11 @@ export default function App() {
   padding: 0;
   font-size: 0;
   gap: 0;
+  margin-left: 0;
+}
+
+.kt-shop-button {
+  margin-left: auto;
 }
 
 .kt-shop-button svg,
