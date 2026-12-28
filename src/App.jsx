@@ -1855,9 +1855,14 @@ export default function App() {
 /* DESKTOP — REDUCE SHOP AND CART GAP */
 
 @media (min-width: 761px) {
-  .kt-home-cart-button {
-    margin-left: -20px;
+  .kt-shop-button {
+    margin-left: 0;
   }
+
+  .kt-home-cart-button {
+    margin-left: 12px;
+  }
+}
 }
 
 /* ACCESSIBILITY */
