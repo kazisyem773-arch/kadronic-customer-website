@@ -1222,8 +1222,7 @@ export default function App() {
     min-height: 50px;
     justify-content: center;
   }
-          }
-        }
+}
 
         @media(max-width: 480px) {
           .kt-store-label {
