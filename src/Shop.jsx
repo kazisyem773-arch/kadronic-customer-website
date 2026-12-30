@@ -103,6 +103,11 @@ useEffect(() => {
       (product.description || '').toLowerCase().includes(term);
 
     return matchesCategory && matchesSearch;
+  }).sort((a, b) => {
+    const aInStock = Number(a.quantity || 0) > 0;
+    const bInStock = Number(b.quantity || 0) > 0;
+
+    return Number(bInStock) - Number(aInStock);
   });
 
   const cartCount = cart.reduce(
